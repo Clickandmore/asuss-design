@@ -1,6 +1,7 @@
 /*
  * أسس الإنجاز — admin shell behaviour + small SVG charts. No dependencies.
- * Sidebar: open/close groups, filter the menu ("/" focuses the search), mobile drawer.
+ * Sidebar: rail of departments, «فلترة القائمة» across every department, mobile drawer.
+ * Top bar: the records search («/» focuses it; Enter searches the records).
  * Dropdowns: [data-as-dd] toggles its parent .as-dd.
  * Charts: AsUI.columns(el, opts) and AsUI.table(...) used by dashboard and reports.
  * Port to asuss as public/admin/custom/asuss-ui.js.
@@ -44,6 +45,8 @@
                 b.setAttribute('aria-pressed', on ? 'true' : 'false');
             });
             nav.querySelectorAll('.as-pane').forEach(function (p) { p.hidden = p.dataset.dept !== dept; });
+            var title = document.querySelector('.as-panel__title'), pane = nav.querySelector('.as-pane[data-dept="' + dept + '"]');
+            if (title && pane) title.textContent = pane.getAttribute('aria-label');
             nav.scrollTop = 0;
         }
         // screens that switch content in place (records.html#…) mark their link here: first href found wins
@@ -64,7 +67,7 @@
                 var already = b.classList.contains('is-active') && !body.classList.contains('as-collapsed');
                 if (body.classList.contains('as-collapsed')) setCollapsed(false);
                 if (!already) showDept(b.dataset.dept);
-                if (input && input.value) { input.value = ''; apply(); }
+                if (AsUI.clearNavFilter) AsUI.clearNavFilter();
             }
             if (e.target.closest('[data-as-toggle-panel]')) setCollapsed(!body.classList.contains('as-collapsed'));
         });
@@ -78,53 +81,129 @@
         var active = nav.querySelector('.as-nav__link.is-active');
         if (active && active.offsetTop > nav.clientHeight - 60) nav.scrollTop = active.offsetTop - nav.clientHeight / 2;
 
-        // search across every department
+        // «فلترة القائمة»: searches every link of every department; results gather under their department
         var input = document.getElementById('as-nav-search');
+        var sb = nav.closest('.as-sidebar');
         var empty = nav.querySelector('.as-nav__empty');
+        var meta = sb.querySelector('.as-panel__meta');
         if (!input) return;
-        var links = [].slice.call(nav.querySelectorAll('.as-nav__item'));
-        links.forEach(function (li) { var t = li.querySelector('.as-nav__text'); t.dataset.label = t.textContent; });
-        function norm(s) {
-            return s.toLowerCase().replace(/[ً-ْ]/g, '')
-                .replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
+        var items = [].slice.call(nav.querySelectorAll('.as-nav__item'));
+        items.forEach(function (li) { var t = li.querySelector('.as-nav__text'); t.dataset.label = t.textContent; });
+
+        function clear() {
+            input.value = '';
+            sb.classList.remove('is-filtering', 'is-empty');
+            nav.classList.remove('is-filtering');
+            nav.querySelectorAll('.is-hidden').forEach(function (n) { n.classList.remove('is-hidden'); });
+            nav.querySelectorAll('.is-first').forEach(function (n) { n.classList.remove('is-first'); });
+            items.forEach(function (li) { var t = li.querySelector('.as-nav__text'); t.textContent = t.dataset.label; });
+            if (meta) meta.textContent = '';
         }
         function apply() {
-            var q = norm(input.value.trim());
-            nav.classList.toggle('is-filtering', !!q);
-            nav.querySelectorAll('.is-hidden').forEach(function (n) { n.classList.remove('is-hidden'); });
-            links.forEach(function (li) { var t = li.querySelector('.as-nav__text'); t.textContent = t.dataset.label; });
-            if (!q) { empty.style.display = 'none'; return; }
-            var any = false;
-            links.forEach(function (li) {
-                var t = li.querySelector('.as-nav__text'), label = t.dataset.label, i = norm(label).indexOf(q);
-                if (i < 0) { li.classList.add('is-hidden'); return; }
-                any = true;
-                t.textContent = '';
-                t.appendChild(document.createTextNode(label.slice(0, i)));
-                var m = document.createElement('mark'); m.textContent = label.slice(i, i + q.length); t.appendChild(m);
-                t.appendChild(document.createTextNode(label.slice(i + q.length)));
+            var raw = input.value.trim(), q = fold(raw).s;
+            if (!q) { clear(); return; }
+            sb.classList.add('is-filtering');
+            nav.classList.add('is-filtering');
+            nav.querySelectorAll('.is-first').forEach(function (n) { n.classList.remove('is-first'); });
+            var hits = 0, depts = 0, first = null;
+            items.forEach(function (li) {
+                var t = li.querySelector('.as-nav__text'), label = t.dataset.label, f = fold(label), i = f.s.indexOf(q);
+                li.classList.toggle('is-hidden', i < 0);
+                if (i < 0) { t.textContent = label; return; }
+                var s = f.map[i], e = f.map[i + q.length - 1] + 1;
+                // a zero-width joiner on each cut keeps Arabic letters joined across the <mark> edge
+                var A = /[ؠ-ي]/, Z = '‍', pre = label.slice(0, s), mid = label.slice(s, e), post = label.slice(e);
+                if (A.test(pre.slice(-1)) && A.test(mid[0])) { pre += Z; mid = Z + mid; }
+                if (A.test(mid.slice(-1)) && A.test(post[0] || '')) { mid += Z; post = Z + post; }
+                t.innerHTML = esc(pre) + '<mark>' + esc(mid) + '</mark>' + esc(post);
+                if (!first) first = li.querySelector('.as-nav__link');
+                hits++;
             });
             nav.querySelectorAll('.as-nav__group').forEach(function (g) { g.classList.toggle('is-hidden', !g.querySelector('.as-nav__item:not(.is-hidden)')); });
-            nav.querySelectorAll('.as-pane').forEach(function (p) { p.classList.toggle('is-hidden', !p.querySelector('.as-nav__item:not(.is-hidden)')); });
-            empty.style.display = any ? 'none' : 'block';
+            nav.querySelectorAll('.as-pane').forEach(function (p) {
+                var on = !!p.querySelector('.as-nav__item:not(.is-hidden)');
+                p.classList.toggle('is-hidden', !on);
+                if (on) depts++;
+            });
+            if (first) first.classList.add('is-first');
+            sb.classList.toggle('is-empty', !hits);
+            if (meta) meta.textContent = hits ? counted(hits, 'رابط واحد', 'رابطان', 'روابط', 'رابطًا') + ' في ' + counted(depts, 'قسم واحد', 'قسمين', 'أقسام', 'قسمًا') : '';
+            if (!hits && empty) {
+                empty.querySelector('b').textContent = 'لا يوجد قسم باسم «' + raw + '»';
+                empty.querySelector('.as-lnk span').textContent = 'ابحث عن «' + raw + '» في السجلات';
+            }
         }
+        AsUI.clearNavFilter = clear;
         input.addEventListener('input', apply);
         input.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape') { input.value = ''; apply(); input.blur(); }
-            if (e.key === 'Enter') {
-                var first = nav.querySelector('.as-nav__item:not(.is-hidden) a');
-                if (first) first.click();
+            var f = nav.querySelector('.as-nav__link.is-first');
+            if (e.key === 'Enter' && f) { e.preventDefault(); f.click(); }
+            else if (e.key === 'Escape') { e.stopPropagation(); if (input.value) { e.preventDefault(); clear(); } else input.blur(); }
+            else if (e.key === 'ArrowDown' && f) { e.preventDefault(); f.focus(); }
+        });
+        sb.addEventListener('click', function (e) {
+            if (e.target.closest('[data-as-nav-clear]')) { clear(); input.focus(); }
+            if (e.target.closest('[data-as-nav-to-records]')) {
+                var term = input.value.trim(); clear();
+                document.body.classList.remove('as-open-nav');
+                searchRecords(term);
             }
+        });
+    }
+
+    /* Arabic-aware matching: hamza forms, ta marbuta, alef maqsura, tashkeel and tatweel are ignored.
+       Returns the folded text plus, for every kept character, its index in the original. */
+    function fold(s) {
+        var out = '', map = [];
+        for (var i = 0; i < s.length; i++) {
+            var c = s[i];
+            if (/[ً-ٰٟـ]/.test(c)) continue;
+            if (/[أإآٱ]/.test(c)) c = 'ا'; else if (c === 'ة') c = 'ه'; else if (c === 'ى') c = 'ي';
+            out += c.toLowerCase(); map.push(i);
+        }
+        return { s: out, map: map };
+    }
+    AsUI.fold = fold;
+    function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    // Arabic counted nouns: 1 واحد، 2 مثنى، 3–10 جمع، 11+ مفرد منصوب
+    function counted(n, one, two, few, many) {
+        if (n === 1) return one; if (n === 2) return two;
+        return n + ' ' + (n % 100 >= 3 && n % 100 <= 10 ? few : many);
+    }
+
+    /* ---------- records search in the top bar: «/» focuses it, Enter searches the records ---------- */
+    var Q_KEY = 'as-records-q';
+    function searchRecords(term) {
+        var top = document.getElementById('as-records-search');
+        var here = document.querySelector('[data-rec-q]');
+        if (here) {                                   // on the records screen: search the open list
+            here.value = term; here.dispatchEvent(new Event('input', { bubbles: true }));
+            if (top) top.value = '';
+            here.focus();
+            return;
+        }
+        if (!term) { if (top) top.focus(); return; }
+        try { sessionStorage.setItem(Q_KEY, term); } catch (e) {}
+        location.href = 'records.html#recruitment/all';
+    }
+    AsUI.searchRecords = searchRecords;
+    function initRecordsSearch() {
+        var top = document.getElementById('as-records-search');
+        if (top) top.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') { e.preventDefault(); searchRecords(top.value.trim()); }
+            if (e.key === 'Escape') { top.value = ''; top.blur(); }
         });
         document.addEventListener('keydown', function (e) {
             var tag = (e.target.tagName || '').toLowerCase();
-            if (e.key === '/' && tag !== 'input' && tag !== 'textarea' && tag !== 'select' && !e.target.isContentEditable) {
-                e.preventDefault();
-                if (body.classList.contains('as-collapsed')) setCollapsed(false);
-                body.classList.add('as-open-nav');
-                input.focus();
-            }
+            if (e.key !== '/' || e.ctrlKey || e.metaKey || tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable) return;
+            var q = document.querySelector('[data-rec-q]') || top;
+            if (!q || !q.offsetParent) q = top;
+            if (q) { e.preventDefault(); q.focus(); q.select(); }
         });
+        // a search started on another screen lands here
+        var waiting = null;
+        try { waiting = sessionStorage.getItem(Q_KEY); sessionStorage.removeItem(Q_KEY); } catch (e) {}
+        if (waiting && document.querySelector('[data-rec-q]')) window.addEventListener('load', function () { setTimeout(function () { searchRecords(waiting); }, 0); });
     }
 
     /* ---------- mobile drawer ---------- */
@@ -302,7 +381,7 @@
     };
 
     ready(function () {
-        initSidebar(); initDrawer(); initDropdowns(); initStubs(); initChartToggles();
+        initSidebar(); initRecordsSearch(); initDrawer(); initDropdowns(); initStubs(); initChartToggles();
         var y = document.querySelectorAll('[data-as-year]');
         y.forEach(function (n) { n.textContent = new Date().getFullYear(); });
     });

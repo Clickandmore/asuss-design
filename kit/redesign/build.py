@@ -165,7 +165,7 @@ def sidebar(active, dept=None, nav=None):
                     f'aria-pressed="{"true" if on else "false"}" title="{e(name)}"><i class="fa-solid {icon}" aria-hidden="true"></i>'
                     f'<span>{e(name)}</span>{dot}</button></li>')
         out = [f'<section class="as-pane" data-dept="{dept}"{"" if on else " hidden"} aria-label="{e(name)}">',
-               f'<p class="as-pane__title">{e(name)}</p>']
+               f'<p class="as-pane__title"><i class="fa-solid {icon}" aria-hidden="true"></i><span>{e(name)}</span></p>']
         for title, links in sections:
             out.append('<div class="as-nav__group">')
             if title:
@@ -176,7 +176,7 @@ def sidebar(active, dept=None, nav=None):
                 cls = 'as-nav__link is-active' if is_cur else 'as-nav__link'
                 aria = ' aria-current="page"' if is_cur else ''
                 out.append(f'<li class="as-nav__item"><a class="{cls}" href="{href}"{aria}>'
-                           f'<span class="as-nav__text">{e(label)}</span>{count_html(count)}</a></li>')
+                           f'<span class="as-nav__text">{e(label)}</span>{count_html(count)}<kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>')
             out.append('</ul></div>')
         out.append('</section>')
         panes.append('\n'.join(out))
@@ -193,7 +193,7 @@ SHELL = '''<!DOCTYPE html>
 <link rel="icon" href="../assets/admin/assets/img/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="../assets/admin/custom/kit-overrides.css">
 </head>
@@ -209,26 +209,39 @@ SHELL = '''<!DOCTYPE html>
     </ul>
     <div class="as-rail__foot">
       <button class="as-rail__btn as-rail__toggle" type="button" data-as-toggle-panel aria-label="إخفاء أو إظهار القائمة" title="إخفاء أو إظهار القائمة"><i class="fa-solid fa-table-columns" aria-hidden="true"></i></button>
-      <a class="as-rail__me" href="login.html" title="مشرف · تسجيل الخروج"><span class="as-avatar">م</span></a>
     </div>
   </div>
   <div class="as-panel">
     <div class="as-panel__head">
-      <img class="as-panel__logo" src="../assets/web/assets/images/logoh.svg" alt="أسس الإنجاز للاستقدام">
+      <p class="as-panel__title">{cur_name}</p>
       <button class="as-iconbtn as-sidebar__close" type="button" data-as-close-nav aria-label="إغلاق القائمة"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <div class="as-sidebar__search">
-      <label class="as-search">
-        <span class="as-sr">ابحث في كل الأقسام</span>
+      <label class="as-flt">
         <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-        <input id="as-nav-search" type="search" placeholder="ابحث في كل الأقسام" autocomplete="off">
-        <kbd aria-hidden="true">/</kbd>
+        <span class="as-sr">فلترة القائمة</span>
+        <input id="as-nav-search" type="search" placeholder="فلترة القائمة" autocomplete="off">
+        <button class="as-flt__x" type="button" data-as-nav-clear aria-label="مسح"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
       </label>
+      <p class="as-panel__meta" aria-live="polite"></p>
     </div>
     <nav class="as-nav" data-current="{cur_dept}">
 {panes}
-      <p class="as-nav__empty">لا توجد نتيجة. جرّب كلمة أخرى.</p>
+      <div class="as-nav__empty"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><b></b><p>جرّب كلمة أخرى، مثل «رحلات» أو «طيران».</p><button class="as-lnk" type="button" data-as-nav-to-records><span></span><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button></div>
     </nav>
+    <div class="as-panel__hint"><span><kbd>Enter</kbd>يفتح الأول</span><span><kbd>Esc</kbd>يمسح</span></div>
+    <div class="as-me as-dd">
+      <span class="as-avatar">م</span>
+      <div class="as-me__who"><b>مشرف</b><small>مدير النظام</small></div>
+      <button class="as-iconbtn" type="button" data-as-dd aria-expanded="false" aria-haspopup="true" aria-label="حسابي"><i class="fa-solid fa-ellipsis"></i></button>
+      <div class="as-dd__menu">
+        <a href="#" data-route="/admin/profile"><i class="fa-regular fa-user"></i>ملفي الشخصي</a>
+        <a href="settings.html"><i class="fa-solid fa-gear"></i>الإعدادات</a>
+        <a href="#" data-route="/lang/en"><i class="fa-solid fa-language"></i>English</a>
+        <div class="as-dd__sep"></div>
+        <a href="login.html"><i class="fa-solid fa-arrow-right-from-bracket fa-flip-horizontal"></i>تسجيل الخروج</a>
+      </div>
+    </div>
   </div>
 </aside>
 <div class="as-overlay" aria-hidden="true"></div>
@@ -241,23 +254,12 @@ SHELL = '''<!DOCTYPE html>
       <h1>{title}</h1>
     </div>
     <label class="as-search as-topbar__search">
-      <span class="as-sr">بحث عام</span>
+      <span class="as-sr">بحث في السجلات</span>
       <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-      <input type="search" placeholder="ابحث برقم العقد أو اسم العميل أو الجوال">
+      <input id="as-records-search" type="search" placeholder="ابحث برقم العقد أو الجوال أو الاسم" autocomplete="off">
+      <kbd aria-hidden="true">/</kbd>
     </label>
     <div class="as-topbar__actions">
-      <div class="as-dd">
-        <button class="as-btn as-btn--primary as-topbar__new" type="button" data-as-dd aria-expanded="false" aria-haspopup="true"><i class="fa-solid fa-plus"></i><span>جديد</span></button>
-        <div class="as-dd__menu">
-          <a href="recruitment-contract-create.html"><i class="fa-solid fa-file-signature"></i>عقد استقدام</a>
-          <a href="#" data-route="/admin/RentContract/create"><i class="fa-solid fa-handshake"></i>عقد تأجير</a>
-          <a href="client-create.html"><i class="fa-solid fa-user-plus"></i>عميل</a>
-          <a href="maid-create.html"><i class="fa-solid fa-id-card"></i>سيرة ذاتية</a>
-          <div class="as-dd__sep"></div>
-          <a href="#" data-route="/admin/complaints/create"><i class="fa-solid fa-triangle-exclamation"></i>شكوى</a>
-          <a href="#" data-route="/admin/tasks/create"><i class="fa-solid fa-list-check"></i>مهمة</a>
-        </div>
-      </div>
       <div class="as-dd">
         <button class="as-iconbtn" type="button" data-as-dd aria-expanded="false" aria-label="الإشعارات، 3 جديدة"><i class="fa-regular fa-bell"></i><span class="as-dot"></span></button>
         <div class="as-dd__menu" style="min-width:300px">
@@ -267,24 +269,12 @@ SHELL = '''<!DOCTYPE html>
           <a href="records.html#tasks/mine"><i class="fa-solid fa-list-check"></i>أُسندت إليك مهمتان جديدتان</a>
         </div>
       </div>
-      <div class="as-dd">
-        <button class="as-iconbtn" type="button" data-as-dd aria-expanded="false" aria-label="حسابي"><span class="as-avatar" style="width:32px;height:32px;font-size:13px">م</span></button>
-        <div class="as-dd__menu">
-          <p class="as-dd__head">مشرف · مدير النظام</p>
-          <a href="#" data-route="/admin/profile"><i class="fa-regular fa-user"></i>ملفي الشخصي</a>
-          <a href="settings.html"><i class="fa-solid fa-gear"></i>الإعدادات</a>
-          <a href="#" data-route="/lang/en"><i class="fa-solid fa-language"></i>English</a>
-          <div class="as-dd__sep"></div>
-          <a href="login.html"><i class="fa-solid fa-arrow-right-from-bracket fa-flip-horizontal"></i>تسجيل الخروج</a>
-        </div>
-      </div>
     </div>
   </header>
 
   <main class="as-content" id="as-content">
 {body}
   </main>
-  <footer class="as-footer">© <span data-as-year>2026</span> شركة أسس الإنجاز للاستقدام</footer>
 </div>
 </div>
 <script src="../assets/admin/custom/asuss-ui.js"></script>
@@ -312,8 +302,8 @@ def build():
         src = (PAGES / f'{slug}.html').read_text(encoding='utf-8')
         body, _, scripts = src.partition('<!-- scripts -->')
         crumbs = ''.join(f'<li>{e(c)}</li>' for c in meta['crumbs'])
-        rail, panes, _ = sidebar(slug, meta.get('dept'), meta.get('nav'))
-        page = SHELL.format(title=e(meta['title']), crumbs=crumbs, rail=rail, panes=panes, cur_dept=meta.get('dept') or dept_of(slug),
+        rail, panes, cur_name = sidebar(slug, meta.get('dept'), meta.get('nav'))
+        page = SHELL.format(title=e(meta['title']), crumbs=crumbs, rail=rail, panes=panes, cur_dept=meta.get('dept') or dept_of(slug), cur_name=e(cur_name),
                             body=body.strip(), scripts=scripts.strip())
         (ROOT / 'screens' / f'{slug}.html').write_text(page, encoding='utf-8')
         print('wrote screens/%s.html' % slug)

@@ -5,7 +5,7 @@
 ## أولوية عالية — تؤثر على شكل كل الشاشات
 
 1. **الخط العربي لا يُحمّل.** `public/admin/custom/style-rtl.css` يطلب `fonts/IBMPlexSansArabic-Medium.ttf` و`fonts/Droid.Arabic.Kuf.ttf`، والمجلد `public/admin/custom/fonts/` غير موجود. النتيجة: كل اللوحة بخط بديل من النظام، ويختلف شكلها من جهاز لآخر.
-   الإصلاح: إضافة ملفات الخط (woff2) أو تحميل IBM Plex Sans Arabic من Google Fonts كما في صفحة الدخول.
+   الإصلاح: إضافة ملفات الخط (woff2) أو تحميل Cairo (خط التصميم الجديد) من Google Fonts كما في صفحة الدخول.
 
 2. **ثلاثة ألوان «أساسي» مختلفة.** `#2794eb` (الثيم) و`#007bff` (Bootstrap 4، معرّف في `admin-tables.css`) و`#0d6efd` (Bootstrap 5). الأزرار والروابط تتغير درجتها من شاشة لأخرى.
    الإصلاح: توحيدها على متغير واحد.
