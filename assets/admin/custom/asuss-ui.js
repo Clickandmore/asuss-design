@@ -182,6 +182,11 @@
             here.focus();
             return;
         }
+        var qs = document.querySelector('.ck-qs-input');   // asuss: the existing quick search (quick-search.js) takes the term
+        if (qs) {
+            qs.value = term; qs.dispatchEvent(new Event('input', { bubbles: true })); qs.focus();
+            return;
+        }
         if (!term) { if (top) top.focus(); return; }
         try { sessionStorage.setItem(Q_KEY, term); } catch (e) {}
         location.href = 'records.html#recruitment/all';
