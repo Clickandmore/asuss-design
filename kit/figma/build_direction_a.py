@@ -262,9 +262,10 @@ def form_screen():
 <div class="sum"><h4>ملخص العقد</h4><div><span>العميل</span><b>العنود الحربي</b></div><div><span>العاملة</span><b>FATIMA MENDOZA</b></div><div class="tot"><span>القيمة</span><b class="n">21,000 ر.س</b></div><div><span>المدفوع</span><b class="n">6,300 ر.س</b></div><div><span>المتبقي</span><b class="n" style="color:#101828">14,700 ر.س</b></div></div></div></div>
 </div><div class="fbar"><span class="w">{ic("alert",18)}حقلان مطلوبان لم يُعبّآ</span><span class="sp"></span><span class="btn" style="border:0;box-shadow:none;color:#475467">إلغاء</span><span class="btn p">{ic("check",16)}إنشاء العقد</span></div></div></div>'''
 
-html = f'''<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>أسس — الاتجاه أ (Cairo)</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap">
-<style>{CSS}</style></head><body>{list_screen()}{detail_screen()}{form_screen()}</body></html>'''
-out = ROOT/'kit/figma/direction-a.html'
-out.write_text(html, encoding='utf-8')
-print(out, len(html))
+if __name__ == '__main__':
+    html = f'''<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>أسس — الاتجاه أ (Cairo)</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap">
+    <style>{CSS}</style></head><body>{list_screen()}{detail_screen()}{form_screen()}</body></html>'''
+    out = ROOT/'kit/figma/direction-a.html'
+    out.write_text(html, encoding='utf-8')
+    print(out, len(html))

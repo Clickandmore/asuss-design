@@ -7,6 +7,7 @@
 | `build_direction_a.py` | يكتب `direction-a.html`: الشاشات الثلاث كصفحة ثابتة (أيقونات SVG والشعار مضمّنة، لأن Figma لا يجلب ملفات خارجية) |
 | `freeze.js` | يرسم الصفحة RTL في المتصفح ثم يثبّت كل عنصر في مكانه (`direction-a.frozen.html`)، لأن محوّل Figma يقلب ترتيب العناصر العربية |
 | `direction-a.frozen.html` | ما يُرسل إلى Figma (`html_to_figma` مع `cssSelector: .screen`) |
+| `build_sidebar_filter.py` | يكتب `sidebar-filter.html`: فلترة القائمة الجانبية (الإطاران 4 و5): الشاشة أثناء الكتابة، ولوحة الحالات والسلوك. يُثبَّت بـ `freeze.js` مثل الباقي |
 
 ```bash
 python3 kit/figma/build_direction_a.py
