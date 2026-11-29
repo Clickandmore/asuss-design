@@ -1,0 +1,175 @@
+<div class="as-pagehead">
+  <div>
+    <h2>إعدادات النظام</h2>
+    <p>تتحكم هذه الإعدادات في السير الذاتية الواردة من CVHub وفي المكاتب الخارجية.</p>
+  </div>
+</div>
+
+<div class="as-tabs" role="tablist" aria-label="أقسام الإعدادات" style="margin-bottom:20px">
+  <a href="settings-legacy.html" role="tab" aria-selected="false">الموقع والمحتوى</a>
+  <a href="settings.html" role="tab" aria-selected="true">السير الذاتية والمكاتب</a>
+</div>
+
+<form class="as-form" data-as-form data-done="settings.html" data-saved="تم حفظ الإعدادات." action="#" method="post" novalidate>
+  <div class="as-form__main">
+    <section class="as-fsec" id="sec-hold" aria-labelledby="sec-hold-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">1</span>
+        <div><h3 id="sec-hold-t">الحجز والإشراف</h3><p>المدد التي تحكم حجز العاملة ومتابعتها وتأخر العقد.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid as-fgrid--3">
+          <div class="as-f">
+            <label class="as-f__label" for="s-hold">مدة الحجز <span class="as-req" aria-hidden="true">*</span></label>
+            <div class="as-ig"><input class="as-input" id="s-hold" name="hold_hours" type="number" min="1" dir="ltr" inputmode="numeric" value="48" required><span class="as-ig__add">ساعة</span></div>
+            <p class="as-f__hint">بعدها يُفك الحجز تلقائيًا.</p>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-sup">مدة الإشراف <span class="as-req" aria-hidden="true">*</span></label>
+            <div class="as-ig"><input class="as-input" id="s-sup" name="supervision_hours" type="number" min="1" dir="ltr" inputmode="numeric" value="72" required><span class="as-ig__add">ساعة</span></div>
+            <p class="as-f__hint">مدة متابعة الموظف للحجز.</p>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-msd">مدة انتظار العقد قبل ربط مساند <span class="as-req" aria-hidden="true">*</span></label>
+            <div class="as-ig"><input class="as-input" id="s-msd" name="musaned_wait_days" type="number" min="1" dir="ltr" inputmode="numeric" value="7" required><span class="as-ig__add">يومًا</span></div>
+            <p class="as-f__hint">بعدها يظهر العقد متأخرًا في «بانتظار ربط مساند».</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="as-fsec" id="sec-dl" aria-labelledby="sec-dl-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">2</span>
+        <div><h3 id="sec-dl-t">التنزيلات</h3><p>تحميل ملفات السير بالجملة.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid">
+          <div class="as-f">
+            <label class="as-f__label" for="s-dl">حد التنزيل المتزامن لكل موظف <span class="as-req" aria-hidden="true">*</span></label>
+            <div class="as-ig"><input class="as-input" id="s-dl" name="download_limit" type="number" min="1" dir="ltr" inputmode="numeric" value="3" required><span class="as-ig__add">تنزيلات</span></div>
+            <p class="as-f__hint">الزائد ينتظر في الدور.</p>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-dlh">مدة صلاحية رابط التنزيل <span class="as-req" aria-hidden="true">*</span></label>
+            <div class="as-ig"><input class="as-input" id="s-dlh" name="download_link_hours" type="number" min="1" dir="ltr" inputmode="numeric" value="24" required><span class="as-ig__add">ساعة</span></div>
+            <p class="as-f__hint">بعدها يحتاج الموظف رابطًا جديدًا.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="as-fsec" id="sec-video" aria-labelledby="sec-video-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">3</span>
+        <div><h3 id="sec-video-t">الفيديو</h3><p>حدود فيديو السيرة، ومشاركته مع العميل برابط.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid">
+          <div class="as-f">
+            <label class="as-f__label" for="s-vs">أقصى مدة <span class="as-req" aria-hidden="true">*</span></label>
+            <div class="as-ig"><input class="as-input" id="s-vs" name="video_max_seconds" type="number" min="1" dir="ltr" inputmode="numeric" value="120" required><span class="as-ig__add">ثانية</span></div>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-vm">أقصى حجم <span class="as-req" aria-hidden="true">*</span></label>
+            <div class="as-ig"><input class="as-input" id="s-vm" name="video_max_mb" type="number" min="1" dir="ltr" inputmode="numeric" value="100" required><span class="as-ig__add">ميجابايت</span></div>
+          </div>
+        </div>
+        <label class="as-switch">
+          <span class="as-switch__txt"><strong>روابط الفيديو العامة</strong><span>يشارك الموظف رابط فيديو عامًا مع العميل، وينتهي الرابط بعد المدة المحددة.</span></span>
+          <input type="checkbox" role="switch" name="video_public" value="1" checked>
+        </label>
+        <div class="as-fgrid" data-show-if="video_public=1">
+          <div class="as-f">
+            <label class="as-f__label" for="s-vx">مدة صلاحية الرابط العام <span class="as-req" aria-hidden="true">*</span></label>
+            <div class="as-ig"><input class="as-input" id="s-vx" name="video_link_hours" type="number" min="1" dir="ltr" inputmode="numeric" value="72" required><span class="as-ig__add">ساعة</span></div>
+            <p class="as-f__hint">بعدها لا يفتح الرابط عند العميل.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="as-fsec" id="sec-r2" aria-labelledby="sec-r2-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">4</span>
+        <div><h3 id="sec-r2-t">تخزين ملفات CVHub (R2)</h3><p>من أين يقرأ أسس صور السير وفيديوهاتها القادمة من CVHub.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid">
+          <div class="as-f as-f--full">
+            <label class="as-f__label" for="s-ep">S3 API Endpoint</label>
+            <input class="as-input" id="s-ep" name="r2_endpoint" type="url" dir="ltr" data-pattern="https://.+" data-err="رابط يبدأ بـ https://" placeholder="https://account-id.r2.cloudflarestorage.com">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-bk">اسم الحاوية</label>
+            <input class="as-input" id="s-bk" name="r2_bucket" dir="ltr" placeholder="cvhub-media">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-ok">Object key لملف للاختبار</label>
+            <input class="as-input" id="s-ok" name="r2_test_key" dir="ltr" placeholder="workers/photos/sample.jpg">
+            <p class="as-f__hint">مفتاح ملف موجود فعلًا في الحاوية.</p>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-ak">Access Key ID</label>
+            <input class="as-input" id="s-ak" name="r2_key_id" type="password" dir="ltr" autocomplete="new-password">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-sk">Secret Access Key</label>
+            <input class="as-input" id="s-sk" name="r2_secret" type="password" dir="ltr" autocomplete="new-password">
+          </div>
+          <div class="as-f as-f--full"><p class="as-f__hint" style="margin:0">يُحفظ المفتاحان مشفرين ولا يظهران بعد الحفظ. اتركهما فارغين للإبقاء على القيم المحفوظة. يُنصح بمفاتيح للقراءة فقط.</p></div>
+        </div>
+        <div class="as-f">
+          <span class="as-f__label">اختبار الاتصال</span>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+            <button class="as-btn as-btn--secondary" type="button" data-r2-test><i class="fa-solid fa-vial"></i>اختبار قراءة ملف فقط</button>
+            <span class="as-badge as-badge--neutral" data-r2-state aria-live="polite">لم يُختبر بعد</span>
+          </div>
+          <p class="as-f__hint" data-r2-msg>يقرأ جزءًا صغيرًا من الملف المذكور دون إنشاء أو حذف أي ملف.</p>
+        </div>
+        <label class="as-switch">
+          <span class="as-switch__txt"><strong>استخدام ملفات CVHub مباشرة بدون نسخ عند المزامنة</strong><span>بدون اختبار ناجح تتوقف معالجة الوسائط، ولا يرجع النظام إلى النسخ.</span></span>
+          <input type="checkbox" role="switch" name="r2_direct" value="1" data-r2-direct disabled>
+        </label>
+      </div>
+    </section>
+  </div>
+
+  <aside class="as-form__aside">
+    <nav class="as-card as-formnav" data-form-nav aria-label="أقسام النموذج">
+      <div class="as-formnav__state"><span>اكتمال البيانات المطلوبة</span><span class="as-num" data-form-pct>0%</span></div>
+      <div class="as-formnav__bar"><div class="as-pbar as-pbar--success"><span class="as-pbar__track"><span style="width:0"></span></span></div></div>
+      <ol></ol>
+    </nav>
+    <p class="as-card as-help"><strong>الموقع والمحتوى</strong>إعدادات الموقع القديمة لم تنتقل بعد إلى التصميم الجديد، وتجدها في التبويب الأول.</p>
+  </aside>
+
+  <div class="as-formbar">
+    <span class="as-formbar__state" data-form-state aria-live="polite"></span>
+    <div class="as-formbar__acts">
+      <a class="as-btn as-btn--ghost" href="records.html" data-cancel>إلغاء</a>
+      <button class="as-btn as-btn--primary" type="submit"><i class="fa-solid fa-check"></i>حفظ الإعدادات</button>
+    </div>
+  </div>
+</form>
+<!-- scripts -->
+<script src="../assets/admin/custom/asuss-forms.js"></script>
+<script>
+  // اختبار قراءة R2: here a stand-in; in asuss it calls the read-only test route
+  (function () {
+    var btn = document.querySelector('[data-r2-test]'), st = document.querySelector('[data-r2-state]'),
+        msg = document.querySelector('[data-r2-msg]'), sw = document.querySelector('[data-r2-direct]'),
+        key = document.getElementById('s-ok');
+    btn.addEventListener('click', function () {
+      var ok = key.value.trim() !== '';
+      st.className = 'as-badge ' + (ok ? 'as-badge--success' : 'as-badge--warning');
+      st.textContent = ok ? 'نجح الاختبار' : 'لم يُختبر';
+      msg.textContent = ok ? 'نجح الاختبار: قُرئ جزء من الملف دون إنشاء أو حذف أي ملف.' : 'اكتب Object key لملف موجود في الحاوية ثم أعد الاختبار.';
+      sw.disabled = !ok;
+      if (!ok) sw.checked = false;
+    });
+    key.addEventListener('input', function () {
+      if (sw.disabled) return;
+      sw.disabled = true; sw.checked = false;
+      st.className = 'as-badge as-badge--neutral'; st.textContent = 'لم يُختبر بعد';
+      msg.textContent = 'تغيّرت البيانات: أعد الاختبار قبل تشغيل الخيار.';
+    });
+  })();
+</script>

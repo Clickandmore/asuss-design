@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مكتب خارجي جديد | أسس الإنجاز للاستقدام</title>
+<link rel="icon" href="../assets/admin/assets/img/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../assets/admin/custom/kit-overrides.css">
+</head>
+<body class="as-app">
+<a class="as-sr" href="#as-content">تخطَّ إلى المحتوى</a>
+<div class="as-layout">
+
+<aside class="as-sidebar" aria-label="القائمة الرئيسية">
+  <div class="as-rail">
+    <a class="as-rail__logo" href="dashboard.html" aria-label="أسس الإنجاز — لوحة المعلومات"><img src="../assets/web/assets/images/logo-mark-white.svg" alt=""></a>
+    <ul class="as-rail__list">
+<li><button class="as-rail__btn" type="button" data-dept="home" aria-pressed="false" title="الرئيسية"><i class="fa-solid fa-house" aria-hidden="true"></i><span>الرئيسية</span></button></li>
+<li><button class="as-rail__btn is-active" type="button" data-dept="rec" aria-pressed="true" title="الاستقدام"><i class="fa-solid fa-file-signature" aria-hidden="true"></i><span>الاستقدام</span><span class="as-rail__dot as-num">13</span></button></li>
+<li><button class="as-rail__btn" type="button" data-dept="rent" aria-pressed="false" title="التأجير"><i class="fa-solid fa-handshake" aria-hidden="true"></i><span>التأجير</span><span class="as-rail__dot as-num">26</span></button></li>
+<li><button class="as-rail__btn" type="button" data-dept="ops" aria-pressed="false" title="التشغيل"><i class="fa-solid fa-truck-fast" aria-hidden="true"></i><span>التشغيل</span></button></li>
+<li><button class="as-rail__btn" type="button" data-dept="care" aria-pressed="false" title="العملاء"><i class="fa-solid fa-headset" aria-hidden="true"></i><span>العملاء</span><span class="as-rail__dot as-num">5</span></button></li>
+<li><button class="as-rail__btn" type="button" data-dept="fin" aria-pressed="false" title="المالية"><i class="fa-solid fa-wallet" aria-hidden="true"></i><span>المالية</span><span class="as-rail__dot as-num">9</span></button></li>
+<li><button class="as-rail__btn" type="button" data-dept="admin" aria-pressed="false" title="الإدارة"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span>الإدارة</span><span class="as-rail__dot as-num">17</span></button></li>
+    </ul>
+    <div class="as-rail__foot">
+      <button class="as-rail__btn as-rail__toggle" type="button" data-as-toggle-panel aria-label="إخفاء أو إظهار القائمة" title="إخفاء أو إظهار القائمة"><i class="fa-solid fa-table-columns" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div class="as-panel">
+    <div class="as-panel__head">
+      <p class="as-panel__title">الاستقدام</p>
+      <button class="as-iconbtn as-sidebar__close" type="button" data-as-close-nav aria-label="إغلاق القائمة"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="as-sidebar__search">
+      <label class="as-flt">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <span class="as-sr">فلترة القائمة</span>
+        <input id="as-nav-search" type="search" placeholder="فلترة القائمة" autocomplete="off">
+        <button class="as-flt__x" type="button" data-as-nav-clear aria-label="مسح"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      </label>
+      <p class="as-panel__meta" aria-live="polite"></p>
+    </div>
+    <nav class="as-nav" data-current="rec">
+<section class="as-pane" data-dept="home" hidden aria-label="الرئيسية">
+<p class="as-pane__title"><i class="fa-solid fa-house" aria-hidden="true"></i><span>الرئيسية</span></p>
+<div class="as-nav__group">
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="dashboard.html"><span class="as-nav__text">لوحة المعلومات</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="reports.html"><span class="as-nav__text">التقارير</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#tasks"><span class="as-nav__text">المهام</span><span class="as-nav__count as-num">6</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">التعاميم</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+</ul></div>
+<div class="as-nav__group">
+<p class="as-nav__label">اختصارات</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="recruitment-contract-create.html"><span class="as-nav__text">عقد استقدام جديد</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="client-create.html"><span class="as-nav__text">عميل جديد</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="maid-create.html"><span class="as-nav__text">سيرة ذاتية جديدة</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+</ul></div>
+</section>
+<section class="as-pane" data-dept="rec" aria-label="الاستقدام">
+<p class="as-pane__title"><i class="fa-solid fa-file-signature" aria-hidden="true"></i><span>الاستقدام</span></p>
+<div class="as-nav__group">
+<p class="as-nav__label">العملاء والطلبات</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#clients"><span class="as-nav__text">العملاء</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#supervision/pending"><span class="as-nav__text">طلبات الإشراف</span><span class="as-nav__count as-nav__count--alert as-num">3</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#orders"><span class="as-nav__text">الطلبات</span><span class="as-nav__count as-num">12</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+</ul></div>
+<div class="as-nav__group">
+<p class="as-nav__label">العقود حسب المرحلة</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#recruitment"><span class="as-nav__text">العقود النشطة</span><span class="as-nav__count as-num">42</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#recruitment/all"><span class="as-nav__text">جميع العقود</span><span class="as-nav__count as-num">231</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#recruitment/approval"><span class="as-nav__text">بانتظار الاعتماد</span><span class="as-nav__count as-nav__count--alert as-num">4</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#recruitment/linkwait"><span class="as-nav__text">بانتظار ربط مساند</span><span class="as-nav__count as-num">8</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#recruitment/msaned"><span class="as-nav__text">مساند</span><span class="as-nav__count as-num">9</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#recruitment/tafwed"><span class="as-nav__text">التفويض</span><span class="as-nav__count as-num">7</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#recruitment/taffez"><span class="as-nav__text">التفييز</span><span class="as-nav__count as-num">5</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#recruitment/tazker"><span class="as-nav__text">التذكرة</span><span class="as-nav__count as-num">4</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#recruitment/arrival"><span class="as-nav__text">الوصول</span><span class="as-nav__count as-num">3</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#recruitment/warranty"><span class="as-nav__text">تحت الضمان</span><span class="as-nav__count as-num">89</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#recruitment/backcancel"><span class="as-nav__text">المرتجعة والملغية</span><span class="as-nav__count as-num">17</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+</ul></div>
+<div class="as-nav__group">
+<p class="as-nav__label">السير الذاتية</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#maids"><span class="as-nav__text">جميع السير</span><span class="as-nav__count as-num">820</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="maid-create.html"><span class="as-nav__text">إضافة سيرة</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#maids/reserved"><span class="as-nav__text">المحجوزة</span><span class="as-nav__count as-num">23</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#maids/backout"><span class="as-nav__text">باك اوت</span><span class="as-nav__count as-num">24</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#reservations"><span class="as-nav__text">الحجوزات</span><span class="as-nav__count as-num">23</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#send-sessions"><span class="as-nav__text">جلسات الإرسال</span><span class="as-nav__count as-num">6</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#unlink-requests/pending"><span class="as-nav__text">طلبات فك الربط</span><span class="as-nav__count as-nav__count--alert as-num">4</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#cancellations"><span class="as-nav__text">الإلغاءات والإيقافات</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#downloads"><span class="as-nav__text">التنزيلات</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">المعينات</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+</ul></div>
+<div class="as-nav__group">
+<p class="as-nav__label">المكاتب الخارجية</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#agencies"><span class="as-nav__text">المكاتب الخارجية</span><span class="as-nav__count as-num">42</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link is-active" href="agency-create.html" aria-current="page"><span class="as-nav__text">مكتب خارجي جديد</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#agencies/pricing"><span class="as-nav__text">يحتاج تسعير</span><span class="as-nav__count as-nav__count--alert as-num">2</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+</ul></div>
+</section>
+<section class="as-pane" data-dept="rent" hidden aria-label="التأجير">
+<p class="as-pane__title"><i class="fa-solid fa-handshake" aria-hidden="true"></i><span>التأجير</span></p>
+<div class="as-nav__group">
+<p class="as-nav__label">عقود التأجير</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#rent"><span class="as-nav__text">جميع عقود التأجير</span><span class="as-nav__count as-num">22</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">طلبات الإيجار</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">سير الإيجار</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">رواتب العاملات</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+</ul></div>
+<div class="as-nav__group">
+<p class="as-nav__label">نقل الكفالة</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">طلبات النقل</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">فترة التجربة</span><span class="as-nav__count as-num">5</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">تم النقل</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+</ul></div>
+<div class="as-nav__group">
+<p class="as-nav__label">التأجير بالساعة</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">لوحة الطلبات</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#visits"><span class="as-nav__text">الزيارات</span><span class="as-nav__count as-nav__count--alert as-num">26</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="hourly-schedule.html"><span class="as-nav__text">جدول الموظفين</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">الفرق والخدمات</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+</ul></div>
+</section>
+<section class="as-pane" data-dept="ops" hidden aria-label="التشغيل">
+<p class="as-pane__title"><i class="fa-solid fa-truck-fast" aria-hidden="true"></i><span>التشغيل</span></p>
+<div class="as-nav__group">
+<p class="as-nav__label">الإيواء</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#shelter/in"><span class="as-nav__text">داخل الإيواء</span><span class="as-nav__count as-num">14</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#shelter/out"><span class="as-nav__text">غادرت الإيواء</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#shelter/deport"><span class="as-nav__text">الترحيل والخطابات</span><span class="as-nav__count as-num">3</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">مقرات الإيواء</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+</ul></div>
+<div class="as-nav__group">
+<p class="as-nav__label">اللوجستيك والسفر</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">طلبات الرحلات</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">حجوزات الطيران</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">توصيل العاملات</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">الخدمات الطبية</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+</ul></div>
+<div class="as-nav__group">
+<p class="as-nav__label">سجلات</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">تأشيرات الشركة</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">الأرشيف الإلكتروني</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+</ul></div>
+</section>
+<section class="as-pane" data-dept="care" hidden aria-label="العملاء">
+<p class="as-pane__title"><i class="fa-solid fa-headset" aria-hidden="true"></i><span>العملاء</span></p>
+<div class="as-nav__group">
+<p class="as-nav__label">خدمة ما بعد البيع</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#complaints"><span class="as-nav__text">الشكاوى</span><span class="as-nav__count as-nav__count--alert as-num">5</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">شكاوى الخارجية</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">تحويلات العملاء</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">طلبات الاسترجاع</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+</ul></div>
+<div class="as-nav__group">
+<p class="as-nav__label">التواصل</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">التقييمات</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">الرسائل</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+</ul></div>
+</section>
+<section class="as-pane" data-dept="fin" hidden aria-label="المالية">
+<p class="as-pane__title"><i class="fa-solid fa-wallet" aria-hidden="true"></i><span>المالية</span></p>
+<div class="as-nav__group">
+<p class="as-nav__label">التعميدات</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#claims"><span class="as-nav__text">كل التعميدات</span><span class="as-nav__count as-num">60</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#claims/pending"><span class="as-nav__text">بانتظار الاعتماد</span><span class="as-nav__count as-nav__count--alert as-num">9</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#claims/gov"><span class="as-nav__text">الرسوم الحكومية</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+</ul></div>
+<div class="as-nav__group">
+<p class="as-nav__label">الحسابات</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">مالية العقود</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">مالية التأجير</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">مالية النقل والخارجية</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">مدفوعات البوابات</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">العهد والأصول</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+</ul></div>
+</section>
+<section class="as-pane" data-dept="admin" hidden aria-label="الإدارة">
+<p class="as-pane__title"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span>الإدارة</span></p>
+<div class="as-nav__group">
+<p class="as-nav__label">فريق العمل</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#employees"><span class="as-nav__text">الموظفون</span><span class="as-nav__count as-num">39</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#users"><span class="as-nav__text">المستخدمون والصلاحيات</span><span class="as-nav__count as-num">24</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="role-edit.html"><span class="as-nav__text">صلاحيات الأدوار</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">سجل النشاط</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+</ul></div>
+<div class="as-nav__group">
+<p class="as-nav__label">الإعدادات</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="settings.html"><span class="as-nav__text">إعدادات النظام</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="settings-legacy.html"><span class="as-nav__text">محتوى الموقع</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">الترجمة والنصوص</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+</ul></div>
+<div class="as-nav__group">
+<p class="as-nav__label">البيانات الأساسية</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#lookups"><span class="as-nav__text">القوائم المرجعية</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#templates"><span class="as-nav__text">قوالب السير الذاتية</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#reasons"><span class="as-nav__text">أسباب الإلغاء والإيقاف</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#integration/pending"><span class="as-nav__text">سجل الربط</span><span class="as-nav__count as-nav__count--alert as-num">17</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+</ul></div>
+</section>
+      <div class="as-nav__empty"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><b></b><p>جرّب كلمة أخرى، مثل «رحلات» أو «طيران».</p><button class="as-lnk" type="button" data-as-nav-to-records><span></span><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button></div>
+    </nav>
+    <div class="as-panel__hint"><span><kbd>Enter</kbd>يفتح الأول</span><span><kbd>Esc</kbd>يمسح</span></div>
+    <div class="as-me as-dd">
+      <span class="as-avatar">م</span>
+      <div class="as-me__who"><b>مشرف</b><small>مدير النظام</small></div>
+      <button class="as-iconbtn" type="button" data-as-dd aria-expanded="false" aria-haspopup="true" aria-label="حسابي"><i class="fa-solid fa-ellipsis"></i></button>
+      <div class="as-dd__menu">
+        <a href="#" data-route="/admin/profile"><i class="fa-regular fa-user"></i>ملفي الشخصي</a>
+        <a href="settings.html"><i class="fa-solid fa-gear"></i>الإعدادات</a>
+        <a href="#" data-route="/lang/en"><i class="fa-solid fa-language"></i>English</a>
+        <div class="as-dd__sep"></div>
+        <a href="login.html"><i class="fa-solid fa-arrow-right-from-bracket fa-flip-horizontal"></i>تسجيل الخروج</a>
+      </div>
+    </div>
+  </div>
+</aside>
+<div class="as-overlay" aria-hidden="true"></div>
+
+<div class="as-main">
+  <header class="as-topbar">
+    <button class="as-iconbtn as-topbar__menu" type="button" data-as-open-nav aria-label="فتح القائمة"><i class="fa-solid fa-bars"></i></button>
+    <div class="as-topbar__title">
+      <ol class="as-crumbs"><li>الاستقدام</li><li>المكاتب الخارجية</li><li>مكتب خارجي جديد</li></ol>
+      <h1>مكتب خارجي جديد</h1>
+    </div>
+    <label class="as-search as-topbar__search">
+      <span class="as-sr">بحث في السجلات</span>
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input id="as-records-search" type="search" placeholder="ابحث برقم العقد أو الجوال أو الاسم" autocomplete="off">
+      <kbd aria-hidden="true">/</kbd>
+    </label>
+    <div class="as-topbar__actions">
+      <div class="as-dd">
+        <button class="as-iconbtn" type="button" data-as-dd aria-expanded="false" aria-label="الإشعارات، 3 جديدة"><i class="fa-regular fa-bell"></i><span class="as-dot"></span></button>
+        <div class="as-dd__menu" style="min-width:300px">
+          <p class="as-dd__head">الإشعارات</p>
+          <a href="records.html#recruitment/approval"><i class="fa-solid fa-file-signature"></i>4 عقود بانتظار اعتمادك</a>
+          <a href="records.html#unlink-requests/pending"><i class="fa-solid fa-link-slash"></i>4 طلبات فك ربط من المكاتب الخارجية</a>
+          <a href="records.html#complaints/pending"><i class="fa-solid fa-triangle-exclamation"></i>شكوى جديدة على عقد #241</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="as-content" id="as-content">
+<div class="as-pagehead">
+  <div>
+    <a class="as-back" href="records.html#agencies"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>المكاتب الخارجية</a>
+    <h2>مكتب خارجي جديد</h2>
+    <p>مكتب يرسل السير ويعمل من بوابته. الأسعار والاستحقاقات تُضبط في أسس لا هنا.</p>
+  </div>
+</div>
+
+<form class="as-form" data-as-form data-done="records.html#agencies" data-saved="تم حفظ المكتب الخارجي." action="#" method="post" novalidate>
+  <div class="as-form__main">
+    <section class="as-fsec" id="sec-basic" aria-labelledby="sec-basic-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">1</span>
+        <div><h3 id="sec-basic-t">البيانات الأساسية</h3><p>كما في السجل التجاري للمكتب.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid">
+          <div class="as-f">
+            <label class="as-f__label" for="a-ar">الاسم بالعربية <span class="as-req" aria-hidden="true">*</span></label>
+            <input class="as-input" id="a-ar" name="name_ar" required placeholder="مثال: مكتب الأيدي الذهبية">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="a-en">الاسم بالإنجليزية <span class="as-req" aria-hidden="true">*</span></label>
+            <input class="as-input" id="a-en" name="name_en" dir="ltr" required placeholder="Golden Hands Agency">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="a-code">الرمز</label>
+            <input class="as-input" id="a-code" name="code" dir="ltr" maxlength="6" style="text-transform:uppercase" data-pattern="[A-Za-z0-9]{2,6}" data-err="من 2 إلى 6 أحرف أو أرقام" placeholder="GHA">
+            <p class="as-f__hint">اختصار قصير يظهر في أرقام السير.</p>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="a-country">الدولة <span class="as-req" aria-hidden="true">*</span></label>
+            <select class="as-select" id="a-country" name="country" required><option value="">اختر</option><option>الفلبين</option><option>كينيا</option><option>أوغندا</option><option>إثيوبيا</option><option>بنغلاديش</option><option>سريلانكا</option><option>إندونيسيا</option><option>الهند</option></select>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="a-nat">الجنسية <span class="as-req" aria-hidden="true">*</span></label>
+            <select class="as-select" id="a-nat" name="nationality" required><option value="">اختر</option><option>فلبينية</option><option>كينية</option><option>أوغندية</option><option>إثيوبية</option><option>بنغالية</option><option>سريلانكية</option><option>إندونيسية</option><option>هندية</option></select>
+            <p class="as-f__hint">الجنسية مرتبطة بأسعار الاستقدام في أسس.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="as-fsec" id="sec-contact" aria-labelledby="sec-contact-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">2</span>
+        <div><h3 id="sec-contact-t">المسؤول والتواصل</h3><p>من نتواصل معه في شؤون السير والعقود.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid">
+          <div class="as-f">
+            <label class="as-f__label" for="a-contact">اسم المسؤول</label>
+            <input class="as-input" id="a-contact" name="contact" autocomplete="off">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="a-phone">الجوال</label>
+            <div class="as-ig as-ig--pre" dir="ltr"><span class="as-ig__add">+</span><input class="as-input" id="a-phone" name="phone" dir="ltr" inputmode="tel" data-pattern="\d{8,15}" data-err="الجوال مع رمز الدولة، من 8 إلى 15 رقمًا" placeholder="63 9XX XXX XXXX"></div>
+            <p class="as-f__hint">اكتب الرقم مع رمز الدولة.</p>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="a-email">البريد الإلكتروني</label>
+            <input class="as-input" id="a-email" name="email" type="email" dir="ltr" autocomplete="off" data-pattern="[^@\s]+@[^@\s]+\.[^@\s]+" data-err="اكتب بريدًا صحيحًا مثل name@example.com" placeholder="name@example.com">
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="as-fsec" id="sec-status" aria-labelledby="sec-status-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">3</span>
+        <div><h3 id="sec-status-t">الحالة والظهور</h3><p>الموقوف لا يرسل سيرًا جديدة، والمخفي لا تظهر سيره للموظفين.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-f">
+          <span class="as-f__label">الحالة</span>
+          <div class="as-choices as-choices--sm" role="radiogroup" aria-label="الحالة">
+            <label class="as-choice"><input type="radio" name="status" value="active" checked><span class="as-choice__txt"><strong>نشط</strong></span></label>
+            <label class="as-choice"><input type="radio" name="status" value="suspended"><span class="as-choice__txt"><strong>موقوف</strong></span></label>
+          </div>
+        </div>
+        <label class="as-switch">
+          <span class="as-switch__txt"><strong>ظاهر للموظفين</strong><span>إخفاء المكتب يخفي سيره من قوائم الموظفين والبحث والتصدير واختيار العاملة في العقود.</span></span>
+          <input type="checkbox" role="switch" name="visible" value="1" checked>
+        </label>
+      </div>
+    </section>
+    <section class="as-fsec" id="sec-users" aria-labelledby="sec-users-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">4</span>
+        <div><h3 id="sec-users-t">مستخدمو البوابة</h3><p>حسابات موظفي المكتب الذين يدخلون بوابته.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-f">
+          <div class="as-repeat" data-repeat="users">
+            <div class="as-repeat__row as-repeat__row--3">
+              <div class="as-f"><label class="as-f__label" for="a-un">الاسم</label><input class="as-input" id="a-un" name="user_name[]" autocomplete="off"></div>
+              <div class="as-f"><label class="as-f__label" for="a-ue">البريد الإلكتروني</label><input class="as-input" id="a-ue" name="user_email[]" type="email" dir="ltr" autocomplete="off" data-pattern="[^@\s]+@[^@\s]+\.[^@\s]+" data-err="اكتب بريدًا صحيحًا مثل name@example.com" placeholder="name@example.com"></div>
+              <div class="as-f"><label class="as-f__label" for="a-ur">الصلاحية</label><select class="as-select" id="a-ur" name="user_role[]"><option value="">اختر</option><option>مدير المكتب</option><option>مدخل بيانات</option></select></div>
+              <button class="as-iconbtn" type="button" data-repeat-del aria-label="حذف المستخدم"><i class="fa-regular fa-trash-can"></i></button>
+            </div>
+          </div>
+          <template data-for="users">
+            <div class="as-repeat__row as-repeat__row--3">
+              <div class="as-f"><input class="as-input" name="user_name[]" aria-label="الاسم" autocomplete="off"></div>
+              <div class="as-f"><input class="as-input" name="user_email[]" type="email" dir="ltr" aria-label="البريد الإلكتروني" autocomplete="off" data-pattern="[^@\s]+@[^@\s]+\.[^@\s]+" data-err="اكتب بريدًا صحيحًا مثل name@example.com" placeholder="name@example.com"></div>
+              <div class="as-f"><select class="as-select" name="user_role[]" aria-label="الصلاحية"><option value="">اختر</option><option>مدير المكتب</option><option>مدخل بيانات</option></select></div>
+              <button class="as-iconbtn" type="button" data-repeat-del aria-label="حذف المستخدم"><i class="fa-regular fa-trash-can"></i></button>
+            </div>
+          </template>
+          <div><button class="as-btn as-btn--ghost as-btn--sm" type="button" data-repeat-add="users"><i class="fa-solid fa-plus"></i>إضافة مستخدم</button></div>
+          <p class="as-f__hint">يدخل هؤلاء المستخدمون إلى «بوابة المكتب الخارجي» بالبريد الذي تكتبه هنا، وكلمة المرور تصلهم برسالة.</p>
+        </div>
+      </div>
+    </section>
+    <section class="as-fsec" id="sec-notes" aria-labelledby="sec-notes-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">5</span>
+        <div><h3 id="sec-notes-t">ملاحظات</h3><p>للموظفين فقط، ولا تظهر للمكتب.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid">
+          <div class="as-f as-f--full">
+            <label class="as-f__label" for="a-notes">ملاحظات</label>
+            <textarea class="as-textarea" id="a-notes" name="notes" placeholder="اتفاقات خاصة أو تنبيهات عن المكتب"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="as-fsec" id="sec-finance" aria-labelledby="sec-finance-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">6</span>
+        <div><h3 id="sec-finance-t">المالية</h3><p>للاطلاع فقط. لا توجد حقول مالية في هذا النموذج.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-dnote as-dnote--info" style="margin:0"><i class="fa-solid fa-circle-info"></i> <span>أسعار المكتب وتقسيم الاستحقاق تديرها المالية في أسس، وليست من بيانات CVHub ولا تُدخل من هنا.</span></div>
+        <div class="as-f">
+          <span class="as-f__label">حالة التسعير</span>
+          <div><span class="as-badge as-badge--warning">يحتاج تسعير</span></div>
+          <p class="as-f__hint">يبقى المكتب الجديد بلا تسعير حتى تضبطه المالية، فلا يُستخدم في عقد قبل ذلك.</p>
+        </div>
+        <div><a class="as-btn as-btn--secondary as-btn--sm" href="#" data-route="/admin/recruitment-offices/pricing"><i class="fa-solid fa-tags"></i>فتح تسعير المكاتب</a></div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="as-form__aside">
+    <nav class="as-card as-formnav" data-form-nav aria-label="أقسام النموذج">
+      <div class="as-formnav__state"><span>اكتمال البيانات المطلوبة</span><span class="as-num" data-form-pct>0%</span></div>
+      <div class="as-formnav__bar"><div class="as-pbar as-pbar--success"><span class="as-pbar__track"><span style="width:0"></span></span></div></div>
+      <ol></ol>
+    </nav>
+    <div class="as-card as-sum">
+      <h4>ملخص</h4>
+      <dl>
+        <div><dt>المكتب</dt><dd data-bind="name_en" data-empty="لم يُكتب بعد"></dd></div>
+        <div><dt>الدولة</dt><dd data-bind="country" data-empty="—"></dd></div>
+        <div><dt>الحالة</dt><dd data-bind="status" data-empty="—"></dd></div>
+      </dl>
+    </div>
+    <p class="as-card as-help"><strong>بعد الحفظ</strong>يظهر المكتب في «المكاتب الخارجية» بحالة «يحتاج تسعير» إلى أن تضبط المالية أسعاره.</p>
+  </aside>
+
+  <div class="as-formbar">
+    <span class="as-formbar__state" data-form-state aria-live="polite"></span>
+    <div class="as-formbar__acts">
+      <a class="as-btn as-btn--ghost" href="records.html#agencies" data-cancel>إلغاء</a>
+      <button class="as-btn as-btn--secondary" type="submit" data-again>حفظ وإضافة آخر</button>
+      <button class="as-btn as-btn--primary" type="submit"><i class="fa-solid fa-check"></i>حفظ المكتب</button>
+    </div>
+  </div>
+</form>
+  </main>
+</div>
+</div>
+<script src="../assets/admin/custom/asuss-ui.js"></script>
+<script src="../assets/admin/custom/asuss-forms.js"></script>
+<script src="../kit/kit.js"></script>
+</body>
+</html>

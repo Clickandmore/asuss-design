@@ -86,7 +86,7 @@
     },
     "maid-create": {
       "route": "/admin/maids/create",
-      "title": "إضافة عاملة",
+      "title": "سيرة ذاتية جديدة (الوسائط واللغات والقالب)",
       "view": "resources/views/admin/ingaz/maids/create.blade.php",
       "group": "العملاء والعاملات",
       "sample_rows": false,
@@ -157,10 +157,186 @@
     },
     "settings": {
       "route": "/admin/settings",
-      "title": "الإعدادات",
+      "title": "إعدادات النظام — السير الذاتية والمكاتب",
+      "view": "resources/views/admin/ingaz/settings/index.blade.php (تبويب جديد: settings/partials/cvhub.blade.php) + new_settings",
+      "group": "الإدارة",
+      "sample_rows": false,
+      "redesign": true
+    },
+    "settings-legacy": {
+      "route": "/admin/settings",
+      "title": "إعدادات الموقع والمحتوى (التصميم القديم)",
       "view": "resources/views/admin/ingaz/settings/index.blade.php",
       "group": "الإدارة",
       "sample_rows": false
+    },
+    "cv-maids": {
+      "href": "screens/records.html#maids",
+      "thumb": "cv-maids",
+      "route": "/admin/records#maids",
+      "title": "السير الذاتية (حالات CVHub، لوحة، وسائط)",
+      "view": "records/index.blade.php + JSON: Admin\\Records\\MaidsController@index (يحل محل ingaz/maids/index.blade.php)",
+      "group": "CVHub — السير والمكاتب",
+      "sample_rows": true,
+      "redesign": true
+    },
+    "cv-reservations": {
+      "href": "screens/records.html#reservations",
+      "route": "/admin/records#reservations",
+      "title": "الحجوزات",
+      "view": "records/index.blade.php + JSON: Admin\\Records\\ReservationsController@index (جديد)",
+      "group": "CVHub — السير والمكاتب",
+      "sample_rows": true,
+      "redesign": true
+    },
+    "cv-send-sessions": {
+      "href": "screens/records.html#send-sessions",
+      "route": "/admin/records#send-sessions",
+      "title": "جلسات الإرسال",
+      "view": "records/index.blade.php + JSON: Admin\\Records\\SendSessionsController@index (جديد)",
+      "group": "CVHub — السير والمكاتب",
+      "sample_rows": true,
+      "redesign": true
+    },
+    "cv-unlink-requests": {
+      "href": "screens/records.html#unlink-requests/pending",
+      "route": "/admin/records#unlink-requests",
+      "title": "طلبات فك الربط",
+      "view": "records/index.blade.php + JSON: Admin\\Records\\UnlinkRequestsController@index (جديد)",
+      "group": "CVHub — السير والمكاتب",
+      "sample_rows": true,
+      "redesign": true
+    },
+    "cv-cancellations": {
+      "href": "screens/records.html#cancellations",
+      "route": "/admin/records#cancellations",
+      "title": "الإلغاءات والإيقافات",
+      "view": "records/index.blade.php + JSON: Admin\\Records\\CvActionsController@index (جديد)",
+      "group": "CVHub — السير والمكاتب",
+      "sample_rows": true,
+      "redesign": true
+    },
+    "cv-downloads": {
+      "href": "screens/records.html#downloads",
+      "route": "/admin/records#downloads",
+      "title": "التنزيلات",
+      "view": "records/index.blade.php + JSON: Admin\\Records\\DownloadsController@index (جديد)",
+      "group": "CVHub — السير والمكاتب",
+      "sample_rows": true,
+      "redesign": true
+    },
+    "cv-agencies": {
+      "href": "screens/records.html#agencies",
+      "route": "/admin/records#agencies",
+      "title": "المكاتب الخارجية",
+      "view": "records/index.blade.php + JSON: Admin\\Records\\RecruitmentOfficesController@index (يحل محل قائمة مكاتب الاستقدام)",
+      "group": "CVHub — السير والمكاتب",
+      "sample_rows": true,
+      "redesign": true
+    },
+    "agency-create": {
+      "route": "/admin/recruitment-offices/create",
+      "title": "مكتب خارجي جديد",
+      "view": "resources/views/admin/ingaz/recruitment-offices/create.blade.php (مقترح)",
+      "group": "CVHub — السير والمكاتب",
+      "sample_rows": false,
+      "redesign": true
+    },
+    "cv-clients": {
+      "href": "screens/records.html#clients",
+      "route": "/admin/records#clients",
+      "title": "العملاء (الحجوزات، التنزيلات، الإشراف، المكرر)",
+      "view": "records/index.blade.php + JSON: Admin\\Records\\ClientsController@index",
+      "group": "CVHub — السير والمكاتب",
+      "sample_rows": true,
+      "redesign": true
+    },
+    "cv-supervision": {
+      "href": "screens/records.html#supervision/pending",
+      "route": "/admin/records#supervision",
+      "title": "طلبات الإشراف",
+      "view": "records/index.blade.php + JSON: Admin\\Records\\SupervisionController@index (جديد)",
+      "group": "CVHub — السير والمكاتب",
+      "sample_rows": true,
+      "redesign": true
+    },
+    "cv-recruitment-linkwait": {
+      "href": "screens/records.html#recruitment/linkwait",
+      "route": "/admin/records#recruitment/linkwait",
+      "title": "عقود بانتظار ربط مساند",
+      "view": "records/index.blade.php + JSON: Admin\\Records\\RecruitmentController@index (حالات linkwait / linkfail / agencycancel)",
+      "group": "CVHub — السير والمكاتب",
+      "sample_rows": true,
+      "redesign": true
+    },
+    "cv-lookups": {
+      "href": "screens/records.html#lookups",
+      "route": "/admin/records#lookups",
+      "title": "القوائم المرجعية",
+      "view": "records/index.blade.php + JSON: Admin\\Records\\LookupsController@index (جديد)",
+      "group": "CVHub — السير والمكاتب",
+      "sample_rows": true,
+      "redesign": true
+    },
+    "cv-templates": {
+      "href": "screens/records.html#templates",
+      "route": "/admin/records#templates",
+      "title": "قوالب السير الذاتية",
+      "view": "records/index.blade.php + JSON: Admin\\Records\\CvTemplatesController@index (جديد)",
+      "group": "CVHub — السير والمكاتب",
+      "sample_rows": true,
+      "redesign": true
+    },
+    "cv-reasons": {
+      "href": "screens/records.html#reasons",
+      "route": "/admin/records#reasons",
+      "title": "أسباب الإلغاء والإيقاف",
+      "view": "records/index.blade.php + JSON: Admin\\Records\\ReasonsController@index (جديد)",
+      "group": "CVHub — السير والمكاتب",
+      "sample_rows": true,
+      "redesign": true
+    },
+    "cv-integration": {
+      "href": "screens/records.html#integration/pending",
+      "route": "/admin/records#integration",
+      "title": "سجل الربط (مرحلة انتقالية)",
+      "view": "records/index.blade.php + JSON: Admin\\Records\\CvHubLinksController@index (يقرأ cvhub_record_links وcvhub_inbox/outbox)",
+      "group": "CVHub — السير والمكاتب",
+      "sample_rows": true,
+      "redesign": true
+    },
+    "role-edit": {
+      "route": "/admin/roles/{id}/edit",
+      "title": "صلاحيات الأدوار — السير والحجوزات",
+      "view": "resources/views/admin/auth/roles/edit.blade.php (مقترح)",
+      "group": "CVHub — السير والمكاتب",
+      "sample_rows": false,
+      "redesign": true
+    },
+    "portal": {
+      "href": "screens/portal.html#portal-maids",
+      "route": "/agency/cvs",
+      "title": "بوابة المكتب: سير المكتب وطلبات فك الربط والإلغاءات",
+      "view": "resources/views/agency/records/index.blade.php (مقترح، حارس agency منفصل)",
+      "group": "بوابة المكتب الخارجي",
+      "sample_rows": true,
+      "redesign": true
+    },
+    "portal-maid-create": {
+      "route": "/agency/cvs/create",
+      "title": "بوابة المكتب: إضافة سيرة",
+      "view": "resources/views/agency/cvs/create.blade.php (مقترح)",
+      "group": "بوابة المكتب الخارجي",
+      "sample_rows": false,
+      "redesign": true
+    },
+    "portal-account": {
+      "route": "/agency/account",
+      "title": "بوابة المكتب: الحساب",
+      "view": "resources/views/agency/account/edit.blade.php (مقترح)",
+      "group": "بوابة المكتب الخارجي",
+      "sample_rows": false,
+      "redesign": true
     }
   }
 }

@@ -25,6 +25,10 @@
  *   filters:  [{ key, label, all, options }]   select in the bar; more: true → «فلاتر أخرى» panel
  *   range:    { label: 'تاريخ العقد' }          period filter with presets
  *   flags:    [{ key, label, icon }]           on/off buttons
+ *   sorts:    [[key, dir, label], …]           «الترتيب» select in the tools (also works in the board / cards views)
+ *   board:    true | { card(r) }               «لوحة» view: one column per status, cards inside (card(r) or entity.card)
+ *   group:    'السير الذاتية'                   lists sharing a group are tabs of each other (default: dept)
+ *   actions(r) / more (array or fn(r))         drawer buttons; an action with reasons: [...] asks for the reason inside the drawer
  *
  * Deep links: records.html#<entity>[/<status | flag | filter value | period>]…, e.g. #recruitment/tafwed/late, #visits/today.
  * Port to asuss as public/admin/custom/asuss-records.js (needs asuss-ui.js first).
@@ -133,7 +137,8 @@
             view: $('[data-rec-view]'), pills: $('[data-rec-pills]'), bulk: $('[data-rec-bulk]'),
             selCount: $('[data-rec-selcount]'), bulkActs: $('[data-rec-bulkacts]'),
             scroll: $('[data-rec-scroll]'), table: $('[data-rec-table]'), cards: $('[data-rec-cards]'),
-            empty: $('[data-rec-empty]'), range: $('[data-rec-range]'), size: $('[data-rec-size]'), pager: $('[data-rec-pager]')
+            empty: $('[data-rec-empty]'), range: $('[data-rec-range]'), size: $('[data-rec-size]'), pager: $('[data-rec-pager]'),
+            board: $('[data-rec-board]'), sortBox: $('[data-rec-sortbox]')
         };
         var drawer = document.querySelector('[data-rec-drawer]');
         var st = null, res = { rows: [], total: 0, counts: {} }, reqId = 0, openId = null;
@@ -198,7 +203,7 @@
         }
         function syncNav(key) {
             if (!window.AsUI || !AsUI.setActiveNav) return;
-            var base = 'records.html#';
+            var base = (location.pathname.split('/').pop() || 'records.html') + '#';   // records.html, or portal.html for the agency portal
             AsUI.setActiveNav([base + key, base + key.split('/')[0]]);
         }
 
@@ -254,9 +259,9 @@
         function setupEntity() {
             var e = st.e;
             // only the lists of the current department are tabs; a department with one list shows none
-            var mates = 0;
+            var mates = 0, grp = function (x) { return x.group || x.dept; };
             el.tabs.querySelectorAll('.as-rectab').forEach(function (t) {
-                var same = byId[t.dataset.id].dept === e.dept;
+                var same = grp(byId[t.dataset.id]) === grp(e);
                 t.hidden = !same;
                 if (same) mates++;
             });
@@ -279,7 +284,7 @@
             var h1 = document.querySelector('.as-topbar h1');
             if (h1) h1.textContent = e.title;
             var crumbs = document.querySelector('.as-crumbs');
-            if (crumbs) crumbs.innerHTML = '<li>' + esc(e.dept) + '</li><li>' + esc(e.title) + '</li>';
+            if (crumbs) crumbs.innerHTML = '<li>' + esc(e.dept) + '</li>' + (e.group && e.group !== e.title ? '<li>' + esc(e.group) + '</li>' : '') + '<li>' + esc(e.title) + '</li>';
             document.title = e.title + ' | أسس الإنجاز للاستقدام';
 
             // period, main filters (selects), flags (toggle buttons), then «فلاتر أخرى»
@@ -297,8 +302,15 @@
             el.more.hidden = true;
             moreCount();
 
-            el.view.hidden = !e.card;
-            if (!e.card) st.view = 'table';
+            el.view.hidden = !e.card && !e.board;
+            el.view.querySelector('[data-view="cards"]').hidden = !e.card;
+            el.view.querySelector('[data-view="board"]').hidden = !e.board;
+            if ((st.view === 'cards' && !e.card) || (st.view === 'board' && !e.board)) st.view = 'table';
+            el.sortBox.hidden = !e.sorts;
+            el.sortBox.innerHTML = e.sorts ? '<select class="as-select as-select--sm" data-rec-sortsel aria-label="الترتيب">' + e.sorts.map(function (o) {
+                return '<option value="' + o[0] + ':' + o[1] + '">' + esc(o[2]) + '</option>';
+            }).join('') + '</select>' : '';
+            syncSortSel();
             el.bulkActs.innerHTML = (e.bulk || []).map(function (b) {
                 return '<button type="button" class="as-btn as-btn--sm as-btn--secondary" data-bulk="' + esc(b.label) + '"><i class="fa-solid ' + b.icon + '"></i>' + esc(b.label) + '</button>';
             }).join('');
@@ -306,11 +318,17 @@
             setSegs();
             syncRange();
         }
+        function syncSortSel() {
+            var s = el.sortBox.querySelector('select');
+            if (!s || !st.sort) return;
+            var v = st.sort.key + ':' + st.sort.dir;
+            if ([].some.call(s.options, function (o) { return o.value === v; })) s.value = v;
+        }
         function setSegs() {
             el.density.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.density === st.density ? 'true' : 'false'); });
             el.view.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.view === st.view ? 'true' : 'false'); });
             el.table.classList.toggle('is-compact', st.density === 'compact');
-            el.density.hidden = st.view === 'cards';
+            el.density.hidden = st.view !== 'table';
         }
         function renderColsMenu() {
             el.cols.innerHTML = '<p class="as-dd__head">الأعمدة الظاهرة</p>' + st.e.columns.map(function (c) {
@@ -320,11 +338,12 @@
         }
 
         /* ---------- load ---------- */
+        function pageSize() { return st.view === 'board' ? Math.max(st.size, 100) : st.size; }   // the board needs more than a page to fill its columns
         function query() {
             var g = statusGroup(st.status);
             return {
                 status: g && g.ids ? 'all' : st.status, statusIn: g && g.ids ? g.ids : null, q: st.q, filters: st.filters, flags: st.flags,
-                range: resolveRange(st.range), sort: st.sort, page: st.page, size: st.size
+                range: resolveRange(st.range), sort: st.sort, page: st.page, size: pageSize()
             };
         }
         function load() {
@@ -333,7 +352,7 @@
             R.source(st.e, query()).then(function (r) {
                 if (id !== reqId) return;           // a newer request is on its way
                 res = r;
-                var pages = Math.max(1, Math.ceil(r.total / st.size));
+                var pages = Math.max(1, Math.ceil(r.total / pageSize()));
                 if (st.page > pages) { st.page = pages; return load(); }
                 root.classList.remove('is-loading');
                 render();
@@ -344,11 +363,13 @@
         function render() {
             renderChips();
             renderPills();
-            if (st.view === 'cards') renderCards(); else renderTable();
+            if (st.view === 'cards') renderCards(); else if (st.view === 'board') renderBoard(); else renderTable();
+            syncSortSel();
             var none = !res.rows.length;
             el.empty.hidden = !none;
-            el.table.hidden = none || st.view === 'cards';
+            el.table.hidden = none || st.view !== 'table';
             el.cards.hidden = none || st.view !== 'cards';
+            el.board.hidden = none || st.view !== 'board';
             renderFoot();
             renderBulk();
             if (openId) {   // keep the drawer on the same record if it is still on this page
@@ -428,11 +449,26 @@
                 return '<article class="as-rcard' + (r.id === openId ? ' is-open' : '') + '" data-id="' + esc(r.id) + '" tabindex="0">' + st.e.card(r) + '</article>';
             }).join('');
         }
+        // «لوحة»: a column per status (the chips' statuses, end states last), the page's rows as cards
+        function renderBoard() {
+            var e = st.e, c = res.counts || {}, card = (e.board && e.board.card) || e.card;
+            var g = statusGroup(st.status), only = g && g.ids ? g.ids : st.status !== 'all' ? [st.status] : null;
+            var lanes = e.statuses.filter(function (s) { return !s.ids && !s.hidden && (!only || only.indexOf(s.id) >= 0); });
+            el.board.innerHTML = lanes.map(function (s) {
+                var rows = res.rows.filter(function (r) { return r.status === s.id; });
+                if (s.more && !rows.length && !only) return '';
+                return '<section class="as-board__col" aria-label="' + esc(s.label) + '"><header class="as-board__head">' + R.badge(s.label, s.tone) +
+                    '<span class="as-num">' + fmt.format(c[s.id] || 0) + '</span></header><div class="as-board__list">' +
+                    (rows.length ? rows.map(function (r) {
+                        return '<article class="as-rcard as-rcard--board' + (r.id === openId ? ' is-open' : '') + (r._tone ? ' is-' + r._tone : '') + '" data-id="' + esc(r.id) + '" tabindex="0">' + card(r) + '</article>';
+                    }).join('') : '<p class="as-board__empty">لا سجلات في هذه الصفحة</p>') + '</div></section>';
+            }).join('');
+        }
         function renderFoot() {
-            var from = res.total ? (st.page - 1) * st.size + 1 : 0, to = Math.min(res.total, st.page * st.size);
+            var ps = pageSize(), from = res.total ? (st.page - 1) * ps + 1 : 0, to = Math.min(res.total, st.page * ps);
             el.range.innerHTML = res.total ? 'عرض <span class="as-num">' + fmt.format(from) + '–' + fmt.format(to) + '</span> من <span class="as-num">' + fmt.format(res.total) + '</span>' : 'لا توجد سجلات';
             el.size.value = String(st.size);
-            var pages = Math.max(1, Math.ceil(res.total / st.size)), p = st.page, list = [];
+            var pages = Math.max(1, Math.ceil(res.total / ps)), p = st.page, list = [];
             for (var i = 1; i <= pages; i++) {
                 if (i === 1 || i === pages || Math.abs(i - p) <= 1) list.push(i);
                 else if (list[list.length - 1] !== '…') list.push('…');
@@ -476,9 +512,13 @@
             drawer.querySelector('[data-drawer-pos]').innerHTML = '<span class="as-num">' + (i + 1) + '</span> من <span class="as-num">' + res.rows.length + '</span>';
             drawer.querySelector('[data-drawer-prev]').disabled = i <= 0;
             drawer.querySelector('[data-drawer-next]').disabled = i >= res.rows.length - 1;
-            drawer.querySelector('[data-drawer-foot]').innerHTML = (e.actions(row) || []).map(function (a, k) {
+            var acts = e.actions(row) || [], more = moreOf(row);
+            drawer.querySelector('[data-drawer-foot]').innerHTML = acts.map(function (a, k) {
                 return '<button type="button" class="as-btn ' + (k === 0 ? 'as-btn--primary' : 'as-btn--secondary') + '" data-act="' + esc(a.label) + '"><i class="fa-solid ' + a.icon + '"></i>' + esc(a.label) + '</button>';
-            }).join('');
+            }).join('') + (more.length ? '<div class="as-dd as-drawer__more"><button type="button" class="as-btn as-btn--ghost" data-as-dd aria-expanded="false" aria-haspopup="true">المزيد<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>' +
+                '<div class="as-dd__menu">' + more.map(function (a) {
+                    return (a.sep ? '<div class="as-dd__sep"></div>' : '') + '<button type="button" data-act="' + esc(a.label) + '"' + (a.danger ? ' class="is-danger"' : '') + '><i class="fa-solid ' + a.icon + '"></i>' + esc(a.label) + '</button>';
+                }).join('') + '</div></div>' : '');
             drawer.querySelector('[data-drawer-body]').scrollTop = 0;
         }
         function closeDrawer(silent) {
@@ -502,7 +542,7 @@
         var menuRow = null;
         function openMenu(btn, row) {
             menuRow = row;
-            var acts = [{ label: 'عرض التفاصيل', icon: 'fa-eye', open: true }].concat(st.e.actions(row) || [], st.e.more || []);
+            var acts = [{ label: 'عرض التفاصيل', icon: 'fa-eye', open: true }].concat(st.e.actions(row) || [], moreOf(row));
             menu.innerHTML = acts.map(function (a) {
                 return (a.sep ? '<div class="as-dd__sep"></div>' : '') + '<button type="button" role="menuitem"' + (a.open ? ' data-menu-open' : ' data-act="' + esc(a.label) + '"') + (a.danger ? ' class="is-danger"' : '') + '><i class="fa-solid ' + a.icon + '"></i>' + esc(a.label) + '</button>';
             }).join('');
@@ -516,10 +556,28 @@
         }
         function closeMenu() { menu.style.display = 'none'; menuRow = null; }
 
-        function act(label, row) {
-            var e = st.e;
-            if (e.onAction && e.onAction(label, row) === false) return;
-            toast(label + (row ? ' — ' + e.one + ' ' + row.ref : '') + ' (في النظام)');
+        function moreOf(row) { var m = st.e.more; return (typeof m === 'function' ? m(row) : m) || []; }
+        function actionOf(label, row) {
+            return (st.e.actions(row) || []).concat(moreOf(row)).filter(function (a) { return a.label === label; })[0] || {};
+        }
+        // an action that needs a reason (فك الحجز، الإيقاف، باك اوت…) asks for it in the drawer: no modal for one field
+        function ask(a, row) {
+            if (openId !== row.id) openDrawer(row.id);
+            var foot = drawer.querySelector('[data-drawer-foot]');
+            foot.innerHTML = '<div class="as-drawer__ask"><label class="as-f"><span class="as-f__label">' + esc(a.reasonLabel || 'السبب') + ' <span class="as-req" aria-hidden="true">*</span></span>' +
+                '<select class="as-select" data-ask-reason required><option value="">اختر</option>' + a.reasons.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('') + '</select>' +
+                (a.hint ? '<span class="as-f__hint">' + esc(a.hint) + '</span>' : '') + '</label>' +
+                '<div class="as-drawer__askacts"><button type="button" class="as-btn ' + 'as-btn--primary' + '" data-ask-ok="' + esc(a.label) + '"><i class="fa-solid ' + a.icon + '"></i>' + esc(a.label) + '</button>' +
+                '<button type="button" class="as-btn as-btn--ghost" data-ask-cancel>إلغاء</button></div></div>';
+            foot.querySelector('select').focus();
+        }
+        function act(label, row, reason) {
+            var e = st.e, a = row ? actionOf(label, row) : {};
+            if (a.href && !reason) { location.href = a.href; return; }
+            if (a.reasons && !reason) { ask(a, row); return; }
+            if (e.onAction && e.onAction(label, row, reason) === false) return;
+            toast(label + (row ? ' — ' + e.one + ' ' + row.ref : '') + (reason ? ' — السبب: ' + reason : '') + ' (في النظام)');
+            if (reason && openId) fillDrawer(findRow(openId));
         }
 
         /* ---------- events ---------- */
@@ -540,6 +598,10 @@
             if (!s) return;
             if (s.value) st.filters[s.dataset.filter] = s.value; else delete st.filters[s.dataset.filter];
             moreCount(); st.page = 1; load();
+        });
+        el.sortBox.addEventListener('change', function () {
+            var v = el.sortBox.querySelector('select').value.split(':');
+            st.sort = { key: v[0], dir: v[1] }; st.page = 1; load();
         });
         el.size.addEventListener('change', function () { st.size = +el.size.value; st.page = 1; savePref(); load(); });
         el.cols.addEventListener('change', function (ev) {
@@ -612,7 +674,7 @@
                 savePref(); renderColsMenu(); renderTable(); return;
             }
             if ((x = t.closest('[data-density]'))) { st.density = x.dataset.density; savePref(); setSegs(); return; }
-            if ((x = t.closest('[data-view]'))) { st.view = x.dataset.view; savePref(); setSegs(); render(); return; }
+            if ((x = t.closest('[data-view]'))) { var wasBoard = st.view === 'board'; st.view = x.dataset.view; savePref(); setSegs(); if (wasBoard || st.view === 'board') { st.page = 1; load(); } else render(); return; }
             if ((x = t.closest('[data-sort]'))) {
                 var sk = x.dataset.sort;
                 st.sort = st.sort && st.sort.key === sk ? { key: sk, dir: st.sort.dir === 'asc' ? 'desc' : 'asc' } : { key: sk, dir: 'desc' };
@@ -680,7 +742,13 @@
                 if (t.closest('[data-drawer-close]') || t === drawer.querySelector('.as-drawer__veil')) { closeDrawer(); return; }
                 if (t.closest('[data-drawer-prev]')) { stepDrawer(-1); return; }
                 if (t.closest('[data-drawer-next]')) { stepDrawer(1); return; }
-                if ((x = t.closest('[data-act]'))) act(x.dataset.act, findRow(openId));
+                if ((x = t.closest('[data-ask-ok]'))) {
+                    var sel = drawer.querySelector('[data-ask-reason]');
+                    if (!sel.value) { sel.setAttribute('aria-invalid', 'true'); sel.focus(); return; }
+                    act(x.dataset.askOk, findRow(openId), sel.value); return;
+                }
+                if (t.closest('[data-ask-cancel]')) { fillDrawer(findRow(openId)); return; }
+                if ((x = t.closest('[data-act]'))) { closeDd(x); act(x.dataset.act, findRow(openId)); }
             });
         }
         document.addEventListener('keydown', function (ev) {

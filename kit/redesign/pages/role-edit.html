@@ -1,0 +1,98 @@
+<div class="as-pagehead">
+  <div>
+    <a class="as-back" href="records.html#users"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>المستخدمون</a>
+    <h2>صلاحيات الأدوار</h2>
+    <p>اختر الدور ثم حدّد ما يستطيع أصحابه فعله. التغيير يسري عند دخولهم التالي.</p>
+  </div>
+</div>
+
+<form class="as-form" data-as-form data-done="records.html#users" data-saved="تم حفظ الصلاحيات." action="#" method="post" novalidate>
+  <div class="as-form__main">
+    <section class="as-fsec" id="sec-role" aria-labelledby="sec-role-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">1</span>
+        <div><h3 id="sec-role-t">الدور</h3><p>الصلاحيات تُحفظ للدور المختار وتنطبق على كل من يحمله.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid">
+          <div class="as-f">
+            <label class="as-f__label" for="r-role">الدور <span class="as-req" aria-hidden="true">*</span></label>
+            <select class="as-select" id="r-role" name="role" required><option value="">اختر</option><option>مدير النظام</option><option>مدير فرع</option><option selected>موظف</option><option>المالية</option><option>اطلاع فقط</option></select>
+            <p class="as-f__hint">«مدير النظام» يملك كل الصلاحيات دائمًا.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="as-fsec" id="sec-cv" aria-labelledby="sec-cv-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">2</span>
+        <div><h3 id="sec-cv-t">السير والحجوزات</h3><p>صلاحيات السير الذاتية الواردة من CVHub والحجز عليها.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-f"><span class="as-f__label">نطاق عرض السير</span><div class="as-choices as-choices--sm" role="radiogroup" aria-label="نطاق عرض السير">
+            <label class="as-choice"><input type="radio" name="cv_scope" value="available" checked><span class="as-choice__txt"><strong>عرض السير المتاحة فقط</strong></span></label>
+            <label class="as-choice"><input type="radio" name="cv_scope" value="all"><span class="as-choice__txt"><strong>عرض كل السير</strong></span></label>
+          </div></div>
+        <div class="as-f"><span class="as-f__label">بيانات السيرة</span>
+          <div class="as-chipset"><label class="as-chipopt"><input type="checkbox" name="perm[]" value="cv.contacts">عرض بيانات التواصل للعاملة</label><label class="as-chipopt"><input type="checkbox" name="perm[]" value="cv.notes">عرض الملاحظات الداخلية</label><label class="as-chipopt"><input type="checkbox" name="perm[]" value="cv.office" checked>عرض المكتب الخارجي</label></div></div>
+        <div class="as-f"><span class="as-f__label">إدارة السير</span>
+          <div class="as-chipset"><label class="as-chipopt"><input type="checkbox" name="perm[]" value="cv.create" checked>إنشاء سيرة</label><label class="as-chipopt"><input type="checkbox" name="perm[]" value="cv.edit" checked>تعديل سيرة</label><label class="as-chipopt"><input type="checkbox" name="perm[]" value="cv.delete">حذف سيرة</label><label class="as-chipopt"><input type="checkbox" name="perm[]" value="cv.suspend">إيقاف سيرة</label><label class="as-chipopt"><input type="checkbox" name="perm[]" value="cv.archive">أرشفة سيرة</label><label class="as-chipopt"><input type="checkbox" name="perm[]" value="cv.fake">وسم سيرة وهمية</label></div></div>
+        <p class="as-fsub">الحجوزات</p>
+        <div class="as-f"><span class="as-f__label">استبدال العاملة</span>
+          <div class="as-chipset"><label class="as-chipopt"><input type="checkbox" name="perm[]" value="booking.replace">استبدال العاملة في الحجز</label></div></div>
+        <div class="as-f"><span class="as-f__label">نطاق فك الحجز</span><div class="as-choices as-choices--sm" role="radiogroup" aria-label="نطاق فك الحجز">
+            <label class="as-choice"><input type="radio" name="unhold_scope" value="mine" checked><span class="as-choice__txt"><strong>فك حجوزاتي فقط</strong></span></label>
+            <label class="as-choice"><input type="radio" name="unhold_scope" value="all"><span class="as-choice__txt"><strong>فك كل الحجوزات</strong></span></label>
+          </div></div>
+        <div class="as-f"><span class="as-f__label">طلبات فك الربط</span>
+          <div class="as-chipset"><label class="as-chipopt"><input type="checkbox" name="perm[]" value="unlink.review">مراجعة طلبات فك الربط</label></div></div>
+        <p class="as-fsub">العملاء</p>
+        <div class="as-f"><span class="as-f__label">العملاء</span>
+          <div class="as-chipset"><label class="as-chipopt"><input type="checkbox" name="perm[]" value="client.view" checked>العملاء: عرض</label><label class="as-chipopt"><input type="checkbox" name="perm[]" value="client.supervise">الإشراف على العملاء</label><label class="as-chipopt"><input type="checkbox" name="perm[]" value="client.merge">دمج العملاء المكررين</label></div></div>
+      </div>
+    </section>
+    <section class="as-fsec" id="sec-other" aria-labelledby="sec-other-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">3</span>
+        <div><h3 id="sec-other-t">الصلاحيات الأخرى</h3><p>العقود والعملاء والمالية والتشغيل والإدارة.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <p class="as-dnote as-dnote--info" style="margin:0"><i class="fa-solid fa-circle-info"></i> <span>صلاحيات العقود والعملاء والمالية والتشغيل والإدارة تبقى كما هي في أسس، وتُعدَّل من شاشة الصلاحيات الحالية. لم يتغير فيها شيء.</span></p>
+      </div>
+    </section>
+  </div>
+
+  <aside class="as-form__aside">
+    <nav class="as-card as-formnav" data-form-nav aria-label="أقسام النموذج">
+      <div class="as-formnav__state"><span>اكتمال البيانات المطلوبة</span><span class="as-num" data-form-pct>0%</span></div>
+      <div class="as-formnav__bar"><div class="as-pbar as-pbar--success"><span class="as-pbar__track"><span style="width:0"></span></span></div></div>
+      <ol></ol>
+    </nav>
+    <div class="as-card as-sum">
+      <h4>ملخص</h4>
+      <dl>
+        <div><dt>الدور</dt><dd data-bind="role" data-empty="لم يُختر بعد"></dd></div>
+        <div><dt>عرض السير</dt><dd data-bind="cv_scope" data-empty="—"></dd></div>
+        <div><dt>فك الحجز</dt><dd data-bind="unhold_scope" data-empty="—"></dd></div>
+        <div><dt>صلاحيات مختارة</dt><dd class="as-num" data-perm-count>0</dd></div>
+      </dl>
+    </div>
+  </aside>
+
+  <div class="as-formbar">
+    <span class="as-formbar__state" data-form-state aria-live="polite"></span>
+    <div class="as-formbar__acts">
+      <a class="as-btn as-btn--ghost" href="records.html#users" data-cancel>إلغاء</a>
+      <button class="as-btn as-btn--primary" type="submit"><i class="fa-solid fa-check"></i>حفظ الصلاحيات</button>
+    </div>
+  </div>
+</form>
+<!-- scripts -->
+<script src="../assets/admin/custom/asuss-forms.js"></script>
+<script>
+  (function () {
+    var f = document.querySelector('form[data-as-form]'), out = document.querySelector('[data-perm-count]');
+    function n() { out.textContent = f.querySelectorAll('input[name="perm[]"]:checked').length; }
+    f.addEventListener('change', n); n();
+  })();
+</script>

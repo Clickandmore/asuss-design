@@ -1,0 +1,233 @@
+<div class="as-pagehead">
+  <div>
+    <a class="as-back" href="portal.html#portal-maids"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>سير المكتب</a>
+    <h2>سيرة ذاتية جديدة</h2>
+    <p>تُرسل السيرة إلى أسس بعد الحفظ، وتظهر لموظفينا حين يعتمدها فريق السير.</p>
+  </div>
+</div>
+
+<form class="as-form" data-as-form data-done="portal.html#portal-maids" data-saved="تم حفظ السيرة الذاتية." action="#" method="post" novalidate>
+  <div class="as-form__main">
+    <section class="as-fsec" id="sec-person" aria-labelledby="sec-person-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">1</span>
+        <div><h3 id="sec-person-t">البيانات الشخصية والجواز</h3><p>كما في الجواز.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <p class="as-dnote as-dnote--info"><i class="fa-solid fa-circle-info"></i> <span>سيرة استقدام باسم المكتب: <strong dir="ltr">Golden Hands Agency</strong>. لا يمكن تغيير المكتب من هنا.</span></p>
+        <input type="hidden" name="kind" value="rec">
+        <div class="as-fgrid">
+          <div class="as-f as-f--full">
+            <label class="as-f__label" for="m-name">الاسم بالإنجليزية <span class="as-req" aria-hidden="true">*</span></label>
+            <input class="as-input" id="m-name" name="name" dir="ltr" required placeholder="As in passport" style="text-transform:uppercase">
+            <p class="as-f__hint">كما في الجواز تمامًا.</p>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="m-nat">الجنسية <span class="as-req" aria-hidden="true">*</span></label>
+            <select class="as-select" id="m-nat" name="nat" required><option value="">اختر</option><option value="ph">الفلبين</option><option value="ke">كينيا</option><option value="ug">أوغندا</option><option value="et">إثيوبيا</option><option value="bd">بنغلاديش</option><option value="lk">سريلانكا</option><option value="id">إندونيسيا</option><option value="in">الهند</option></select>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="m-rel">الديانة <span class="as-req" aria-hidden="true">*</span></label>
+            <select class="as-select" id="m-rel" name="religion" required><option value="">اختر</option><option>مسلمة</option><option>مسيحية</option><option>أخرى</option></select>
+          </div>
+        </div>
+        <div class="as-fgrid as-fgrid--3">
+          <div class="as-f">
+            <label class="as-f__label" for="m-birth">تاريخ الميلاد <span class="as-req" aria-hidden="true">*</span></label>
+            <input class="as-input" id="m-birth" name="birth" type="date" dir="ltr" required>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="m-age">العمر</label>
+            <div class="as-ig"><input class="as-input" id="m-age" name="age" dir="ltr" readonly data-age-from="birth" tabindex="-1"><span class="as-ig__add">سنة</span></div>
+            <p class="as-f__hint">يُحسب من تاريخ الميلاد.</p>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="m-marital">الحالة الاجتماعية</label>
+            <select class="as-select" id="m-marital" name="marital"><option value="">اختر</option><option>عزباء</option><option>متزوجة</option><option>مطلقة</option><option>أرملة</option></select>
+          </div>
+        </div>
+        <div class="as-fgrid as-fgrid--3">
+          <div class="as-f">
+            <label class="as-f__label" for="m-kids">عدد الأطفال</label>
+            <input class="as-input" id="m-kids" name="kids" type="number" min="0" max="15" dir="ltr">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="m-height">الطول</label>
+            <div class="as-ig"><input class="as-input" id="m-height" name="height" type="number" min="120" max="210" dir="ltr"><span class="as-ig__add">سم</span></div>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="m-weight">الوزن</label>
+            <div class="as-ig"><input class="as-input" id="m-weight" name="weight" type="number" min="35" max="150" dir="ltr"><span class="as-ig__add">كجم</span></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <section class="as-fsec" id="sec-work" aria-labelledby="sec-work-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">2</span>
+        <div><h3 id="sec-work-t">العمل والراتب</h3><p>الراتب الشهري للعاملة كما يظهر في السيرة.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid">
+          <div class="as-f">
+            <label class="as-f__label" for="m-job">الوظيفة <span class="as-req" aria-hidden="true">*</span></label>
+            <select class="as-select" id="m-job" name="job" required><option value="">اختر</option><option>عاملة منزلية</option><option>مربية أطفال</option><option>طباخة</option><option>رعاية كبار السن</option></select>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="m-salary">الراتب الشهري <span class="as-req" aria-hidden="true">*</span></label>
+            <div class="as-ig"><input class="as-input" id="m-salary" name="salary" type="number" min="0" step="50" dir="ltr" required><span class="as-ig__add">ر.س</span></div>
+            <p class="as-f__hint">يظهر للعميل في السيرة.</p>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="m-video">رابط فيديو تعريفي</label>
+            <input class="as-input" id="m-video" name="video" type="url" dir="ltr" placeholder="https://" data-pattern="https?://.+" data-err="رابط يبدأ بـ https://">
+            <p class="as-f__hint">بديل عن رفع ملف الفيديو في قسم الوسائط.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="as-fsec" id="sec-exp" aria-labelledby="sec-exp-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">3</span>
+        <div><h3 id="sec-exp-t">الخبرة والمهارات</h3><p>تُستخدم في البحث والترشيح.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-f">
+          <span class="as-f__label">نوع الخبرة <span class="as-req" aria-hidden="true">*</span></span>
+          <div class="as-choices as-choices--sm" role="radiogroup" aria-label="نوع الخبرة">
+            <label class="as-choice"><input type="radio" name="exp" value="none" required><span class="as-choice__txt"><strong>بدون خبرة</strong></span></label>
+            <label class="as-choice"><input type="radio" name="exp" value="yes" required><span class="as-choice__txt"><strong>لها خبرة</strong></span></label>
+          </div>
+        </div>
+        <div class="as-f" data-show-if="exp=yes">
+          <span class="as-f__label">الخبرات حسب الدولة</span>
+          <div class="as-repeat" data-repeat="exp">
+            <div class="as-repeat__row as-repeat__row--3">
+              <div class="as-f"><label class="as-f__label" for="m-expc">الدولة</label><select class="as-select" id="m-expc" name="exp_country[]"><option value="">اختر</option><option>السعودية</option><option>الإمارات</option><option>الكويت</option><option>قطر</option><option>البحرين</option><option>عُمان</option><option>الأردن</option><option>لبنان</option></select></div><div class="as-f"><label class="as-f__label" for="m-expy">عدد السنوات</label><input class="as-input" id="m-expy" name="exp_years[]" type="number" min="1" max="30" dir="ltr"></div><div class="as-f"><label class="as-f__label" for="m-expt">نوع العمل</label><input class="as-input" id="m-expt" name="exp_tasks[]" placeholder="مثال: رعاية أطفال وتنظيف"></div>
+              <button class="as-iconbtn" type="button" data-repeat-del aria-label="حذف الدولة"><i class="fa-regular fa-trash-can"></i></button>
+            </div>
+          </div>
+          <template data-for="exp">
+            <div class="as-repeat__row as-repeat__row--3">
+              <div class="as-f"><select class="as-select" name="exp_country[]" aria-label="الدولة"><option value="">اختر</option><option>السعودية</option><option>الإمارات</option><option>الكويت</option><option>قطر</option><option>البحرين</option><option>عُمان</option><option>الأردن</option><option>لبنان</option></select></div><div class="as-f"><input class="as-input" name="exp_years[]" type="number" min="1" max="30" dir="ltr" aria-label="عدد السنوات"></div><div class="as-f"><input class="as-input" name="exp_tasks[]" aria-label="نوع العمل" placeholder="مثال: رعاية أطفال وتنظيف"></div>
+              <button class="as-iconbtn" type="button" data-repeat-del aria-label="حذف الدولة"><i class="fa-regular fa-trash-can"></i></button>
+            </div>
+          </template>
+          <div><button class="as-btn as-btn--ghost as-btn--sm" type="button" data-repeat-add="exp"><i class="fa-solid fa-plus"></i>إضافة دولة</button></div>
+          <p class="as-f__hint">صف لكل دولة عملت فيها: عدد السنوات ونوع العمل.</p>
+        </div>
+        <div class="as-f">
+          <span class="as-f__label">المهارات</span>
+          <div class="as-chipset"><label class="as-chipopt"><input type="checkbox" name="skills" value="التنظيف">التنظيف</label><label class="as-chipopt"><input type="checkbox" name="skills" value="الطبخ">الطبخ</label><label class="as-chipopt"><input type="checkbox" name="skills" value="رعاية الأطفال">رعاية الأطفال</label><label class="as-chipopt"><input type="checkbox" name="skills" value="رعاية كبار السن">رعاية كبار السن</label><label class="as-chipopt"><input type="checkbox" name="skills" value="الكي">الكي</label><label class="as-chipopt"><input type="checkbox" name="skills" value="الغسيل">الغسيل</label><label class="as-chipopt"><input type="checkbox" name="skills" value="العناية بالحيوانات">العناية بالحيوانات</label></div>
+        </div>
+        <div class="as-f">
+          <span class="as-f__label">اللغات بمستوى الإتقان</span>
+          <div class="as-repeat" data-repeat="lang">
+            <div class="as-repeat__row">
+              <div class="as-f"><label class="as-f__label" for="m-lang">اللغة</label><select class="as-select" id="m-lang" name="lang_name[]"><option value="">اختر</option><option>العربية</option><option>الإنجليزية</option><option>الفرنسية</option><option>التاغالوغية</option><option>السواحيلية</option><option>الأمهرية</option><option>البنغالية</option><option>السنهالية</option><option>الإندونيسية</option></select></div><div class="as-f"><label class="as-f__label" for="m-lvl">مستوى الإتقان</label><select class="as-select" id="m-lvl" name="lang_level[]"><option value="">اختر</option><option>مبتدئة</option><option>جيدة</option><option>ممتازة</option></select></div>
+              <button class="as-iconbtn" type="button" data-repeat-del aria-label="حذف اللغة"><i class="fa-regular fa-trash-can"></i></button>
+            </div>
+          </div>
+          <template data-for="lang">
+            <div class="as-repeat__row">
+              <div class="as-f"><select class="as-select" name="lang_name[]" aria-label="اللغة"><option value="">اختر</option><option>العربية</option><option>الإنجليزية</option><option>الفرنسية</option><option>التاغالوغية</option><option>السواحيلية</option><option>الأمهرية</option><option>البنغالية</option><option>السنهالية</option><option>الإندونيسية</option></select></div><div class="as-f"><select class="as-select" name="lang_level[]" aria-label="مستوى الإتقان"><option value="">اختر</option><option>مبتدئة</option><option>جيدة</option><option>ممتازة</option></select></div>
+              <button class="as-iconbtn" type="button" data-repeat-del aria-label="حذف اللغة"><i class="fa-regular fa-trash-can"></i></button>
+            </div>
+          </template>
+          <div><button class="as-btn as-btn--ghost as-btn--sm" type="button" data-repeat-add="lang"><i class="fa-solid fa-plus"></i>إضافة لغة</button></div>
+        </div>
+        <div class="as-f">
+          <span class="as-f__label">الحقول الإضافية</span>
+          <div class="as-repeat" data-repeat="extra">
+            <div class="as-repeat__row">
+              <div class="as-f"><label class="as-f__label" for="m-xn">اسم الحقل</label><input class="as-input" id="m-xn" name="extra_key[]" placeholder="مثال: ملاحظة الطول"></div><div class="as-f"><label class="as-f__label" for="m-xv">القيمة</label><input class="as-input" id="m-xv" name="extra_val[]"></div>
+              <button class="as-iconbtn" type="button" data-repeat-del aria-label="حذف الحقل"><i class="fa-regular fa-trash-can"></i></button>
+            </div>
+          </div>
+          <template data-for="extra">
+            <div class="as-repeat__row">
+              <div class="as-f"><input class="as-input" name="extra_key[]" aria-label="اسم الحقل" placeholder="مثال: ملاحظة الطول"></div><div class="as-f"><input class="as-input" name="extra_val[]" aria-label="القيمة"></div>
+              <button class="as-iconbtn" type="button" data-repeat-del aria-label="حذف الحقل"><i class="fa-regular fa-trash-can"></i></button>
+            </div>
+          </template>
+          <div><button class="as-btn as-btn--ghost as-btn--sm" type="button" data-repeat-add="extra"><i class="fa-solid fa-plus"></i>إضافة حقل</button></div>
+          <p class="as-f__hint">تأتي من الحقول الإضافية في CVHub، ولا تظهر في السيرة المولّدة تلقائيًا.</p>
+        </div>
+      </div>
+    </section>
+    <section class="as-fsec" id="sec-media" aria-labelledby="sec-media-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">4</span>
+        <div><h3 id="sec-media-t">الوسائط والقالب</h3><p>الصور والفيديو وشكل السيرة المولّدة.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid">
+          <div class="as-f">
+            <label class="as-f__label" for="m-tpl">القالب</label>
+            <select class="as-select" id="m-tpl" name="template"><option>القالب الأساسي</option><option>قالب الفلبين</option><option>قالب أفريقيا</option><option>قالب جنوب آسيا</option></select>
+            <p class="as-f__hint">يحدد شكل صورة السيرة المولّدة.</p>
+          </div>
+        </div>
+        <div class="as-fgrid">
+          <div class="as-f">
+            <span class="as-f__label">الصورة الشخصية</span>
+            <label class="as-drop as-drop--photo"><input type="file" name="photo" accept="image/jpeg,image/png,image/webp"><span class="as-drop__icon"><i class="fa-solid fa-camera"></i></span><span class="as-drop__txt"><strong>صورة شخصية</strong><span>JPEG أو PNG أو WebP، خلفية فاتحة</span></span></label>
+          </div>
+          <div class="as-f">
+            <span class="as-f__label">صورة السيرة المولّدة</span>
+            <div class="as-drop as-drop--photo as-drop--static"><span class="as-drop__icon"><i class="fa-regular fa-image"></i></span><span class="as-drop__txt"><strong>تُولَّد بعد الحفظ</strong><span>ينشئها النظام من القالب والبيانات، ولا تُرفع يدويًا.</span></span></div>
+            <div><button class="as-btn as-btn--ghost as-btn--sm" type="button" data-regen><i class="fa-solid fa-rotate"></i>إعادة توليد</button></div>
+          </div>
+          <div class="as-f">
+            <span class="as-f__label">المعرض</span>
+            <label class="as-drop"><input type="file" name="gallery[]" accept="image/jpeg,image/png,image/webp" multiple><span class="as-drop__icon"><i class="fa-regular fa-images"></i></span><span class="as-drop__txt"><strong>اسحب الصور هنا أو اختَرها</strong><span>عدة صور JPEG أو PNG أو WebP، حتى 15 ميجابايت للصورة</span></span></label>
+          </div>
+          <div class="as-f">
+            <span class="as-f__label">الفيديو</span>
+            <label class="as-drop"><input type="file" name="video_file" accept="video/mp4,video/webm,video/quicktime"><span class="as-drop__icon"><i class="fa-solid fa-film"></i></span><span class="as-drop__txt"><strong>اسحب الفيديو هنا أو اختره</strong><span>MP4 أو WebM أو MOV، حتى 100 ميجابايت ومدة حتى 120 ثانية</span></span></label>
+          </div>
+          <div class="as-f">
+            <span class="as-f__label">صورة الجواز</span>
+            <label class="as-drop"><input type="file" name="passport_file" accept=".pdf,image/*"><span class="as-drop__icon"><i class="fa-regular fa-id-card"></i></span><span class="as-drop__txt"><strong>اسحب الملف هنا أو اختره</strong><span>PDF أو صورة، حتى 10 ميجابايت</span></span></label>
+          </div>
+        </div>
+        <p class="as-f__hint" style="margin:0">حدود الحجم والمدة تأتي من «<a href="settings.html">إعدادات السير الذاتية والمكاتب</a>» وتُفحص عند الرفع.</p>
+      </div>
+    </section>
+  </div>
+
+  <aside class="as-form__aside">
+    <nav class="as-card as-formnav" data-form-nav aria-label="أقسام النموذج">
+      <div class="as-formnav__state"><span>اكتمال البيانات المطلوبة</span><span class="as-num" data-form-pct>0%</span></div>
+      <div class="as-formnav__bar"><div class="as-pbar as-pbar--success"><span class="as-pbar__track"><span style="width:0"></span></span></div></div>
+      <ol></ol>
+    </nav>
+    <div class="as-card as-sumcard" aria-label="معاينة بطاقة السيرة">
+      <div class="as-sumcard__photo"><span class="as-ava as-ava--xl" data-photo-of="photo" style="background:#fff center/cover;color:#1a5f9e"><i class="fa-solid fa-user"></i></span></div>
+      <div class="as-sumcard__body">
+        <strong data-bind="name" data-empty="اسم العاملة" style="text-transform:uppercase"></strong>
+        <span data-bind="nat+job" data-empty="الجنسية · الوظيفة"></span>
+        <div style="margin-top:8px"><span class="as-money"><span class="as-num" data-bind="salary" data-format="num" data-empty="—"></span> <small>ر.س / شهريًا</small></span></div>
+      </div>
+      <p class="as-sumcard__tip">هكذا تظهر البطاقة في قائمة سير المكتب.</p>
+    </div>
+  </aside>
+
+  <div class="as-formbar">
+    <span class="as-formbar__state" data-form-state aria-live="polite"></span>
+    <div class="as-formbar__acts">
+      <a class="as-btn as-btn--ghost" href="portal.html#portal-maids" data-cancel>إلغاء</a>
+      <button class="as-btn as-btn--secondary" type="submit" data-again>حفظ وإضافة أخرى</button>
+      <button class="as-btn as-btn--primary" type="submit"><i class="fa-solid fa-check"></i>حفظ السيرة</button>
+    </div>
+  </div>
+</form>
+<!-- scripts -->
+<script src="../assets/admin/custom/asuss-forms.js"></script>
+<script>
+  // «إعادة توليد»: in asuss this queues the CV image job again
+  document.querySelector('[data-regen]').addEventListener('click', function () {
+    if (window.AsUI && AsUI.toast) AsUI.toast('بدأت إعادة توليد صورة السيرة.');
+  });
+</script>

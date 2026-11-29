@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سير المكتب | أسس الإنجاز للاستقدام</title>
+<link rel="icon" href="../assets/admin/assets/img/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../assets/admin/custom/kit-overrides.css">
+</head>
+<body class="as-app">
+<a class="as-sr" href="#as-content">تخطَّ إلى المحتوى</a>
+<div class="as-layout">
+
+<aside class="as-sidebar" aria-label="القائمة الرئيسية">
+  <div class="as-rail">
+    <a class="as-rail__logo" href="dashboard.html" aria-label="أسس الإنجاز — لوحة المعلومات"><img src="../assets/web/assets/images/logo-mark-white.svg" alt=""></a>
+    <ul class="as-rail__list">
+<li><button class="as-rail__btn is-active" type="button" data-dept="portal" aria-pressed="true" title="بوابة المكتب"><i class="fa-solid fa-building-flag" aria-hidden="true"></i><span>بوابة المكتب</span></button></li>
+    </ul>
+    <div class="as-rail__foot">
+      <button class="as-rail__btn as-rail__toggle" type="button" data-as-toggle-panel aria-label="إخفاء أو إظهار القائمة" title="إخفاء أو إظهار القائمة"><i class="fa-solid fa-table-columns" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div class="as-panel">
+    <div class="as-panel__head">
+      <p class="as-panel__title">بوابة المكتب</p>
+      <button class="as-iconbtn as-sidebar__close" type="button" data-as-close-nav aria-label="إغلاق القائمة"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="as-sidebar__search">
+      <label class="as-flt">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <span class="as-sr">فلترة القائمة</span>
+        <input id="as-nav-search" type="search" placeholder="فلترة القائمة" autocomplete="off">
+        <button class="as-flt__x" type="button" data-as-nav-clear aria-label="مسح"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      </label>
+      <p class="as-panel__meta" aria-live="polite"></p>
+    </div>
+    <nav class="as-nav" data-current="portal">
+<section class="as-pane" data-dept="portal" aria-label="بوابة المكتب">
+<p class="as-pane__title"><i class="fa-solid fa-building-flag" aria-hidden="true"></i><span>بوابة المكتب</span></p>
+<div class="as-nav__group">
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="portal.html#portal-maids"><span class="as-nav__text">سير المكتب</span><span class="as-nav__count as-num">64</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="portal-maid-create.html"><span class="as-nav__text">إضافة سيرة</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="portal.html#portal-unlink"><span class="as-nav__text">طلبات فك الربط</span><span class="as-nav__count as-num">2</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="portal.html#portal-cancellations"><span class="as-nav__text">الإلغاءات</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="portal-account.html"><span class="as-nav__text">الحساب</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+</ul></div>
+</section>
+      <div class="as-nav__empty"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><b></b><p>جرّب كلمة أخرى، مثل «رحلات» أو «طيران».</p><button class="as-lnk" type="button" data-as-nav-to-records><span></span><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button></div>
+    </nav>
+    <div class="as-panel__hint"><span><kbd>Enter</kbd>يفتح الأول</span><span><kbd>Esc</kbd>يمسح</span></div>
+    <div class="as-me as-dd">
+      <span class="as-avatar">G</span>
+      <div class="as-me__who"><b>Golden Hands Agency</b><small>مستخدم البوابة</small></div>
+      <button class="as-iconbtn" type="button" data-as-dd aria-expanded="false" aria-haspopup="true" aria-label="حسابي"><i class="fa-solid fa-ellipsis"></i></button>
+      <div class="as-dd__menu">
+        <a href="portal-account.html"><i class="fa-regular fa-user"></i>الحساب</a>
+        <a href="#" data-route="/lang/en"><i class="fa-solid fa-language"></i>English</a>
+        <div class="as-dd__sep"></div>
+        <a href="login.html"><i class="fa-solid fa-arrow-right-from-bracket fa-flip-horizontal"></i>تسجيل الخروج</a>
+      </div>
+    </div>
+  </div>
+</aside>
+<div class="as-overlay" aria-hidden="true"></div>
+
+<div class="as-main">
+  <header class="as-topbar">
+    <button class="as-iconbtn as-topbar__menu" type="button" data-as-open-nav aria-label="فتح القائمة"><i class="fa-solid fa-bars"></i></button>
+    <div class="as-topbar__title">
+      <ol class="as-crumbs"><li>بوابة المكتب</li><li>سير المكتب</li></ol>
+      <h1>سير المكتب</h1>
+    </div>
+    <label class="as-search as-topbar__search">
+      <span class="as-sr">بحث في السجلات</span>
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input id="as-records-search" type="search" placeholder="ابحث باسم العاملة أو رقم المرجع أو الجواز" autocomplete="off">
+      <kbd aria-hidden="true">/</kbd>
+    </label>
+    <div class="as-topbar__actions">
+      <div class="as-dd">
+        <button class="as-iconbtn" type="button" data-as-dd aria-expanded="false" aria-label="الإشعارات، 3 جديدة"><i class="fa-regular fa-bell"></i><span class="as-dot"></span></button>
+        <div class="as-dd__menu" style="min-width:300px">
+          <p class="as-dd__head">الإشعارات</p>
+          <a href="portal.html#portal-unlink/clarify"><i class="fa-solid fa-circle-question"></i>طلب فك ربط يحتاج توضيحًا</a>
+          <a href="portal.html#portal-maids/incomplete"><i class="fa-solid fa-image"></i>5 سير بصور ناقصة</a>
+          <a href="portal.html#portal-cancellations"><i class="fa-solid fa-ban"></i>إيقاف سيرة بسبب انتهاء الجواز</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="as-content" id="as-content">
+<!-- بوابة المكتب الخارجي: the same «السجلات» screen, with the agency's own lists only (no Asuss clients or finance) -->
+<div class="as-rec" data-as-records>
+  <div class="as-pagehead as-rec__head">
+    <div>
+      <h2 data-rec-title>السجلات</h2>
+      <p data-rec-desc></p>
+    </div>
+    <div class="as-pagehead__actions">
+      <div class="as-dd">
+        <button class="as-btn as-btn--secondary" type="button" data-as-dd aria-expanded="false" aria-haspopup="true"><i class="fa-solid fa-arrow-up-from-bracket"></i>تصدير</button>
+        <div class="as-dd__menu">
+          <button type="button" data-export="Excel"><i class="fa-solid fa-file-excel"></i>Excel</button>
+          <button type="button" data-export="PDF"><i class="fa-solid fa-file-pdf"></i>PDF</button>
+          <button type="button" data-export="print"><i class="fa-solid fa-print"></i>طباعة</button>
+        </div>
+      </div>
+      <a class="as-btn as-btn--primary" href="#" data-rec-new><i class="fa-solid fa-plus"></i><span>جديد</span></a>
+    </div>
+  </div>
+
+  <nav class="as-rectabs" role="tablist" aria-label="السجلات" data-rec-tabs></nav>
+
+  <section class="as-card as-rec__card" aria-live="polite" aria-busy="false">
+    <div class="as-rec__top">
+      <div class="as-chips" role="group" aria-label="تصفية حسب الحالة" data-rec-chips></div>
+    </div>
+
+    <div class="as-rec__bar">
+      <label class="as-search as-rec__search">
+        <span class="as-sr">بحث في السجلات</span>
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input type="search" data-rec-q autocomplete="off">
+      </label>
+      <div class="as-rec__tools">
+        <span class="as-fsel" data-rec-sortbox hidden></span>
+        <div class="as-seg" data-rec-view role="group" aria-label="طريقة العرض" hidden>
+          <button type="button" data-view="table" aria-pressed="true" title="جدول"><i class="fa-solid fa-list"></i><span class="as-sr">جدول</span></button>
+          <button type="button" data-view="cards" aria-pressed="false" title="بطاقات"><i class="fa-solid fa-grip"></i><span class="as-sr">بطاقات</span></button>
+          <button type="button" data-view="board" aria-pressed="false" title="لوحة حسب الحالة" hidden><i class="fa-solid fa-table-columns"></i><span class="as-sr">لوحة</span></button>
+        </div>
+        <div class="as-seg" data-rec-density role="group" aria-label="كثافة الصفوف">
+          <button type="button" data-density="comfortable" aria-pressed="true" title="مريح"><i class="fa-solid fa-bars"></i><span class="as-sr">مريح</span></button>
+          <button type="button" data-density="compact" aria-pressed="false" title="مضغوط"><i class="fa-solid fa-align-justify"></i><span class="as-sr">مضغوط</span></button>
+        </div>
+        <div class="as-dd">
+          <button class="as-btn as-btn--secondary as-btn--icon" type="button" data-as-dd aria-expanded="false" aria-haspopup="true" title="الأعمدة"><i class="fa-solid fa-table-columns"></i><span class="as-sr">الأعمدة</span></button>
+          <div class="as-dd__menu as-dd__menu--cols" data-rec-cols></div>
+        </div>
+      </div>
+      <div class="as-rec__filters" data-rec-filters></div>
+    </div>
+
+    <div class="as-rec__more" id="as-rec-more" data-rec-more hidden></div>
+
+    <div class="as-rec__pills" data-rec-pills hidden></div>
+
+    <div class="as-rec__bulk" data-rec-bulk hidden>
+      <strong><span class="as-num" data-rec-selcount>0</span> محدد</strong>
+      <div class="as-rec__bulkacts" data-rec-bulkacts></div>
+      <button type="button" class="as-btn as-btn--sm as-btn--ghost" data-rec-clearsel>إلغاء التحديد</button>
+    </div>
+
+    <div class="as-rec__scroll" data-rec-scroll>
+      <table class="as-table as-rtable" data-rec-table><thead></thead><tbody></tbody></table>
+      <div class="as-rcards" data-rec-cards hidden></div>
+      <div class="as-board" data-rec-board hidden></div>
+      <div class="as-rec__empty" data-rec-empty hidden>
+        <span class="as-rec__emptyicon"><i class="fa-solid fa-magnifying-glass"></i></span>
+        <strong>لا توجد سجلات مطابقة</strong>
+        <p>جرّب كلمة بحث أخرى أو أزل بعض الفلاتر.</p>
+        <button type="button" class="as-btn as-btn--secondary" data-rec-reset><i class="fa-solid fa-rotate-left"></i>مسح البحث والفلاتر</button>
+      </div>
+    </div>
+
+    <div class="as-rec__foot">
+      <span data-rec-range></span>
+      <label class="as-rec__size">صفوف الصفحة
+        <select class="as-select as-select--sm" data-rec-size>
+          <option value="10">10</option><option value="25">25</option><option value="50">50</option><option value="100">100</option>
+        </select>
+      </label>
+      <nav class="as-pager" aria-label="الصفحات" data-rec-pager></nav>
+    </div>
+  </section>
+</div>
+
+<!-- details of one record: opens from the row, ↑ ↓ move between rows, Esc closes -->
+<div class="as-drawer" data-rec-drawer hidden>
+  <div class="as-drawer__veil" aria-hidden="true"></div>
+  <aside class="as-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="as-drawer-title">
+    <header class="as-drawer__head">
+      <div class="as-drawer__nav">
+        <button type="button" class="as-iconbtn as-iconbtn--sm" data-drawer-prev aria-label="السجل السابق" title="السابق (↑)"><i class="fa-solid fa-chevron-up"></i></button>
+        <button type="button" class="as-iconbtn as-iconbtn--sm" data-drawer-next aria-label="السجل التالي" title="التالي (↓)"><i class="fa-solid fa-chevron-down"></i></button>
+        <span class="as-drawer__pos" data-drawer-pos></span>
+      </div>
+      <button type="button" class="as-iconbtn" data-drawer-close aria-label="إغلاق التفاصيل"><i class="fa-solid fa-xmark"></i></button>
+    </header>
+    <div class="as-drawer__title">
+      <p data-drawer-eyebrow></p>
+      <h3 id="as-drawer-title" data-drawer-title></h3>
+    </div>
+    <div class="as-drawer__body" data-drawer-body></div>
+    <footer class="as-drawer__foot" data-drawer-foot></footer>
+  </aside>
+</div>
+  </main>
+</div>
+</div>
+<script src="../assets/admin/custom/asuss-ui.js"></script>
+<script src="../assets/admin/custom/asuss-records.js"></script>
+<script src="../kit/records-mock.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var R = AsRecords, esc = R.esc, REASONS = R.mock.REASONS;
+  function st(list, id) { return list.filter(function (s) { return s.id === id; })[0] || { label: id, tone: 'neutral' }; }
+  function sb(list, id) { var s = st(list, id); return R.badge(s.label, s.tone); }
+  function years(n) { return n === 0 ? 'بدون خبرة' : n === 1 ? 'سنة' : n === 2 ? 'سنتان' : n <= 10 ? n + ' سنوات' : n + ' سنة'; }
+
+  // the agency sees the CV status, never the client, the sales staff or Asuss prices
+  var CV_ST = [
+    { id: 'available', label: 'متاحة', tone: 'success' }, { id: 'reserved', label: 'محجوزة', tone: 'info' },
+    { id: 'contracted', label: 'متعاقد عليها', tone: 'info' }, { id: 'msaned', label: 'مرتبطة بمساند', tone: 'info' },
+    { id: 'unavailable', label: 'غير متاحة', tone: 'neutral' },
+    { id: 'suspended', label: 'ملف موقوف', tone: 'danger', more: true }, { id: 'incomplete', label: 'غير مكتملة', tone: 'warning', more: true },
+    { id: 'arrived', label: 'وصلت', tone: 'neutral', more: true }
+  ];
+  var UNLINK_ST = [{ id: 'open', label: 'المفتوحة', ids: ['pending', 'clarify'] }, { id: 'pending', label: 'معلّق', tone: 'warning' }, { id: 'clarify', label: 'يحتاج توضيح', tone: 'warning' }, { id: 'accepted', label: 'مقبول', tone: 'success' }, { id: 'rejected', label: 'مرفوض', tone: 'neutral' }];
+  var ACT = { release: 'فك الحجز', suspend: 'إيقاف الملف', unavailable: 'غير متاحة', stalled: 'متعثّرة', backout: 'باك اوت', archive: 'أرشفة' };
+  var CANCEL_ST = Object.keys(ACT).map(function (k) { return { id: k, label: ACT[k], tone: k === 'suspend' ? 'danger' : k === 'backout' || k === 'stalled' ? 'warning' : 'neutral' }; });
+
+  R.init({ default: 'portal-maids', entities: [
+    {
+      id: 'portal-maids', tab: 'سير المكتب', title: 'سير المكتب', one: 'السيرة', dept: 'بوابة المكتب', icon: 'fa-id-card', total: 64,
+      desc: 'سير Golden Hands Agency وحالتها لدى أسس. السيرة الناقصة لا تظهر للعملاء حتى تُستكمل.',
+      searchHint: 'الاسم، رقم المرجع أو الجواز',
+      create: { label: 'إضافة سيرة', href: 'portal-maid-create.html' },
+      statuses: CV_ST, sort: ['added', 'desc'],
+      sorts: [['added', 'desc', 'الأحدث'], ['added', 'asc', 'الأقدم'], ['age', 'asc', 'العمر: الأصغر'], ['name', 'asc', 'الاسم']],
+      range: { label: 'تاريخ الإضافة' },
+      flags: [{ key: 'novideo', label: 'بلا فيديو', icon: 'fa-video-slash' }, { key: 'nophotos', label: 'صور ناقصة', icon: 'fa-image' }],
+      columns: [
+        { key: 'name', label: 'العاملة', fixed: true, primary: true, sort: 'name', render: function (r) { return R.person(r.name, r.ref + ' · ' + r.passport, { subNum: true }); } },
+        { key: 'age', label: 'العمر', sort: 'age', render: function (r) { return R.n(r.age); } },
+        { key: 'exp', label: 'الخبرة', render: function (r) { return r.exp ? esc(years(r.exp)) : R.none('بدون خبرة'); } },
+        { key: 'salary', label: 'الراتب', num: true, render: function (r) { return R.money(r.salary); } },
+        { key: 'media', label: 'الوسائط', render: function (r) { return r.noPhotos ? '<span class="as-late"><i class="fa-solid fa-image"></i> صور ناقصة</span>' : r.video ? '<span class="as-yes"><i class="fa-solid fa-check"></i>مكتملة</span>' : '<span class="as-none"><i class="fa-solid fa-video-slash"></i> بلا فيديو</span>'; } },
+        { key: 'status', label: 'الحالة', render: function (r) { return sb(CV_ST, r.status); } },
+        { key: 'added', label: 'أُضيفت', sort: 'added', render: function (r) { return R.two(R.ago(r.addedAgo), r.added, { subNum: true }); } }
+      ],
+      board: { card: function (r) { return R.avatar(r.name) + R.two(r.name, r.ref + ' · ' + r.age + ' سنة'); } },
+      drawerTitle: function (r) { return esc(r.name) + ' ' + sb(CV_ST, r.status); },
+      detail: function (r) {
+        return (r.noPhotos ? R.note('<i class="fa-solid fa-image"></i> الصور ناقصة: أضف الصورة الشخصية وصورتين على الأقل للمعرض.', 'warning') : '') +
+          (r.status === 'reserved' ? R.note('<i class="fa-regular fa-bookmark"></i> محجوزة لعميل لدى أسس. لا يمكن تعديل الحالة حتى ينتهي الحجز.', 'info') : '') +
+          R.section('السيرة', R.dl([['رقم المرجع', '<span class="as-num">' + esc(r.ref) + '</span>', true], ['الجواز', '<span class="as-num">' + r.passport + '</span>', true], ['الجنسية', r.nat], ['العمر', String(r.age)], ['الخبرة', years(r.exp)], ['الراتب', R.money(r.salary), true], ['الفيديو', r.video ? 'مرفوع' : 'لا يوجد'], ['أُضيفت', R.date(r.added), true]]));
+      },
+      actions: function (r) {
+        var out = [{ label: 'تعديل', icon: 'fa-pen', href: 'portal-maid-create.html' }];
+        if (r.status === 'available') out.push({ label: 'غير متاحة', icon: 'fa-eye-slash', reasons: REASONS.unavailable });
+        if (r.status === 'contracted' || r.status === 'msaned') out.push({ label: 'طلب فك الربط', icon: 'fa-link-slash', reasons: ['العاملة رفضت السفر', 'ظروف عائلية طارئة', 'رسبت في الفحص الطبي', 'خطأ في ربط السيرة'], reasonLabel: 'سبب الطلب', hint: 'يصل الطلب إلى أسس للمراجعة؛ العقد لا يتغير حتى يُقبل.' });
+        if (r.status === 'unavailable') out.push({ label: 'إعادة الإتاحة', icon: 'fa-rotate-left' });
+        return out;
+      }
+    },
+    {
+      id: 'portal-unlink', tab: 'طلبات فك الربط', title: 'طلبات فك الربط', one: 'الطلب', dept: 'بوابة المكتب', icon: 'fa-link-slash', total: 6,
+      desc: 'طلبات المكتب لفك ربط عاملة من عقدها، ورد أسس عليها.',
+      searchHint: 'رقم الطلب أو اسم العاملة',
+      create: { label: 'طلب جديد', href: 'portal.html#portal-maids/contracted' },
+      statuses: UNLINK_ST, defaultStatus: 'open', sort: ['age', 'asc'],
+      columns: [
+        { key: 'ref', label: 'الطلب', fixed: true, primary: true, sort: 'id', render: function (r) { return R.two(r.ref, r.at, { num: true, subNum: true }); } },
+        { key: 'maid', label: 'العاملة', render: function (r) { return R.person(r.maid, r.maidRef, { subNum: true }); } },
+        { key: 'reason', label: 'السبب', render: function (r) { return esc(r.reason); } },
+        { key: 'reply', label: 'رد أسس', render: function (r) { return r.reply ? esc(r.reply) : R.none('لم يُرد بعد'); } },
+        { key: 'status', label: 'الحالة', render: function (r) { return sb(UNLINK_ST, r.status); } }
+      ],
+      drawerTitle: function (r) { return 'طلب <span class="as-num">' + esc(r.ref) + '</span> ' + sb(UNLINK_ST, r.status); },
+      detail: function (r) {
+        return (r.status === 'clarify' ? R.note('<i class="fa-solid fa-circle-question"></i> طلبت أسس توضيحًا: ' + esc(r.reply), 'warning') : '') +
+          R.section('الطلب', R.dl([['العاملة', r.maid + ' · ' + r.maidRef], ['السبب', r.reason], ['تاريخ الطلب', R.date(r.at), true], ['رد أسس', r.reply]]));
+      },
+      actions: function (r) { return r.status === 'clarify' ? [{ label: 'إرسال التوضيح', icon: 'fa-reply' }] : r.status === 'pending' ? [{ label: 'سحب الطلب', icon: 'fa-rotate-left' }] : []; }
+    },
+    {
+      id: 'portal-cancellations', tab: 'الإلغاءات', title: 'الإلغاءات', one: 'الإجراء', dept: 'بوابة المكتب', icon: 'fa-ban', total: 24,
+      desc: 'ما حدث لسير المكتب من فك حجز أو إيقاف أو باك اوت، وسببه.',
+      searchHint: 'اسم العاملة أو السبب',
+      create: { label: 'سير المكتب', href: 'portal.html#portal-maids' },
+      statuses: CANCEL_ST, sort: ['at', 'desc'],
+      range: { label: 'تاريخ الإجراء' },
+      columns: [
+        { key: 'maid', label: 'العاملة', fixed: true, primary: true, render: function (r) { return R.person(r.maid, r.maidRef, { subNum: true }); } },
+        { key: 'status', label: 'الإجراء', render: function (r) { return sb(CANCEL_ST, r.status); } },
+        { key: 'reason', label: 'السبب', render: function (r) { return esc(r.reason); } },
+        { key: 'by', label: 'من', render: function (r) { return esc(r.by); } },
+        { key: 'at', label: 'التاريخ', sort: 'at', render: function (r) { return R.date(r.at); } }
+      ],
+      drawerTitle: function (r) { return esc(r.maid) + ' ' + sb(CANCEL_ST, r.status); },
+      detail: function (r) { return R.section('السبب', '<blockquote class="as-quote">' + esc(r.reason) + '</blockquote>') + R.section('الإجراء', R.dl([['العاملة', r.maid + ' · ' + r.maidRef], ['من', r.by], ['التاريخ', R.date(r.at), true]])); },
+      actions: function () { return [{ label: 'فتح السيرة', icon: 'fa-id-card', href: 'portal.html#portal-maids' }]; }
+    }
+  ] });
+});
+</script>
+<script src="../kit/kit.js"></script>
+</body>
+</html>

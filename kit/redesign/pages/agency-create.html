@@ -1,0 +1,171 @@
+<div class="as-pagehead">
+  <div>
+    <a class="as-back" href="records.html#agencies"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>المكاتب الخارجية</a>
+    <h2>مكتب خارجي جديد</h2>
+    <p>مكتب يرسل السير ويعمل من بوابته. الأسعار والاستحقاقات تُضبط في أسس لا هنا.</p>
+  </div>
+</div>
+
+<form class="as-form" data-as-form data-done="records.html#agencies" data-saved="تم حفظ المكتب الخارجي." action="#" method="post" novalidate>
+  <div class="as-form__main">
+    <section class="as-fsec" id="sec-basic" aria-labelledby="sec-basic-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">1</span>
+        <div><h3 id="sec-basic-t">البيانات الأساسية</h3><p>كما في السجل التجاري للمكتب.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid">
+          <div class="as-f">
+            <label class="as-f__label" for="a-ar">الاسم بالعربية <span class="as-req" aria-hidden="true">*</span></label>
+            <input class="as-input" id="a-ar" name="name_ar" required placeholder="مثال: مكتب الأيدي الذهبية">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="a-en">الاسم بالإنجليزية <span class="as-req" aria-hidden="true">*</span></label>
+            <input class="as-input" id="a-en" name="name_en" dir="ltr" required placeholder="Golden Hands Agency">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="a-code">الرمز</label>
+            <input class="as-input" id="a-code" name="code" dir="ltr" maxlength="6" style="text-transform:uppercase" data-pattern="[A-Za-z0-9]{2,6}" data-err="من 2 إلى 6 أحرف أو أرقام" placeholder="GHA">
+            <p class="as-f__hint">اختصار قصير يظهر في أرقام السير.</p>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="a-country">الدولة <span class="as-req" aria-hidden="true">*</span></label>
+            <select class="as-select" id="a-country" name="country" required><option value="">اختر</option><option>الفلبين</option><option>كينيا</option><option>أوغندا</option><option>إثيوبيا</option><option>بنغلاديش</option><option>سريلانكا</option><option>إندونيسيا</option><option>الهند</option></select>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="a-nat">الجنسية <span class="as-req" aria-hidden="true">*</span></label>
+            <select class="as-select" id="a-nat" name="nationality" required><option value="">اختر</option><option>فلبينية</option><option>كينية</option><option>أوغندية</option><option>إثيوبية</option><option>بنغالية</option><option>سريلانكية</option><option>إندونيسية</option><option>هندية</option></select>
+            <p class="as-f__hint">الجنسية مرتبطة بأسعار الاستقدام في أسس.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="as-fsec" id="sec-contact" aria-labelledby="sec-contact-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">2</span>
+        <div><h3 id="sec-contact-t">المسؤول والتواصل</h3><p>من نتواصل معه في شؤون السير والعقود.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid">
+          <div class="as-f">
+            <label class="as-f__label" for="a-contact">اسم المسؤول</label>
+            <input class="as-input" id="a-contact" name="contact" autocomplete="off">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="a-phone">الجوال</label>
+            <div class="as-ig as-ig--pre" dir="ltr"><span class="as-ig__add">+</span><input class="as-input" id="a-phone" name="phone" dir="ltr" inputmode="tel" data-pattern="\d{8,15}" data-err="الجوال مع رمز الدولة، من 8 إلى 15 رقمًا" placeholder="63 9XX XXX XXXX"></div>
+            <p class="as-f__hint">اكتب الرقم مع رمز الدولة.</p>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="a-email">البريد الإلكتروني</label>
+            <input class="as-input" id="a-email" name="email" type="email" dir="ltr" autocomplete="off" data-pattern="[^@\s]+@[^@\s]+\.[^@\s]+" data-err="اكتب بريدًا صحيحًا مثل name@example.com" placeholder="name@example.com">
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="as-fsec" id="sec-status" aria-labelledby="sec-status-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">3</span>
+        <div><h3 id="sec-status-t">الحالة والظهور</h3><p>الموقوف لا يرسل سيرًا جديدة، والمخفي لا تظهر سيره للموظفين.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-f">
+          <span class="as-f__label">الحالة</span>
+          <div class="as-choices as-choices--sm" role="radiogroup" aria-label="الحالة">
+            <label class="as-choice"><input type="radio" name="status" value="active" checked><span class="as-choice__txt"><strong>نشط</strong></span></label>
+            <label class="as-choice"><input type="radio" name="status" value="suspended"><span class="as-choice__txt"><strong>موقوف</strong></span></label>
+          </div>
+        </div>
+        <label class="as-switch">
+          <span class="as-switch__txt"><strong>ظاهر للموظفين</strong><span>إخفاء المكتب يخفي سيره من قوائم الموظفين والبحث والتصدير واختيار العاملة في العقود.</span></span>
+          <input type="checkbox" role="switch" name="visible" value="1" checked>
+        </label>
+      </div>
+    </section>
+    <section class="as-fsec" id="sec-users" aria-labelledby="sec-users-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">4</span>
+        <div><h3 id="sec-users-t">مستخدمو البوابة</h3><p>حسابات موظفي المكتب الذين يدخلون بوابته.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-f">
+          <div class="as-repeat" data-repeat="users">
+            <div class="as-repeat__row as-repeat__row--3">
+              <div class="as-f"><label class="as-f__label" for="a-un">الاسم</label><input class="as-input" id="a-un" name="user_name[]" autocomplete="off"></div>
+              <div class="as-f"><label class="as-f__label" for="a-ue">البريد الإلكتروني</label><input class="as-input" id="a-ue" name="user_email[]" type="email" dir="ltr" autocomplete="off" data-pattern="[^@\s]+@[^@\s]+\.[^@\s]+" data-err="اكتب بريدًا صحيحًا مثل name@example.com" placeholder="name@example.com"></div>
+              <div class="as-f"><label class="as-f__label" for="a-ur">الصلاحية</label><select class="as-select" id="a-ur" name="user_role[]"><option value="">اختر</option><option>مدير المكتب</option><option>مدخل بيانات</option></select></div>
+              <button class="as-iconbtn" type="button" data-repeat-del aria-label="حذف المستخدم"><i class="fa-regular fa-trash-can"></i></button>
+            </div>
+          </div>
+          <template data-for="users">
+            <div class="as-repeat__row as-repeat__row--3">
+              <div class="as-f"><input class="as-input" name="user_name[]" aria-label="الاسم" autocomplete="off"></div>
+              <div class="as-f"><input class="as-input" name="user_email[]" type="email" dir="ltr" aria-label="البريد الإلكتروني" autocomplete="off" data-pattern="[^@\s]+@[^@\s]+\.[^@\s]+" data-err="اكتب بريدًا صحيحًا مثل name@example.com" placeholder="name@example.com"></div>
+              <div class="as-f"><select class="as-select" name="user_role[]" aria-label="الصلاحية"><option value="">اختر</option><option>مدير المكتب</option><option>مدخل بيانات</option></select></div>
+              <button class="as-iconbtn" type="button" data-repeat-del aria-label="حذف المستخدم"><i class="fa-regular fa-trash-can"></i></button>
+            </div>
+          </template>
+          <div><button class="as-btn as-btn--ghost as-btn--sm" type="button" data-repeat-add="users"><i class="fa-solid fa-plus"></i>إضافة مستخدم</button></div>
+          <p class="as-f__hint">يدخل هؤلاء المستخدمون إلى «بوابة المكتب الخارجي» بالبريد الذي تكتبه هنا، وكلمة المرور تصلهم برسالة.</p>
+        </div>
+      </div>
+    </section>
+    <section class="as-fsec" id="sec-notes" aria-labelledby="sec-notes-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">5</span>
+        <div><h3 id="sec-notes-t">ملاحظات</h3><p>للموظفين فقط، ولا تظهر للمكتب.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid">
+          <div class="as-f as-f--full">
+            <label class="as-f__label" for="a-notes">ملاحظات</label>
+            <textarea class="as-textarea" id="a-notes" name="notes" placeholder="اتفاقات خاصة أو تنبيهات عن المكتب"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="as-fsec" id="sec-finance" aria-labelledby="sec-finance-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">6</span>
+        <div><h3 id="sec-finance-t">المالية</h3><p>للاطلاع فقط. لا توجد حقول مالية في هذا النموذج.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-dnote as-dnote--info" style="margin:0"><i class="fa-solid fa-circle-info"></i> <span>أسعار المكتب وتقسيم الاستحقاق تديرها المالية في أسس، وليست من بيانات CVHub ولا تُدخل من هنا.</span></div>
+        <div class="as-f">
+          <span class="as-f__label">حالة التسعير</span>
+          <div><span class="as-badge as-badge--warning">يحتاج تسعير</span></div>
+          <p class="as-f__hint">يبقى المكتب الجديد بلا تسعير حتى تضبطه المالية، فلا يُستخدم في عقد قبل ذلك.</p>
+        </div>
+        <div><a class="as-btn as-btn--secondary as-btn--sm" href="#" data-route="/admin/recruitment-offices/pricing"><i class="fa-solid fa-tags"></i>فتح تسعير المكاتب</a></div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="as-form__aside">
+    <nav class="as-card as-formnav" data-form-nav aria-label="أقسام النموذج">
+      <div class="as-formnav__state"><span>اكتمال البيانات المطلوبة</span><span class="as-num" data-form-pct>0%</span></div>
+      <div class="as-formnav__bar"><div class="as-pbar as-pbar--success"><span class="as-pbar__track"><span style="width:0"></span></span></div></div>
+      <ol></ol>
+    </nav>
+    <div class="as-card as-sum">
+      <h4>ملخص</h4>
+      <dl>
+        <div><dt>المكتب</dt><dd data-bind="name_en" data-empty="لم يُكتب بعد"></dd></div>
+        <div><dt>الدولة</dt><dd data-bind="country" data-empty="—"></dd></div>
+        <div><dt>الحالة</dt><dd data-bind="status" data-empty="—"></dd></div>
+      </dl>
+    </div>
+    <p class="as-card as-help"><strong>بعد الحفظ</strong>يظهر المكتب في «المكاتب الخارجية» بحالة «يحتاج تسعير» إلى أن تضبط المالية أسعاره.</p>
+  </aside>
+
+  <div class="as-formbar">
+    <span class="as-formbar__state" data-form-state aria-live="polite"></span>
+    <div class="as-formbar__acts">
+      <a class="as-btn as-btn--ghost" href="records.html#agencies" data-cancel>إلغاء</a>
+      <button class="as-btn as-btn--secondary" type="submit" data-again>حفظ وإضافة آخر</button>
+      <button class="as-btn as-btn--primary" type="submit"><i class="fa-solid fa-check"></i>حفظ المكتب</button>
+    </div>
+  </div>
+</form>
+<!-- scripts -->
+<script src="../assets/admin/custom/asuss-forms.js"></script>

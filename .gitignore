@@ -10,3 +10,4 @@ venv/
 # kept on this machine only: code copied from asuss + extraction scripts
 source/
 tools/
+assets/docs

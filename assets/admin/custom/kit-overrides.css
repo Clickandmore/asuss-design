@@ -1675,3 +1675,44 @@ a.as-kpi:hover { border-color: var(--as-border); box-shadow: var(--as-shadow-sm)
     .as-stages a { grid-template-columns: 22px minmax(0, 1fr) 56px 28px; padding: 8px 16px; }
 }
 .as-dcv__facts .as-money span { display: inline; }   /* the label rule above must not split «1,000 ر.س» */
+
+/* === CVHub: records === board view, sort menu, drawer «المزيد» and reason prompt (asuss-records.js) */
+.as-rec__tools .as-fsel[hidden] { display: none; }
+.as-board { display: flex; gap: 12px; align-items: flex-start; padding: 16px 20px; overflow-x: auto; background: var(--as-page); }
+.as-board[hidden] { display: none; }
+.as-board__col { flex: 0 0 264px; display: flex; flex-direction: column; max-height: 72vh; background: var(--as-surface); border: 1px solid var(--as-line); border-radius: var(--as-radius-xl); }
+.as-board__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--as-line); font-size: 13px; color: var(--as-muted); }
+.as-board__list { display: flex; flex-direction: column; gap: 8px; padding: 10px; overflow-y: auto; }
+.as-board__empty { margin: 6px 0; font-size: 12.5px; color: var(--as-muted); text-align: center; }
+.as-rcard--board { flex: none; flex-direction: row; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--as-radius-lg); }
+.as-rcard--board:hover { transform: none; }
+.as-rcard--board.is-late { border-inline-start: 3px solid var(--as-danger); }
+.as-rcard--board .as-two { min-width: 0; }
+.as-rcard--board .as-two__main { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.as-drawer__more .as-dd__menu { top: auto; bottom: calc(100% + 6px); }
+.as-drawer__ask { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.as-drawer__askacts { display: flex; gap: 8px; }
+.as-dsec__p { margin: 8px 0 0; font-size: 13px; line-height: 1.7; color: var(--as-muted); }
+/* media strip in the CV panel: generated CV image, photo, gallery, video */
+.as-dmedia { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.as-dmedia > * { margin: 0; position: relative; display: grid; place-items: center; aspect-ratio: 3 / 4; border: 1px solid var(--as-line); border-radius: var(--as-radius-lg); background: var(--as-page); color: var(--as-muted); font-size: 12px; text-align: center; overflow: hidden; }
+.as-dmedia i { font-size: 18px; display: block; margin-bottom: 4px; }
+.as-dmedia .is-missing { border-style: dashed; color: var(--as-warning); }
+.as-dmedia figcaption { position: absolute; inset-inline: 0; bottom: 0; padding: 3px 4px; font-size: 11.5px; background: rgba(255, 255, 255, .92); color: var(--as-text); }
+
+/* === CVHub: forms === */
+.as-repeat__row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)) 40px; }
+@media (max-width: 767px) {
+    .as-repeat__row--3 { grid-template-columns: minmax(0, 1fr) 40px; }
+    .as-repeat__row--3 .as-f { grid-column: 1; }
+    .as-repeat__row--3 .as-iconbtn { grid-column: 2; grid-row: 1; }
+}
+.as-drop--static, .as-drop--static:hover { cursor: default; border-style: solid; border-color: var(--as-line); background: var(--as-page); }
+.as-tabs a { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; margin-bottom: -1px; font-size: 14px; font-weight: 500; color: var(--as-muted) !important; border-bottom: 2px solid transparent; }
+.as-tabs a:hover { color: var(--as-ink) !important; }
+.as-tabs a[aria-selected="true"] { color: var(--as-brand) !important; border-bottom-color: var(--as-brand); }
+.as-switch:has(input:disabled) { opacity: .6; cursor: not-allowed; }
+.as-switch input:disabled { cursor: not-allowed; }
+
+/* === CVHub: reports === */
+.as-stack > * { min-width: 0; }   /* a wide table scrolls inside its card instead of widening the page */

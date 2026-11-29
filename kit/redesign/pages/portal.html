@@ -1,0 +1,99 @@
+<!-- بوابة المكتب الخارجي: the same «السجلات» screen, with the agency's own lists only (no Asuss clients or finance) -->
+<!-- include:records -->
+<!-- scripts -->
+<script src="../assets/admin/custom/asuss-records.js"></script>
+<script src="../kit/records-mock.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var R = AsRecords, esc = R.esc, REASONS = R.mock.REASONS;
+  function st(list, id) { return list.filter(function (s) { return s.id === id; })[0] || { label: id, tone: 'neutral' }; }
+  function sb(list, id) { var s = st(list, id); return R.badge(s.label, s.tone); }
+  function years(n) { return n === 0 ? 'بدون خبرة' : n === 1 ? 'سنة' : n === 2 ? 'سنتان' : n <= 10 ? n + ' سنوات' : n + ' سنة'; }
+
+  // the agency sees the CV status, never the client, the sales staff or Asuss prices
+  var CV_ST = [
+    { id: 'available', label: 'متاحة', tone: 'success' }, { id: 'reserved', label: 'محجوزة', tone: 'info' },
+    { id: 'contracted', label: 'متعاقد عليها', tone: 'info' }, { id: 'msaned', label: 'مرتبطة بمساند', tone: 'info' },
+    { id: 'unavailable', label: 'غير متاحة', tone: 'neutral' },
+    { id: 'suspended', label: 'ملف موقوف', tone: 'danger', more: true }, { id: 'incomplete', label: 'غير مكتملة', tone: 'warning', more: true },
+    { id: 'arrived', label: 'وصلت', tone: 'neutral', more: true }
+  ];
+  var UNLINK_ST = [{ id: 'open', label: 'المفتوحة', ids: ['pending', 'clarify'] }, { id: 'pending', label: 'معلّق', tone: 'warning' }, { id: 'clarify', label: 'يحتاج توضيح', tone: 'warning' }, { id: 'accepted', label: 'مقبول', tone: 'success' }, { id: 'rejected', label: 'مرفوض', tone: 'neutral' }];
+  var ACT = { release: 'فك الحجز', suspend: 'إيقاف الملف', unavailable: 'غير متاحة', stalled: 'متعثّرة', backout: 'باك اوت', archive: 'أرشفة' };
+  var CANCEL_ST = Object.keys(ACT).map(function (k) { return { id: k, label: ACT[k], tone: k === 'suspend' ? 'danger' : k === 'backout' || k === 'stalled' ? 'warning' : 'neutral' }; });
+
+  R.init({ default: 'portal-maids', entities: [
+    {
+      id: 'portal-maids', tab: 'سير المكتب', title: 'سير المكتب', one: 'السيرة', dept: 'بوابة المكتب', icon: 'fa-id-card', total: 64,
+      desc: 'سير Golden Hands Agency وحالتها لدى أسس. السيرة الناقصة لا تظهر للعملاء حتى تُستكمل.',
+      searchHint: 'الاسم، رقم المرجع أو الجواز',
+      create: { label: 'إضافة سيرة', href: 'portal-maid-create.html' },
+      statuses: CV_ST, sort: ['added', 'desc'],
+      sorts: [['added', 'desc', 'الأحدث'], ['added', 'asc', 'الأقدم'], ['age', 'asc', 'العمر: الأصغر'], ['name', 'asc', 'الاسم']],
+      range: { label: 'تاريخ الإضافة' },
+      flags: [{ key: 'novideo', label: 'بلا فيديو', icon: 'fa-video-slash' }, { key: 'nophotos', label: 'صور ناقصة', icon: 'fa-image' }],
+      columns: [
+        { key: 'name', label: 'العاملة', fixed: true, primary: true, sort: 'name', render: function (r) { return R.person(r.name, r.ref + ' · ' + r.passport, { subNum: true }); } },
+        { key: 'age', label: 'العمر', sort: 'age', render: function (r) { return R.n(r.age); } },
+        { key: 'exp', label: 'الخبرة', render: function (r) { return r.exp ? esc(years(r.exp)) : R.none('بدون خبرة'); } },
+        { key: 'salary', label: 'الراتب', num: true, render: function (r) { return R.money(r.salary); } },
+        { key: 'media', label: 'الوسائط', render: function (r) { return r.noPhotos ? '<span class="as-late"><i class="fa-solid fa-image"></i> صور ناقصة</span>' : r.video ? '<span class="as-yes"><i class="fa-solid fa-check"></i>مكتملة</span>' : '<span class="as-none"><i class="fa-solid fa-video-slash"></i> بلا فيديو</span>'; } },
+        { key: 'status', label: 'الحالة', render: function (r) { return sb(CV_ST, r.status); } },
+        { key: 'added', label: 'أُضيفت', sort: 'added', render: function (r) { return R.two(R.ago(r.addedAgo), r.added, { subNum: true }); } }
+      ],
+      board: { card: function (r) { return R.avatar(r.name) + R.two(r.name, r.ref + ' · ' + r.age + ' سنة'); } },
+      drawerTitle: function (r) { return esc(r.name) + ' ' + sb(CV_ST, r.status); },
+      detail: function (r) {
+        return (r.noPhotos ? R.note('<i class="fa-solid fa-image"></i> الصور ناقصة: أضف الصورة الشخصية وصورتين على الأقل للمعرض.', 'warning') : '') +
+          (r.status === 'reserved' ? R.note('<i class="fa-regular fa-bookmark"></i> محجوزة لعميل لدى أسس. لا يمكن تعديل الحالة حتى ينتهي الحجز.', 'info') : '') +
+          R.section('السيرة', R.dl([['رقم المرجع', '<span class="as-num">' + esc(r.ref) + '</span>', true], ['الجواز', '<span class="as-num">' + r.passport + '</span>', true], ['الجنسية', r.nat], ['العمر', String(r.age)], ['الخبرة', years(r.exp)], ['الراتب', R.money(r.salary), true], ['الفيديو', r.video ? 'مرفوع' : 'لا يوجد'], ['أُضيفت', R.date(r.added), true]]));
+      },
+      actions: function (r) {
+        var out = [{ label: 'تعديل', icon: 'fa-pen', href: 'portal-maid-create.html' }];
+        if (r.status === 'available') out.push({ label: 'غير متاحة', icon: 'fa-eye-slash', reasons: REASONS.unavailable });
+        if (r.status === 'contracted' || r.status === 'msaned') out.push({ label: 'طلب فك الربط', icon: 'fa-link-slash', reasons: ['العاملة رفضت السفر', 'ظروف عائلية طارئة', 'رسبت في الفحص الطبي', 'خطأ في ربط السيرة'], reasonLabel: 'سبب الطلب', hint: 'يصل الطلب إلى أسس للمراجعة؛ العقد لا يتغير حتى يُقبل.' });
+        if (r.status === 'unavailable') out.push({ label: 'إعادة الإتاحة', icon: 'fa-rotate-left' });
+        return out;
+      }
+    },
+    {
+      id: 'portal-unlink', tab: 'طلبات فك الربط', title: 'طلبات فك الربط', one: 'الطلب', dept: 'بوابة المكتب', icon: 'fa-link-slash', total: 6,
+      desc: 'طلبات المكتب لفك ربط عاملة من عقدها، ورد أسس عليها.',
+      searchHint: 'رقم الطلب أو اسم العاملة',
+      create: { label: 'طلب جديد', href: 'portal.html#portal-maids/contracted' },
+      statuses: UNLINK_ST, defaultStatus: 'open', sort: ['age', 'asc'],
+      columns: [
+        { key: 'ref', label: 'الطلب', fixed: true, primary: true, sort: 'id', render: function (r) { return R.two(r.ref, r.at, { num: true, subNum: true }); } },
+        { key: 'maid', label: 'العاملة', render: function (r) { return R.person(r.maid, r.maidRef, { subNum: true }); } },
+        { key: 'reason', label: 'السبب', render: function (r) { return esc(r.reason); } },
+        { key: 'reply', label: 'رد أسس', render: function (r) { return r.reply ? esc(r.reply) : R.none('لم يُرد بعد'); } },
+        { key: 'status', label: 'الحالة', render: function (r) { return sb(UNLINK_ST, r.status); } }
+      ],
+      drawerTitle: function (r) { return 'طلب <span class="as-num">' + esc(r.ref) + '</span> ' + sb(UNLINK_ST, r.status); },
+      detail: function (r) {
+        return (r.status === 'clarify' ? R.note('<i class="fa-solid fa-circle-question"></i> طلبت أسس توضيحًا: ' + esc(r.reply), 'warning') : '') +
+          R.section('الطلب', R.dl([['العاملة', r.maid + ' · ' + r.maidRef], ['السبب', r.reason], ['تاريخ الطلب', R.date(r.at), true], ['رد أسس', r.reply]]));
+      },
+      actions: function (r) { return r.status === 'clarify' ? [{ label: 'إرسال التوضيح', icon: 'fa-reply' }] : r.status === 'pending' ? [{ label: 'سحب الطلب', icon: 'fa-rotate-left' }] : []; }
+    },
+    {
+      id: 'portal-cancellations', tab: 'الإلغاءات', title: 'الإلغاءات', one: 'الإجراء', dept: 'بوابة المكتب', icon: 'fa-ban', total: 24,
+      desc: 'ما حدث لسير المكتب من فك حجز أو إيقاف أو باك اوت، وسببه.',
+      searchHint: 'اسم العاملة أو السبب',
+      create: { label: 'سير المكتب', href: 'portal.html#portal-maids' },
+      statuses: CANCEL_ST, sort: ['at', 'desc'],
+      range: { label: 'تاريخ الإجراء' },
+      columns: [
+        { key: 'maid', label: 'العاملة', fixed: true, primary: true, render: function (r) { return R.person(r.maid, r.maidRef, { subNum: true }); } },
+        { key: 'status', label: 'الإجراء', render: function (r) { return sb(CANCEL_ST, r.status); } },
+        { key: 'reason', label: 'السبب', render: function (r) { return esc(r.reason); } },
+        { key: 'by', label: 'من', render: function (r) { return esc(r.by); } },
+        { key: 'at', label: 'التاريخ', sort: 'at', render: function (r) { return R.date(r.at); } }
+      ],
+      drawerTitle: function (r) { return esc(r.maid) + ' ' + sb(CANCEL_ST, r.status); },
+      detail: function (r) { return R.section('السبب', '<blockquote class="as-quote">' + esc(r.reason) + '</blockquote>') + R.section('الإجراء', R.dl([['العاملة', r.maid + ' · ' + r.maidRef], ['من', r.by], ['التاريخ', R.date(r.at), true]])); },
+      actions: function () { return [{ label: 'فتح السيرة', icon: 'fa-id-card', href: 'portal.html#portal-maids' }]; }
+    }
+  ] });
+});
+</script>

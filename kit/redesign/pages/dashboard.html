@@ -1,7 +1,7 @@
 <div class="as-pagehead">
   <div>
     <h2 id="as-hello">صباح الخير، مشرف</h2>
-    <p><span id="as-today">الثلاثاء 24 نوفمبر 2026</span> · لديك <strong>23</strong> بندًا يحتاج إجراء اليوم.</p>
+    <p><span id="as-today">الثلاثاء 24 نوفمبر 2026</span> · لديك <strong>31</strong> بندًا يحتاج إجراء اليوم.</p>
   </div>
   <div class="as-pagehead__actions">
     <a class="as-btn as-btn--secondary" href="client-create.html"><i class="fa-solid fa-user-plus"></i>عميل جديد</a>
@@ -23,14 +23,14 @@
     <div class="as-kpi__meta"><span class="as-trend as-trend--up">▲ 15%</span> عن الشهر الماضي</div>
   </a>
   <a class="as-card as-kpi" href="reports.html#stages">
-    <div class="as-kpi__top"><span class="as-kpi__label">عقود جارية</span><span class="as-spark" data-spark="28,30,33,31,36,35,32,34,30,33,31,34"></span></div>
-    <div class="as-kpi__value-wrap"><span class="as-kpi__value as-num">34</span></div>
+    <div class="as-kpi__top"><span class="as-kpi__label">عقود جارية</span><span class="as-spark" data-spark="34,36,39,37,41,40,38,39,36,40,38,42"></span></div>
+    <div class="as-kpi__value-wrap"><span class="as-kpi__value as-num">42</span></div>
     <div class="as-kpi__meta"><span class="as-trend as-trend--down">4 متأخرة</span> · متوسط المدة 47 يومًا</div>
   </a>
   <a class="as-card as-kpi" href="reports.html#nationalities">
-    <div class="as-kpi__top"><span class="as-kpi__label">سير ذاتية متاحة</span><span class="as-spark" data-spark="512,530,548,541,560,555,566,571,560,569,574,578"></span></div>
-    <div class="as-kpi__value-wrap"><span class="as-kpi__value as-num">578</span></div>
-    <div class="as-kpi__meta"><span class="as-num">200</span> محجوزة · <span class="as-num">820</span> إجمالًا</div>
+    <div class="as-kpi__top"><span class="as-kpi__label">سير ذاتية متاحة</span><span class="as-spark" data-spark="512,530,548,541,560,555,566,571,560,569,574,582"></span></div>
+    <div class="as-kpi__value-wrap"><span class="as-kpi__value as-num">582</span></div>
+    <div class="as-kpi__meta"><span class="as-num">23</span> محجوزة · <span class="as-num">820</span> إجمالًا</div>
   </a>
 </div>
 
@@ -46,9 +46,17 @@
         <span class="as-todo__n as-todo__n--danger as-num">3</span>
         <span class="as-todo__txt"><strong>عقود متأخرة في التفويض</strong><span>تجاوزت 7 أيام بدون تحديث</span></span>
         <i class="fa-solid fa-chevron-right as-todo__go" aria-hidden="true"></i></a></li>
+      <li><a href="records.html#recruitment/linkwait/late">
+        <span class="as-todo__n as-todo__n--danger as-num">3</span>
+        <span class="as-todo__txt"><strong>عقود متأخرة بانتظار ربط مساند</strong><span>تأخرت عن موعد الربط مع العميل</span></span>
+        <i class="fa-solid fa-chevron-right as-todo__go" aria-hidden="true"></i></a></li>
       <li><a href="records.html#recruitment/approval">
         <span class="as-todo__n as-todo__n--warning as-num">4</span>
         <span class="as-todo__txt"><strong>عقود بانتظار اعتمادك</strong><span>أقدمها منذ يومين</span></span>
+        <i class="fa-solid fa-chevron-right as-todo__go" aria-hidden="true"></i></a></li>
+      <li><a href="records.html#reservations/soon">
+        <span class="as-todo__n as-todo__n--warning as-num">5</span>
+        <span class="as-todo__txt"><strong>حجوزات تنتهي خلال 6 ساعات</strong><span>حوّلها إلى عقد أو مدّد الحجز</span></span>
         <i class="fa-solid fa-chevron-right as-todo__go" aria-hidden="true"></i></a></li>
       <li><a href="records.html#complaints/pending">
         <span class="as-todo__n as-todo__n--warning as-num">5</span>
@@ -71,7 +79,7 @@
 
   <section class="as-card" aria-labelledby="h-stages">
     <div class="as-card__head">
-      <div><h3 id="h-stages">أين تقف العقود</h3><p><span class="as-num">34</span> عقدًا جاريًا، من التعاقد حتى الوصول</p></div>
+      <div><h3 id="h-stages">أين تقف العقود</h3><p><span class="as-num">42</span> عقدًا جاريًا، من التعاقد حتى الوصول</p></div>
       <a class="as-btn as-btn--ghost as-btn--sm" href="records.html#recruitment">العقود النشطة</a>
     </div>
     <ol class="as-stages" id="as-stages"></ol>
@@ -119,7 +127,7 @@
   document.querySelectorAll('[data-spark]').forEach(function (el) { AsUI.spark(el, el.dataset.spark.split(',').map(Number)); });
 
   // stages, in order
-  var stages = [['جديد', 6, 0, 'new'], ['مساند', 9, 1, 'msaned'], ['التفويض', 7, 3, 'tafwed'], ['التفييز', 5, 0, 'taffez'], ['التذكرة', 4, 0, 'tazker'], ['الوصول', 3, 0, 'arrival']];
+  var stages = [['جديد', 7, 0, 'new'], ['مساند', 11, 1, 'msaned'], ['التفويض', 9, 3, 'tafwed'], ['التفييز', 6, 0, 'taffez'], ['التذكرة', 5, 0, 'tazker'], ['الوصول', 4, 0, 'arrival']];
   var smax = Math.max.apply(null, stages.map(function (s) { return s[1]; }));
   document.getElementById('as-stages').innerHTML = stages.map(function (s, i) {
     return '<li><a href="records.html#recruitment/' + s[3] + '"><span class="as-stages__i as-num">' + (i + 1) + '</span>' +
@@ -133,7 +141,7 @@
     { id: 'rec', name: 'الاستقدام', icon: 'fa-file-signature', report: 'monthly',
       stats: [['عقود جديدة', '230'], ['عقود مكتملة', '130'], ['نسبة الإنجاز', '57%'], ['متوسط المدة', '47 يومًا']],
       chart: { title: 'العقود الشهرية', series: [{ name: 'جديدة', color: C1, values: [14, 18, 22, 19, 25, 17, 21, 23, 16, 19, 16, 20] }, { name: 'مكتملة', color: C2, values: [9, 12, 15, 14, 11, 13, 10, 12, 9, 11, 8, 6] }] },
-      side: { title: 'السير الذاتية حسب الجنسية', total: 795, items: [['إثيوبيا', 530], ['كينيا', 112], ['الفلبين', 70], ['أوغندا', 64], ['بنجلاديش', 19]] } },
+      side: { title: 'السير الذاتية حسب الجنسية', total: 820, items: [['إثيوبيا', 541], ['كينيا', 118], ['الفلبين', 72], ['أوغندا', 68], ['بنجلاديش', 21]] } },
     { id: 'rent', name: 'التأجير', icon: 'fa-handshake', report: 'rent',
       stats: [['عقود نشطة', '22'], ['جديدة هذا الشهر', '4'], ['نقل كفالة في التجربة', '5'], ['القيمة المفعّلة', '127,148 ر.س']],
       chart: { title: 'عقود التأجير الجديدة', series: [{ name: 'عقود جديدة', color: C1, values: [3, 2, 4, 5, 3, 2, 4, 3, 5, 2, 3, 4] }] },

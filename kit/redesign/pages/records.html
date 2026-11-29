@@ -31,9 +31,11 @@
         <input type="search" data-rec-q autocomplete="off">
       </label>
       <div class="as-rec__tools">
+        <span class="as-fsel" data-rec-sortbox hidden></span>
         <div class="as-seg" data-rec-view role="group" aria-label="طريقة العرض" hidden>
           <button type="button" data-view="table" aria-pressed="true" title="جدول"><i class="fa-solid fa-list"></i><span class="as-sr">جدول</span></button>
           <button type="button" data-view="cards" aria-pressed="false" title="بطاقات"><i class="fa-solid fa-grip"></i><span class="as-sr">بطاقات</span></button>
+          <button type="button" data-view="board" aria-pressed="false" title="لوحة حسب الحالة" hidden><i class="fa-solid fa-table-columns"></i><span class="as-sr">لوحة</span></button>
         </div>
         <div class="as-seg" data-rec-density role="group" aria-label="كثافة الصفوف">
           <button type="button" data-density="comfortable" aria-pressed="true" title="مريح"><i class="fa-solid fa-bars"></i><span class="as-sr">مريح</span></button>
@@ -60,6 +62,7 @@
     <div class="as-rec__scroll" data-rec-scroll>
       <table class="as-table as-rtable" data-rec-table><thead></thead><tbody></tbody></table>
       <div class="as-rcards" data-rec-cards hidden></div>
+      <div class="as-board" data-rec-board hidden></div>
       <div class="as-rec__empty" data-rec-empty hidden>
         <span class="as-rec__emptyicon"><i class="fa-solid fa-magnifying-glass"></i></span>
         <strong>لا توجد سجلات مطابقة</strong>
@@ -109,6 +112,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // shared option lists (in asuss: from the nationalities / employees / shelters tables)
   var NAT = M.NAT, STAFF = M.STAFF, SHELTERS = M.SHELTERS;
+  var AG = M.AGENCIES, AG_OPT = AG.map(function (a) { return [a[0], a[2]]; }), REASONS = M.REASONS;
   function statusOf(list, id) { return list.filter(function (s) { return s.id === id; })[0] || { label: id, tone: 'neutral' }; }
   function sb(list, id) { var s = statusOf(list, id); return R.badge(s.label, s.tone); }
   function link(entity, id, label) { return '<a class="as-ref as-num" href="#' + entity + '" data-ref>' + esc(label || ('#' + id)) + '</a>'; }
@@ -122,22 +126,28 @@ document.addEventListener('DOMContentLoaded', function () {
   ];
   /* ---------- عقود الاستقدام ---------- */
   var STAGES = [
-    { id: 'new', label: 'جديد', tone: 'info' }, { id: 'msaned', label: 'مساند', tone: 'info' },
+    { id: 'new', label: 'جديد', tone: 'info' }, { id: 'linkwait', label: 'بانتظار ربط مساند', tone: 'warning' }, { id: 'msaned', label: 'مساند', tone: 'info' },
     { id: 'tafwed', label: 'التفويض', tone: 'info' }, { id: 'taffez', label: 'التفييز', tone: 'info' },
     { id: 'tazker', label: 'التذكرة', tone: 'info' }, { id: 'arrival', label: 'الوصول', tone: 'info' },
     { id: 'warranty', label: 'تحت الضمان', tone: 'success' }, { id: 'completed', label: 'مكتمل', tone: 'neutral', more: true },
     { id: 'back', label: 'مرتجع', tone: 'danger', more: true }, { id: 'cancelled', label: 'ملغي', tone: 'danger', more: true },
+    { id: 'linkfail', label: 'فشل الربط', tone: 'danger', more: true }, { id: 'agencycancel', label: 'أُلغي من المكتب الخارجي', tone: 'danger', more: true },
     { id: 'closed', label: 'مغلق', tone: 'neutral', more: true }
   ];
-  var FLOW = ['new', 'msaned', 'tafwed', 'taffez', 'tazker', 'arrival', 'warranty'];
-  var REC_ST = [{ id: 'active', label: 'النشطة', ids: FLOW.slice(0, 6) }].concat(STAGES, [{ id: 'backcancel', label: 'المرتجعة والملغية', ids: ['back', 'cancelled'], hidden: true }]);
-  function nextStage(s) { var i = FLOW.indexOf(s); return i >= 0 && i < FLOW.length - 1 ? statusOf(STAGES, FLOW[i + 1]) : null; }
+  // «بانتظار ربط مساند»: a CVHub contract waiting for CVHub to approve the مساند link (then it moves to مساند by itself)
+  var FLOW = ['new', 'linkwait', 'msaned', 'tafwed', 'taffez', 'tazker', 'arrival', 'warranty'], LINK_WAIT_DAYS = 7;
+  var ENDED = ['back', 'cancelled', 'linkfail', 'agencycancel', 'closed'];
+  var REC_ST = [{ id: 'active', label: 'النشطة', ids: FLOW.slice(0, 7) }].concat(STAGES, [{ id: 'backcancel', label: 'المرتجعة والملغية', ids: ['back', 'cancelled', 'linkfail', 'agencycancel'], hidden: true }]);
+  function nextStage(s) {
+    if (s === 'new') return statusOf(STAGES, 'msaned');      // asuss's own contracts skip the CVHub wait
+    if (s === 'linkwait') return null;                       // CVHub moves it
+    var i = FLOW.indexOf(s); return i >= 0 && i < FLOW.length - 1 ? statusOf(STAGES, FLOW[i + 1]) : null;
+  }
   function segs(s) {
-    var i = FLOW.indexOf(s), done = s === 'completed' ? 7 : i;
-    if (s === 'back' || s === 'cancelled' || s === 'closed') return '<span class="as-segs as-segs--danger" aria-label="ملغي"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>';
-    var out = '';
-    for (var k = 0; k < 7; k++) out += '<i class="' + (k < done ? 'on' : k === done ? 'now' : '') + '"></i>';
-    return '<span class="as-segs" aria-label="المرحلة ' + (Math.min(done, 6) + 1) + ' من 7">' + out + '</span>';
+    var N = FLOW.length, i = FLOW.indexOf(s), done = s === 'completed' ? N : i, out = '';
+    if (ENDED.indexOf(s) >= 0) { for (var j = 0; j < N; j++) out += '<i></i>'; return '<span class="as-segs as-segs--danger" aria-label="ملغي">' + out + '</span>'; }
+    for (var k = 0; k < N; k++) out += '<i class="' + (k < done ? 'on' : k === done ? 'now' : '') + '"></i>';
+    return '<span class="as-segs" aria-label="المرحلة ' + (Math.min(done, N - 1) + 1) + ' من ' + N + '">' + out + '</span>';
   }
   /* ---------- عقود التأجير ---------- */
   var RENT_ST = [
@@ -155,11 +165,27 @@ document.addEventListener('DOMContentLoaded', function () {
     { id: 'out', label: 'غادرت الإيواء', tone: 'neutral', more: true }
   ];
   /* ---------- السير الذاتية ---------- */
+  // CVHub statuses, copied as they are; «منسحبة» shows as «باك اوت» as in the rest of asuss
   var MAID_ST = [
     { id: 'available', label: 'متاحة', tone: 'success' }, { id: 'reserved', label: 'محجوزة', tone: 'info' },
-    { id: 'backout', label: 'باك اوت', tone: 'warning' }, { id: 'suspended', label: 'موقوفة', tone: 'danger', more: true },
-    { id: 'deported', label: 'مرحّلة', tone: 'neutral', more: true }
+    { id: 'contracted', label: 'متعاقد عليها', tone: 'info' }, { id: 'msaned', label: 'مرتبطة بمساند', tone: 'info' },
+    { id: 'backout', label: 'باك اوت', tone: 'warning' }, { id: 'stalled', label: 'متعثّرة', tone: 'warning' },
+    { id: 'unavailable', label: 'غير متاحة', tone: 'neutral' },
+    { id: 'suspended', label: 'ملف موقوف', tone: 'danger', more: true }, { id: 'incomplete', label: 'غير مكتملة', tone: 'warning', more: true },
+    { id: 'arrived', label: 'وصلت', tone: 'neutral', more: true }
   ];
+  // a CV action that needs a reason (the list comes from «أسباب الإلغاء والإيقاف», per action)
+  var CV_ACT = {
+    release: { label: 'فك الحجز', icon: 'fa-link-slash' }, suspend: { label: 'إيقاف الملف', icon: 'fa-circle-pause' },
+    unavailable: { label: 'غير متاحة', icon: 'fa-eye-slash' }, stalled: { label: 'متعثّرة', icon: 'fa-hourglass-half' },
+    backout: { label: 'باك اوت', icon: 'fa-user-xmark' }, archive: { label: 'أرشفة', icon: 'fa-box-archive' }
+  };
+  function cvAct(k, o) { var a = CV_ACT[k], x = { label: a.label, icon: a.icon, reasons: REASONS[k] }; for (var i in o) x[i] = o[i]; return x; }
+  function flagsOf(r) {
+    return (r.dummy ? ' <span class="as-flag" title="سيرة وهمية"><i class="fa-solid fa-masks-theater"></i></span>' : '') +
+      (r.hiddenAg ? ' <span class="as-flag" title="مخفية بسبب المكتب"><i class="fa-solid fa-building-lock"></i></span>' : '') +
+      (r.oldCv ? ' <span class="as-flag" title="صورة السيرة قديمة"><i class="fa-solid fa-clock-rotate-left"></i></span>' : '');
+  }
   function years(n) { return n === 0 ? 'بدون خبرة' : n === 1 ? 'سنة' : n === 2 ? 'سنتان' : n <= 10 ? n + ' سنوات' : n + ' سنة'; }
   /* ---------- العملاء ---------- */
   var CLIENT_ST = [{ id: 'active', label: 'مفعّل', tone: 'success' }, { id: 'blocked', label: 'محظور', tone: 'danger' }];
@@ -190,7 +216,25 @@ document.addEventListener('DOMContentLoaded', function () {
   function hours(n) { return n === 1 ? 'ساعة' : n === 2 ? 'ساعتان' : n <= 10 ? n + ' ساعات' : n + ' ساعة'; }
   /* ---------- الموظفون والمستخدمون ---------- */
   var EMP_ST = [{ id: 'active', label: 'على رأس العمل', tone: 'success' }, { id: 'leave', label: 'في إجازة', tone: 'warning' }, { id: 'ended', label: 'انتهت خدمته', tone: 'neutral' }];
+  // «السير والحجوزات» (CVHub permissions) by role; in asuss: the role's permissions
+  function cvPerm(r) {
+    var full = r.role === 'مدير النظام', mgr = r.role === 'مدير فرع', staff = r.role === 'موظف', view = r.role === 'اطلاع فقط';
+    var yes = function (b) { return b ? 'نعم' : 'لا'; };
+    return {
+      level: full || mgr ? 'كاملة' : staff ? 'محدودة' : view ? 'عرض فقط' : 'لا يصل',
+      rows: [['عرض السير', full || mgr ? 'كل السير' : staff || view ? 'المتاحة فقط' : 'لا'], ['بيانات التواصل والملاحظات الداخلية', yes(full || mgr)], ['المكتب الخارجي', yes(!r.role.match(/المالية/))],
+        ['إنشاء وتعديل', yes(full || mgr || staff)], ['حذف وأرشفة وإيقاف', yes(full || mgr)], ['وسم وهمية', yes(full)], ['فك الحجز', full || mgr ? 'كل الحجوزات' : staff ? 'حجوزاته فقط' : 'لا'],
+        ['طلبات فك الربط', yes(full || mgr)], ['الإشراف ودمج العملاء', full ? 'الإشراف والدمج' : mgr ? 'الإشراف' : staff ? 'طلب الإشراف' : 'لا']]
+    };
+  }
   var USER_ST = [{ id: 'active', label: 'مفعّل', tone: 'success' }, { id: 'disabled', label: 'معطّل', tone: 'neutral' }];
+  /* ---------- CVHub: الحجوزات، فك الربط، الإلغاءات، التنزيلات، الإشراف، سجل الربط ---------- */
+  var RES_ST = [{ id: 'active', label: 'حجز قائم', tone: 'info' }, { id: 'converted', label: 'تحوّل إلى عقد', tone: 'success' }, { id: 'expired', label: 'انتهت مدته', tone: 'neutral' }, { id: 'cancelled', label: 'أُلغي', tone: 'neutral' }];
+  var UNLINK_ST = [{ id: 'pending', label: 'معلّق', tone: 'warning' }, { id: 'clarify', label: 'يحتاج توضيح', tone: 'warning' }, { id: 'accepted', label: 'مقبول', tone: 'success' }, { id: 'rejected', label: 'مرفوض', tone: 'neutral' }];
+  var CANCEL_ST = ['release', 'suspend', 'unavailable', 'stalled', 'backout', 'archive'].map(function (k) { return { id: k, label: CV_ACT[k].label, tone: k === 'backout' || k === 'stalled' ? 'warning' : k === 'suspend' ? 'danger' : 'neutral' }; });
+  var DL_ST = [{ id: 'ready', label: 'جاهز', tone: 'success' }, { id: 'processing', label: 'قيد التجهيز', tone: 'info' }, { id: 'expired', label: 'انتهى', tone: 'neutral', more: true }, { id: 'failed', label: 'فشل', tone: 'danger', more: true }];
+  var SUP_ST = [{ id: 'pending', label: 'بانتظار الاعتماد', tone: 'warning' }, { id: 'approved', label: 'معتمد', tone: 'success' }, { id: 'rejected', label: 'مرفوض', tone: 'neutral', more: true }, { id: 'expired', label: 'انتهت مدته', tone: 'neutral', more: true }];
+  var INT_ST = [{ id: 'pending', label: 'بانتظار المراجعة', tone: 'warning' }, { id: 'linked', label: 'مربوط', tone: 'success' }, { id: 'ignored', label: 'متجاهَل', tone: 'neutral' }, { id: 'failed', label: 'فشل الإرسال', tone: 'danger' }];
   var DEPT_OPT = [['rec', 'الاستقدام'], ['rent', 'التأجير'], ['ops', 'التشغيل'], ['care', 'خدمة العملاء'], ['fin', 'المالية'], ['admin', 'الإدارة']];
 
   var ENTITIES = [
@@ -238,7 +282,7 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     },
     {
-      id: 'recruitment', tab: 'الاستقدام', title: 'عقود الاستقدام', one: 'عقد الاستقدام', dept: 'الاستقدام', icon: 'fa-file-signature', total: 218,
+      id: 'recruitment', tab: 'الاستقدام', title: 'عقود الاستقدام', one: 'عقد الاستقدام', dept: 'الاستقدام', icon: 'fa-file-signature', total: 231,
       alert: { n: 4, label: 'بانتظار الاعتماد' },
       desc: 'كل عقد في مرحلته، من التوقيع حتى انتهاء الضمان. المتأخر عن مدة المرحلة يظهر بالأحمر.',
       searchHint: 'رقم العقد، اسم العميل أو العاملة',
@@ -249,11 +293,12 @@ document.addEventListener('DOMContentLoaded', function () {
         { key: 'stage', label: 'مدة المرحلة', all: 'كل حالات المدة', options: [['late', 'تجاوزت المدة'], ['within', 'ضمن المدة'], ['none', 'بدون مدة محددة']] },
         { key: 'nat', label: 'جنسية العاملة', all: 'كل الجنسيات', options: NAT },
         { key: 'staff', label: 'المسوّق', all: 'كل المسوّقين', options: STAFF },
-        { key: 'office', label: 'المكتب الخارجي', all: 'كل المكاتب', options: [['trust', 'Trust Manpower Agency'], ['golden', 'Golden Hands Agency'], ['bright', 'Bright Future Placement'], ['star', 'Star Overseas Services']], more: true },
+        { key: 'office', label: 'المكتب الخارجي', all: 'كل المكاتب', options: AG_OPT, more: true },
         { key: 'rel', label: 'ديانة العاملة', all: 'كل الديانات', options: [['m', 'مسلمة'], ['c', 'غير مسلمة']], more: true },
         { key: 'warranty', label: 'حالة الضمان', all: 'كل حالات الضمان', options: [['on', 'نشط'], ['off', 'منتهي'], ['na', 'غير قابل للتطبيق']], more: true },
         { key: 'pipe', label: 'الهروب والترحيل', all: 'كل العقود', options: [['escape', 'بلاغات الهروب'], ['deport', 'إجراءات الترحيل']], more: true },
-        { key: 'city', label: 'مدينة العميل', all: 'كل المدن', options: [['الرياض', 'الرياض'], ['جدة', 'جدة'], ['الدمام', 'الدمام'], ['الخبر', 'الخبر'], ['مكة المكرمة', 'مكة المكرمة'], ['المدينة المنورة', 'المدينة المنورة']], more: true }
+        { key: 'city', label: 'مدينة العميل', all: 'كل المدن', options: [['الرياض', 'الرياض'], ['جدة', 'جدة'], ['الدمام', 'الدمام'], ['الخبر', 'الخبر'], ['مكة المكرمة', 'مكة المكرمة'], ['المدينة المنورة', 'المدينة المنورة']], more: true },
+        { key: 'src', label: 'مصدر العقد', all: 'أسس وCVHub', options: [['cvhub', 'من CVHub'], ['asuss', 'من أسس مباشرة']], more: true }
       ],
       flags: [{ key: 'approval', label: 'بانتظار الاعتماد', icon: 'fa-stamp' }, { key: 'nomaid', label: 'بانتظار اختيار العاملة', icon: 'fa-user-clock' }],
       bulk: [{ label: 'نقل للمرحلة التالية', icon: 'fa-arrow-left' }, { label: 'طباعة العقود', icon: 'fa-print' }, { label: 'تصدير المحدد', icon: 'fa-file-excel' }],
@@ -263,7 +308,7 @@ document.addEventListener('DOMContentLoaded', function () {
         { key: 'maid', label: 'العاملة', render: function (r) { return R.two(r.maid, r.nat + ' · ' + r.passport); } },
         { key: 'stage', label: 'المرحلة', sort: 'inStage', render: function (r) {
           var sub = FLOW.indexOf(r.status) >= 0 && r.status !== 'warranty'
-            ? (r.late ? '<span class="as-late"><i class="fa-solid fa-circle-exclamation"></i>متأخر ' + R.days(r.lateBy) + '</span>' : 'منذ ' + R.days(r.inStage || 1))
+            ? (r.late ? '<span class="as-late"><i class="fa-solid fa-circle-exclamation"></i>متأخر ' + R.days(r.lateBy) + '</span>' : r.status === 'linkwait' ? 'ينتظر منذ ' + R.days(r.inStage || 1) + ' من ' + LINK_WAIT_DAYS : 'منذ ' + R.days(r.inStage || 1))
             : r.status === 'warranty' ? 'باقي ' + R.days(r.warrantyLeft) : '';
           return '<div class="as-two">' + '<span>' + sb(STAGES, r.status) + (r.approval ? ' <span class="as-flag" title="بانتظار الاعتماد"><i class="fa-solid fa-stamp"></i></span>' : '') + '</span>' + (sub ? '<span class="as-two__sub">' + sub + '</span>' : '') + '</div>';
         } },
@@ -271,10 +316,12 @@ document.addEventListener('DOMContentLoaded', function () {
         { key: 'staff', label: 'المسوّق', render: function (r) { return esc(r.staff); } },
         { key: 'next', label: 'الإجراء التالي', render: function (r) {
           var n = nextStage(r.status);
+          if (r.status === 'linkwait') return R.none('يُنقل من CVHub');
           return n ? '<button type="button" class="as-btn as-btn--sm as-btn--soft" data-rec-act="نقل إلى ' + n.label + '">نقل إلى ' + esc(n.label) + '<i class="fa-solid fa-arrow-left"></i></button>' : R.none();
         } },
         { key: 'numbers', label: 'مساند / التأشيرة', hidden: true, render: function (r) { return R.two(r.msaned || '—', r.visa || '—', { num: true, subNum: true }); } },
-        { key: 'price', label: 'قيمة العقد', num: true, hidden: true, render: function (r) { return R.money(r.price); } }
+        { key: 'price', label: 'قيمة العقد', num: true, hidden: true, render: function (r) { return R.money(r.price); } },
+        { key: 'src', label: 'المصدر', hidden: true, render: function (r) { return r.cvhub ? R.two('CVHub', r.cvRef, { subNum: true }) : esc('أسس'); } }
       ],
       drawerTitle: function (r) { return 'عقد <span class="as-num">' + esc(r.ref) + '</span> ' + sb(STAGES, r.status); },
       detail: function (r) {
@@ -284,15 +331,21 @@ document.addEventListener('DOMContentLoaded', function () {
           return { label: s.label, note: k < i ? 'تم' : k === i ? (r.late ? '<span class="as-late">متأخر ' + R.days(r.lateBy) + '</span>' : id === 'warranty' ? 'باقي ' + R.days(r.warrantyLeft) : 'منذ ' + R.days(r.inStage || 1)) : '' };
         });
         var left = r.price - r.paid;
-        return (r.late ? R.note('<i class="fa-solid fa-circle-exclamation"></i> هذا العقد تجاوز مدة مرحلة «' + statusOf(STAGES, r.status).label + '» بـ ' + R.days(r.lateBy) + '.', 'danger') : '') +
+        return (r.status === 'linkwait' ? R.note('<i class="fa-solid fa-link"></i> عقد من CVHub ينتظر اعتماد ربط مساند هناك منذ ' + R.days(r.inStage || 1) + ' (المدة ' + R.days(LINK_WAIT_DAYS) + '). ينتقل إلى «مساند» وحده عند الاعتماد.', r.late ? 'danger' : 'warning') : '') +
+          (r.status === 'linkfail' ? R.note('<i class="fa-solid fa-link-slash"></i> فشل اعتماد ربط مساند في CVHub. لم يُنشأ عميل ولا قيود، ويُعاد الاستيراد وحده إذا رُبط لاحقًا.', 'danger') : '') +
+          (r.status === 'agencycancel' ? R.note('<i class="fa-solid fa-building-circle-xmark"></i> قبل CVHub طلب فك الربط من المكتب الخارجي. العقد للمراجعة ولا يُحذف، ولا يُنفّذ أي إجراء مالي تلقائيًا.', 'danger') : '') +
+          (r.late && r.status !== 'linkwait' ? R.note('<i class="fa-solid fa-circle-exclamation"></i> هذا العقد تجاوز مدة مرحلة «' + statusOf(STAGES, r.status).label + '» بـ ' + R.days(r.lateBy) + '.', 'danger') : '') +
           (r.approval ? R.note('<i class="fa-solid fa-stamp"></i> العقد بانتظار اعتمادك قبل الانتقال إلى مساند.', 'warning') : '') +
-          (r.status === 'back' || r.status === 'cancelled' || r.status === 'closed' ? R.note('<i class="fa-solid fa-ban"></i> العقد ' + statusOf(STAGES, r.status).label + '.', 'danger') : R.section('مراحل العقد', R.steps(steps, i, { danger: r.late }))) +
+          (ENDED.indexOf(r.status) >= 0 ? (r.status === 'linkfail' || r.status === 'agencycancel' ? '' : R.note('<i class="fa-solid fa-ban"></i> العقد ' + statusOf(STAGES, r.status).label + '.', 'danger')) : R.section('مراحل العقد', R.steps(steps, i, { danger: r.late }))) +
           R.section('الأطراف', '<div class="as-dpair"><div class="as-dperson">' + R.avatar(r.client, 'lg') + R.two(r.client, r.phone, { subNum: true }) + '</div><div class="as-dperson">' + R.avatar(r.maid, 'lg') + R.two(r.maid, r.nat) + '</div></div>') +
-          R.section('بيانات العقد', R.dl([['رقم مساند', r.msaned ? '<span class="as-num">' + r.msaned + '</span>' : '', true], ['رقم التأشيرة', r.visa ? '<span class="as-num">' + r.visa + '</span>' : '', true], ['جواز العاملة', '<span class="as-num">' + r.passport + '</span>', true], ['المكتب الخارجي', r.office], ['المسوّق', r.staff], ['تاريخ العقد', R.date(r.created), true]])) +
+          R.section('بيانات العقد', R.dl([['رقم مساند', r.msaned ? '<span class="as-num">' + r.msaned + '</span>' : '', true], ['رقم التأشيرة', r.visa ? '<span class="as-num">' + r.visa + '</span>' : '', true], ['جواز العاملة', '<span class="as-num">' + r.passport + '</span>', true], ['المكتب الخارجي', r.office], ['المسوّق', r.staff], ['المصدر', r.cvhub ? 'CVHub · ' + r.cvRef : 'أسس'], ['تاريخ العقد', R.date(r.created), true]])) +
           R.section('المالية', '<div class="as-dmoney"><div><span>قيمة العقد</span>' + R.money(r.price) + '</div><div><span>المدفوع</span>' + R.money(r.paid) + '</div><div><span>المتبقي</span>' + (left ? R.money(left) : '<span class="as-ok"><i class="fa-solid fa-check"></i> مسدد</span>') + '</div></div>' + R.bar(r.paid, r.price, left ? '' : 'success'));
       },
       actions: function (r) {
         var n = nextStage(r.status), out = [];
+        if (r.status === 'agencycancel') return [{ label: 'تأكيد الإلغاء', icon: 'fa-ban', reasons: ['قبول فك الربط من المكتب', 'العاملة لن تسافر', 'طلب العميل'] }, { label: 'إبقاء العقد ومراجعته مع المكتب', icon: 'fa-rotate-left' }];
+        if (r.status === 'linkfail') return [{ label: 'إعادة محاولة الاستيراد', icon: 'fa-rotate' }, { label: 'الملف الكامل', icon: 'fa-up-right-from-square' }];
+        if (r.status === 'linkwait') out.push({ label: 'فتح في CVHub', icon: 'fa-arrow-up-right-from-square' });
         if (r.approval) out.push({ label: 'اعتماد العقد', icon: 'fa-stamp' });
         else if (n) out.push({ label: 'نقل إلى ' + n.label, icon: 'fa-arrow-left' });
         out.push({ label: 'طباعة العقد', icon: 'fa-print' }, { label: 'الملف الكامل', icon: 'fa-up-right-from-square' });
@@ -435,92 +488,145 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     },
     {
-      id: 'maids', tab: 'السير الذاتية', title: 'السير الذاتية', one: 'السيرة الذاتية', dept: 'الاستقدام', icon: 'fa-id-card', total: 820,
-      desc: 'كل العاملات المتاحات للاستقدام والتأجير. اعرضها جدولًا أو بطاقات.',
-      searchHint: 'الاسم، رقم السيرة أو الجنسية',
+      id: 'maids', tab: 'السير الذاتية', title: 'السير الذاتية', one: 'السيرة الذاتية', dept: 'الاستقدام', group: 'السير الذاتية', icon: 'fa-id-card', total: 820,
+      desc: 'سير المكاتب الخارجية كما في CVHub: الحالة والحجز والعقد. اعرضها جدولًا أو بطاقات أو لوحة حسب الحالة.',
+      searchHint: 'الاسم، رقم المرجع، الجواز أو المكتب',
       create: { label: 'سيرة ذاتية جديدة', href: 'maid-create.html' },
       statuses: MAID_ST, sort: ['added', 'desc'],
+      sorts: [['added', 'desc', 'الأحدث'], ['added', 'asc', 'الأقدم'], ['salary', 'desc', 'الراتب: الأعلى'], ['salary', 'asc', 'الراتب: الأقل'], ['age', 'asc', 'العمر: الأصغر'], ['age', 'desc', 'العمر: الأكبر'], ['name', 'asc', 'الاسم']],
       filters: [
         { key: 'nat', label: 'الجنسية', all: 'كل الجنسيات', options: NAT },
-        { key: 'job', label: 'نوع السيرة', all: 'كل الأنواع', options: [['rec', 'استقدام'], ['rent', 'إيجار عمالة'], ['instant', 'استلام فوري'], ['hourly', 'بالساعة']] },
-        { key: 'exp', label: 'الخبرة', all: 'كل حالات الخبرة', options: [['yes', 'سبق لها العمل'], ['no', 'لم يسبق لها العمل']] },
-        { key: 'shown', label: 'الظهور', all: 'كل حالات الظهور', options: [['yes', 'السير الظاهرة'], ['no', 'السير المخفية']] },
-        { key: 'office', label: 'مكتب الاستقدام', all: 'كل المكاتب', options: [['trust', 'Trust Manpower Agency'], ['golden', 'Golden Hands Agency'], ['bright', 'Bright Future Placement'], ['star', 'Star Overseas Services']], more: true },
-        { key: 'rel', label: 'الديانة', all: 'كل الديانات', options: [['m', 'مسلمة'], ['c', 'غير مسلمة']], more: true },
-        { key: 'age', label: 'العمر', all: 'كل الأعمار', options: [['a', '21 – 30'], ['b', '31 – 38'], ['c', '39 فأكبر']], more: true }
+        { key: 'agency', label: 'المكتب الخارجي', all: 'كل المكاتب', options: AG_OPT },
+        { key: 'rel', label: 'الديانة', all: 'كل الديانات', options: [['m', 'مسلمة'], ['c', 'مسيحية'], ['o', 'أخرى']] },
+        { key: 'mar', label: 'الحالة الاجتماعية', all: 'كل الحالات', options: [['single', 'عزباء'], ['married', 'متزوجة'], ['divorced', 'مطلقة'], ['widow', 'أرملة']], more: true },
+        { key: 'skill', label: 'المهارات', all: 'كل المهارات', options: [['clean', 'التنظيف'], ['cook', 'الطبخ'], ['kids', 'رعاية الأطفال'], ['elder', 'رعاية كبار السن'], ['iron', 'الكي'], ['wash', 'الغسيل'], ['pets', 'العناية بالحيوانات']], more: true },
+        { key: 'lang', label: 'اللغات', all: 'كل اللغات', options: [['ar', 'العربية'], ['en', 'الإنجليزية'], ['tl', 'التاغالوغ'], ['sw', 'السواحلية'], ['am', 'الأمهرية'], ['bn', 'البنغالية']], more: true },
+        { key: 'exp', label: 'نوع الخبرة', all: 'كل أنواع الخبرة', options: [['has', 'لها خبرة'], ['none', 'بدون خبرة']], more: true },
+        { key: 'tpl', label: 'القالب', all: 'كل القوالب', options: [['base', 'القالب الأساسي'], ['ph', 'قالب الفلبين'], ['af', 'قالب أفريقيا'], ['asia', 'قالب آسيا']], more: true }
       ],
       range: { label: 'تاريخ الإضافة' },
-      bulk: [{ label: 'إظهار في الموقع', icon: 'fa-eye' }, { label: 'إخفاء من الموقع', icon: 'fa-eye-slash' }, { label: 'تحميل السير PDF', icon: 'fa-file-pdf' }],
+      flags: [
+        { key: 'dummy', label: 'وهمية', icon: 'fa-masks-theater' }, { key: 'hiddenag', label: 'مخفية بسبب المكتب', icon: 'fa-building-lock' },
+        { key: 'novideo', label: 'بلا فيديو', icon: 'fa-video-slash' }, { key: 'nophotos', label: 'صور ناقصة', icon: 'fa-image' },
+        { key: 'oldcv', label: 'صورة سيرة قديمة', icon: 'fa-clock-rotate-left' }
+      ],
+      bulk: [{ label: 'إضافة إلى جلسة إرسال', icon: 'fa-paper-plane' }, { label: 'تنزيل السير', icon: 'fa-file-arrow-down' }, { label: 'إعادة توليد صورة السيرة', icon: 'fa-wand-magic-sparkles' }],
       columns: [
-        { key: 'name', label: 'العاملة', fixed: true, primary: true, sort: 'id', render: function (r) { return R.person(r.name, r.ref + ' · ' + r.passport, { subNum: true }); } },
-        { key: 'nat', label: 'الجنسية', render: function (r) { return esc(r.nat); } },
-        { key: 'age', label: 'العمر', sort: 'age', render: function (r) { return R.n(r.age); } },
-        { key: 'religion', label: 'الديانة', hidden: true, render: function (r) { return esc(r.religion); } },
-        { key: 'job', label: 'نوع العمل', render: function (r) { return R.tag(r.job, r.job === 'استقدام' ? 'fa-plane-arrival' : r.job === 'تأجير' ? 'fa-handshake' : 'fa-clock'); } },
-        { key: 'exp', label: 'الخبرة', sort: 'exp', render: function (r) { return r.exp ? esc(years(r.exp)) : R.none('بدون خبرة'); } },
+        { key: 'name', label: 'العاملة', fixed: true, primary: true, sort: 'name', render: function (r) { return R.person(r.name, r.ref + ' · ' + r.passport, { subNum: true }); } },
+        { key: 'nat', label: 'الجنسية والعمر', sort: 'age', render: function (r) { return R.two(r.nat, r.age + ' سنة · ' + r.religion); } },
+        { key: 'agency', label: 'المكتب', render: function (r) { return esc(r.agency); } },
+        { key: 'exp', label: 'الخبرة', render: function (r) { return r.exp ? R.two(years(r.exp), r.expCountries.join('، ')) : R.none('بدون خبرة'); } },
         { key: 'salary', label: 'الراتب', num: true, sort: 'salary', render: function (r) { return R.money(r.salary); } },
-        { key: 'status', label: 'الحالة', render: function (r) { return sb(MAID_ST, r.status); } },
-        { key: 'shown', label: 'في الموقع', render: function (r) { return r.shown ? '<span class="as-yes"><i class="fa-solid fa-eye"></i>ظاهرة</span>' : '<span class="as-none"><i class="fa-solid fa-eye-slash"></i> مخفية</span>'; } },
+        { key: 'status', label: 'الحالة', render: function (r) {
+          var sub = r.resv ? (r.resv.left <= 6 ? '<span class="as-late">ينتهي الحجز بعد ' + hours(r.resv.left) + '</span>' : 'حجز ' + esc(r.resv.staff)) : r.contract ? 'عقد #' + r.contract.id : '';
+          return '<div class="as-two"><span>' + sb(MAID_ST, r.status) + flagsOf(r) + '</span>' + (sub ? '<span class="as-two__sub">' + sub + '</span>' : '') + '</div>';
+        } },
+        { key: 'media', label: 'الوسائط', hidden: true, render: function (r) {
+          return '<span class="as-counts"><span><i class="fa-regular fa-images"></i> <b class="as-num">' + r.gallery + '</b></span>' + (r.video ? '<span><i class="fa-solid fa-video"></i></span>' : '<span class="as-none"><i class="fa-solid fa-video-slash"></i></span>') + '</span>';
+        } },
+        { key: 'tpl', label: 'القالب', hidden: true, render: function (r) { return esc(r.tpl); } },
         { key: 'added', label: 'أُضيفت', sort: 'added', hidden: true, render: function (r) { return R.two(R.ago(r.addedAgo), r.added, { subNum: true }); } }
       ],
       card: function (r) {
         return '<div class="as-rcard__photo">' + R.avatar(r.name, 'xl') + '<span class="as-rcard__status">' + sb(MAID_ST, r.status) + '</span>' +
-          (r.shown ? '' : '<span class="as-rcard__hidden" title="مخفية من الموقع"><i class="fa-solid fa-eye-slash"></i></span>') + '</div>' +
-          '<div class="as-rcard__body"><h4>' + esc(r.name) + '</h4><p>' + esc(r.nat) + ' · <span class="as-num">' + r.age + '</span> سنة</p>' +
-          '<div class="as-rcard__tags">' + R.tag(r.job) + R.tag(r.exp ? years(r.exp) + ' خبرة' : 'بدون خبرة') + '</div>' +
+          (r.hiddenAg ? '<span class="as-rcard__hidden" title="مخفية بسبب المكتب"><i class="fa-solid fa-building-lock"></i></span>' : r.dummy ? '<span class="as-rcard__hidden" title="سيرة وهمية"><i class="fa-solid fa-masks-theater"></i></span>' : '') + '</div>' +
+          '<div class="as-rcard__body"><h4>' + esc(r.name) + '</h4><p>' + esc(r.nat) + ' · <span class="as-num">' + r.age + '</span> سنة · <span class="as-num">' + esc(r.ref) + '</span></p>' +
+          '<div class="as-rcard__tags">' + R.tag(r.exp ? years(r.exp) + ' خبرة' : 'بدون خبرة') + R.tag(r.agency) + '</div>' +
           '<div class="as-rcard__foot"><span>' + R.money(r.salary) + '<small> / شهريًا</small></span>' +
           (r.status === 'available' ? '<button type="button" class="as-btn as-btn--sm as-btn--soft" data-rec-act="حجز لعميل"><i class="fa-regular fa-bookmark"></i>حجز</button>' : '') + '</div></div>';
       },
+      board: { card: function (r) { return R.avatar(r.name) + R.two(r.name, r.nat + ' · ' + r.age + ' سنة · ' + r.agency, { mainHtml: esc(r.name) + flagsOf(r) }); } },
       drawerTitle: function (r) { return esc(r.name) + ' ' + sb(MAID_ST, r.status); },
       detail: function (r) {
-        return '<div class="as-dcv">' + R.avatar(r.name, 'xxl') + '<div class="as-dcv__facts">' +
+        function tile(icon, label, ok, extra) { return '<figure class="' + (ok ? '' : 'is-missing') + '"><span><i class="fa-solid ' + icon + '"></i>' + (extra || '') + '</span><figcaption>' + esc(label) + '</figcaption></figure>'; }
+        return (r.hiddenAg ? R.note('<i class="fa-solid fa-building-lock"></i> مخفية بسبب المكتب الخارجي: لا تظهر في القوائم والبحث والتصدير واختيار العاملة للعقد. تعود عند رفع الإخفاء في CVHub.', 'warning') : '') +
+          (r.dummy ? R.note('<i class="fa-solid fa-masks-theater"></i> سيرة وهمية للعرض على العملاء، لا تُرسل إلى أسس ولا تُحجز لعقد.', 'neutral') : '') +
+          (r.status === 'incomplete' ? R.note('<i class="fa-solid fa-triangle-exclamation"></i> السيرة غير مكتملة: ' + (r.noPhotos ? 'الصور ناقصة' : 'بيانات ناقصة') + '. لا تظهر للعملاء حتى تُستكمل.', 'warning') : '') +
+          (r.oldCv ? R.note('<i class="fa-solid fa-clock-rotate-left"></i> عُدّلت البيانات بعد توليد صورة السيرة. أعد توليدها حتى تطابق البيانات.', 'warning') : '') +
+          (r.resv ? R.note('<i class="fa-regular fa-clock"></i> محجوزة لعميل بواسطة ' + esc(r.resv.staff) + '، ينتهي الحجز بعد <strong class="as-num">' + r.resv.left + '</strong> ساعة.', r.resv.left <= 6 ? 'danger' : 'info') : '') +
+          R.section('الوسائط', '<div class="as-dmedia">' + tile('fa-file-image', 'صورة السيرة', !r.oldCv) + tile('fa-user', 'الصورة الشخصية', r.photo) +
+            tile('fa-images', 'المعرض', r.gallery > 1, ' <span class="as-num">' + r.gallery + '</span>') + tile(r.video ? 'fa-circle-play' : 'fa-video-slash', 'الفيديو', r.video) + '</div>') +
+          '<div class="as-dcv">' + R.avatar(r.name, 'xxl') + '<div class="as-dcv__facts">' +
           '<div><span>الجنسية</span><strong>' + esc(r.nat) + '</strong></div><div><span>العمر</span><strong class="as-num">' + r.age + '</strong></div>' +
           '<div><span>الديانة</span><strong>' + esc(r.religion) + '</strong></div><div><span>الخبرة</span><strong>' + esc(years(r.exp)) + '</strong></div>' +
-          '<div><span>نوع العمل</span><strong>' + esc(r.job) + '</strong></div><div><span>الراتب</span><strong>' + R.money(r.salary) + '</strong></div></div></div>' +
-          R.section('المهارات', '<div class="as-rcard__tags">' + r.skills.map(function (s) { return R.tag(s); }).join('') + '</div>') +
-          R.section('البيانات', R.dl([['رقم السيرة', '<span class="as-num">' + r.ref + '</span>', true], ['الجواز', '<span class="as-num">' + r.passport + '</span>', true], ['اللغات', r.langs], ['المكتب الخارجي', r.office], ['في الموقع', r.shown ? 'ظاهرة للعملاء' : 'مخفية'], ['أُضيفت', R.date(r.added) + ' · ' + R.ago(r.addedAgo), true]]));
+          '<div><span>الحالة الاجتماعية</span><strong>' + esc(r.marital) + '</strong></div><div><span>الراتب</span><strong>' + R.money(r.salary) + '</strong></div></div></div>' +
+          (r.resv || r.contract ? R.section(r.resv ? 'الحجز الحالي' : 'العقد الحالي', r.resv
+            ? R.dl([['الحجز', link('reservations', r.resv.ref, r.resv.ref), true], ['العميل', r.resv.client], ['موظف المبيعات', r.resv.staff], ['ينتهي بعد', hours(r.resv.left)]])
+            : R.dl([['العقد', link('recruitment', r.contract.id), true], ['رقم مساند', r.contract.msaned ? '<span class="as-num">' + r.contract.msaned + '</span>' : 'بانتظار ربط مساند', true]])) : '') +
+          R.section('البيانات', R.dl([['رقم المرجع', '<span class="as-num">' + esc(r.ref) + '</span>', true], ['الجواز', '<span class="as-num">' + r.passport + '</span>', true],
+            ['المكتب الخارجي', r.agency], ['القالب', r.tpl], ['الطول والوزن', '<span class="as-num">' + r.height + '</span> سم · <span class="as-num">' + r.weight + '</span> كجم', true],
+            ['اللغات', r.langs.join('، ')], ['الخبرة حسب الدولة', r.expCountries.length ? r.expCountries.join('، ') : 'بدون خبرة'], ['أُضيفت', R.date(r.added) + ' · ' + R.ago(r.addedAgo), true]])) +
+          R.section('المهارات', '<div class="as-rcard__tags">' + r.skills.map(function (x) { return R.tag(x); }).join('') + '</div>') +
+          R.section('سجل السيرة', R.dl(r.events.map(function (e) { return [e[1], e[0]]; })));
       },
       actions: function (r) {
-        return (r.status === 'available' ? [{ label: 'حجز لعميل', icon: 'fa-bookmark' }] : []).concat([{ label: 'تحميل السيرة PDF', icon: 'fa-file-pdf' }, { label: 'تعديل', icon: 'fa-pen' }]);
+        var s = r.status;
+        if (s === 'available') return [{ label: 'حجز لعميل', icon: 'fa-bookmark' }, { label: 'تحميل السيرة PDF', icon: 'fa-file-pdf' }, { label: 'تعديل', icon: 'fa-pen', href: 'maid-create.html' }];
+        if (s === 'reserved') return [cvAct('release', { hint: 'تعود السيرة «متاحة» ويُبلَّغ موظف المبيعات.' }), { label: 'استبدال العاملة', icon: 'fa-right-left' }, { label: 'تحويل إلى عقد', icon: 'fa-file-signature', href: 'recruitment-contract-create.html' }];
+        if (s === 'contracted' || s === 'msaned') return [{ label: 'فتح العقد', icon: 'fa-file-signature' }, { label: 'طلب فك ربط من المكتب', icon: 'fa-link-slash', reasons: ['العاملة رفضت السفر', 'ظروف عائلية طارئة', 'رسبت في الفحص الطبي', 'خطأ في ربط السيرة'], reasonLabel: 'سبب الطلب' }];
+        if (s === 'incomplete') return [{ label: 'استكمال البيانات', icon: 'fa-pen', href: 'maid-create.html' }];
+        if (s === 'arrived') return [{ label: 'فتح العقد', icon: 'fa-file-signature' }, { label: 'تحميل السيرة PDF', icon: 'fa-file-pdf' }];
+        return [{ label: 'إعادة الإتاحة', icon: 'fa-rotate-left' }, { label: 'تعديل', icon: 'fa-pen', href: 'maid-create.html' }];
       },
-      more: [{ label: 'إخفاء من الموقع', icon: 'fa-eye-slash', sep: true }, { label: 'استبعاد (باك اوت)', icon: 'fa-user-xmark', danger: true }]
+      more: function (r) {
+        var s = r.status, out = [];
+        if (s === 'available') out.push(cvAct('unavailable'), cvAct('stalled'), cvAct('suspend'), cvAct('backout', { danger: true }));
+        if (s === 'reserved') out.push(cvAct('backout', { danger: true }));
+        if (s === 'contracted' || s === 'msaned') out.push(cvAct('stalled'), cvAct('backout', { danger: true }));
+        if (s === 'backout' || s === 'stalled' || s === 'unavailable' || s === 'suspended' || s === 'incomplete') out.push(cvAct('suspend'));
+        if (s !== 'reserved' && s !== 'contracted' && s !== 'msaned') out.push(cvAct('archive', { sep: true }));
+        if (s === 'available' || s === 'unavailable') out.push({ label: r.dummy ? 'إزالة وسم وهمية' : 'وسم وهمية', icon: 'fa-masks-theater', sep: s !== 'available' });
+        return out.filter(function (a, i, all) { return all.indexOf(a) === i && !(s === 'suspended' && a.label === CV_ACT.suspend.label); });
+      }
     },
     {
       id: 'clients', tab: 'العملاء', title: 'العملاء', one: 'العميل', dept: 'الاستقدام', icon: 'fa-users', total: 3364,
-      desc: 'كل عملاء الشركة، وعقودهم وطلباتهم في مكان واحد.',
-      searchHint: 'الاسم، رقم العميل أو المدينة',
+      desc: 'كل عملاء الشركة: الحجوزات والعقود والتنزيلات والإشراف في مكان واحد. المكرر يُدمج ولا يُحذف.',
+      searchHint: 'الاسم، رقم العميل، الجوال أو المدينة',
       create: { label: 'عميل جديد', href: 'client-create.html' },
       statuses: CLIENT_ST, sort: ['id', 'desc'],
       range: { label: 'تاريخ التسجيل' },
       filters: [
         { key: 'service', label: 'نوع الخدمة', all: 'كل الخدمات', options: [['rec', 'استقدام'], ['rent', 'تأجير'], ['none', 'بدون عقود']] },
-        { key: 'orders', label: 'الطلبات', all: 'كل العملاء', options: [['yes', 'لديه طلبات'], ['no', 'بدون طلبات']] },
+        { key: 'sup', label: 'الإشراف', all: 'كل العملاء', options: [['on', 'تحت إشراف موظف'], ['off', 'بلا إشراف']] },
+        { key: 'orders', label: 'الطلبات', all: 'كل العملاء', options: [['yes', 'لديه طلبات'], ['no', 'بدون طلبات']], more: true },
+        { key: 'supby', label: 'المشرف', all: 'كل المشرفين', options: STAFF, more: true },
         { key: 'city', label: 'المدينة', all: 'كل المدن', options: [['الرياض', 'الرياض'], ['جدة', 'جدة'], ['الدمام', 'الدمام'], ['الخبر', 'الخبر'], ['مكة المكرمة', 'مكة المكرمة'], ['المدينة المنورة', 'المدينة المنورة']], more: true },
-        { key: 'src', label: 'طريقة التسجيل', all: 'كل الطرق', options: [['app', 'التطبيق'], ['web', 'الموقع'], ['branch', 'الفرع']], more: true }
+        { key: 'src', label: 'طريقة التسجيل', all: 'كل الطرق', options: [['app', 'التطبيق'], ['web', 'الموقع'], ['branch', 'الفرع'], ['cvhub', 'من عقد CVHub']], more: true }
       ],
+      flags: [{ key: 'dup', label: 'مكرر', icon: 'fa-clone' }],
       bulk: [{ label: 'إرسال رسالة', icon: 'fa-message' }, { label: 'تصدير المحدد', icon: 'fa-file-excel' }],
       columns: [
-        { key: 'name', label: 'العميل', fixed: true, primary: true, sort: 'name', render: function (r) { return R.person(r.name, r.ref, { subNum: true }); } },
+        { key: 'name', label: 'العميل', fixed: true, primary: true, sort: 'name', render: function (r) {
+          return R.person(r.name, r.ref, { subNum: true, mainHtml: esc(r.name) + (r.dup ? ' <span class="as-flag" title="مكرر مع ' + esc(r.dupOf) + '"><i class="fa-solid fa-clone"></i></span>' : '') });
+        } },
         { key: 'phone', label: 'الجوال', render: function (r) { return '<span class="as-num">' + esc(r.phone) + '</span>'; } },
-        { key: 'nid', label: 'الهوية', render: function (r) { return '<span class="as-num">' + esc(r.nid) + '</span>'; } },
-        { key: 'city', label: 'المدينة', render: function (r) { return esc(r.city); } },
+        { key: 'res', label: 'الحجوزات', num: true, sort: 'res', render: function (r) { return r.resN ? R.n(r.resN) : R.none('0'); } },
         { key: 'contracts', label: 'العقود', sort: 'rec', render: function (r) {
           if (!r.rec && !r.rentN) return R.none('لا توجد');
           return '<span class="as-counts">' + (r.rec ? '<span>استقدام <b class="as-num">' + r.rec + '</b></span>' : '') + (r.rentN ? '<span>تأجير <b class="as-num">' + r.rentN + '</b></span>' : '') + '</span>';
         } },
-        { key: 'orders', label: 'الطلبات', num: true, render: function (r) { return r.orders ? R.n(r.orders) : R.none('0'); } },
-        { key: 'src', label: 'التسجيل', render: function (r) { return R.two(r.src, R.ago(r.regAgo)); } },
+        { key: 'dl', label: 'التنزيلات', num: true, render: function (r) { return r.dlN ? R.n(r.dlN) : R.none('0'); } },
+        { key: 'sup', label: 'الإشراف', render: function (r) { return r.sup ? R.two(r.sup.by[1], 'باقي ' + hours(r.sup.left)) : R.none('بلا إشراف'); } },
         { key: 'status', label: 'الحالة', render: function (r) { return sb(CLIENT_ST, r.status); } },
+        { key: 'nid', label: 'الهوية', hidden: true, render: function (r) { return '<span class="as-num">' + esc(r.nid) + '</span>'; } },
+        { key: 'city', label: 'المدينة', hidden: true, render: function (r) { return esc(r.city); } },
+        { key: 'orders', label: 'الطلبات', num: true, hidden: true, render: function (r) { return r.orders ? R.n(r.orders) : R.none('0'); } },
+        { key: 'src', label: 'التسجيل', hidden: true, render: function (r) { return R.two(r.src, R.ago(r.regAgo)); } },
         { key: 'wallet', label: 'المحفظة', num: true, hidden: true, render: function (r) { return r.wallet ? R.money(r.wallet) : R.none('0'); } }
       ],
       drawerTitle: function (r) { return esc(r.name) + ' ' + sb(CLIENT_ST, r.status); },
       detail: function (r) {
-        return '<div class="as-dperson as-dperson--hero">' + R.avatar(r.name, 'xl') + R.two(r.name, 'عميل ' + r.ref + ' · ' + r.city) + '</div>' +
-          '<div class="as-dstats"><div><strong class="as-num">' + r.rec + '</strong><span>عقود استقدام</span></div><div><strong class="as-num">' + r.rentN + '</strong><span>عقود تأجير</span></div><div><strong class="as-num">' + r.orders + '</strong><span>طلبات</span></div></div>' +
+        return (r.dup ? R.note('<i class="fa-solid fa-clone"></i> يبدو مكررًا مع العميل <span class="as-num">' + esc(r.dupOf) + '</span> (نفس الهوية أو الجوال). الدمج ينقل العقود والحجوزات إلى السجل الباقي ولا يحذف شيئًا.', 'warning') : '') +
+          '<div class="as-dperson as-dperson--hero">' + R.avatar(r.name, 'xl') + R.two(r.name, 'عميل ' + r.ref + ' · ' + r.city) + '</div>' +
+          '<div class="as-dstats"><div><strong class="as-num">' + r.resN + '</strong><span>حجوزات</span></div><div><strong class="as-num">' + (r.rec + r.rentN) + '</strong><span>عقود</span></div><div><strong class="as-num">' + r.dlN + '</strong><span>تنزيلات</span></div></div>' +
+          R.section('الإشراف', r.sup ? R.dl([['المشرف', r.sup.by[1]], ['ينتهي بعد', hours(r.sup.left)]]) : R.note('<i class="fa-regular fa-user"></i> لا يشرف على العميل أي موظف. يمكن لأي موظف خدمته.', 'neutral')) +
           R.section('التواصل', R.dl([['الجوال', '<span class="as-num">' + esc(r.phone) + '</span>', true], ['الهوية', '<span class="as-num">' + esc(r.nid) + '</span>', true], ['المدينة', r.city], ['التسجيل', r.src + ' · ' + r.reg], ['رصيد المحفظة', r.wallet ? R.money(r.wallet) : '0', true]]));
       },
-      actions: function (r) { return [{ label: 'عقد استقدام جديد', icon: 'fa-file-signature' }, { label: 'مراسلة', icon: 'fa-message' }, { label: 'تعديل', icon: 'fa-pen' }]; },
-      more: [{ label: 'حظر العميل', icon: 'fa-ban', danger: true, sep: true }]
+      actions: function (r) {
+        return (r.dup ? [{ label: 'دمج مع ' + r.dupOf, icon: 'fa-code-merge' }] : []).concat([{ label: 'عقد استقدام جديد', icon: 'fa-file-signature', href: 'recruitment-contract-create.html' }, { label: r.sup ? 'إنهاء الإشراف' : 'طلب الإشراف', icon: 'fa-user-shield' }, { label: 'تعديل', icon: 'fa-pen' }]);
+      },
+      more: [{ label: 'مراسلة', icon: 'fa-message' }, { label: 'حظر العميل', icon: 'fa-ban', danger: true, sep: true }]
     },
     {
       id: 'complaints', tab: 'الشكاوى', title: 'الشكاوى', one: 'الشكوى', dept: 'العملاء', icon: 'fa-triangle-exclamation', total: 16,
@@ -679,17 +785,362 @@ document.addEventListener('DOMContentLoaded', function () {
         { key: 'twofa', label: 'التحقق بخطوتين', render: function (r) { return r.twofa ? '<span class="as-yes"><i class="fa-solid fa-shield-halved"></i> مفعّل</span>' : '<span class="as-no">غير مفعّل</span>'; } },
         { key: 'seen', label: 'آخر دخول', sort: 'seen', render: function (r) { return esc(R.ago(r.seen)); } },
         { key: 'status', label: 'الحالة', render: function (r) { return sb(USER_ST, r.status); } },
-        { key: 'phone', label: 'الجوال', hidden: true, render: function (r) { return '<span class="as-num">' + esc(r.phone) + '</span>'; } }
+        { key: 'phone', label: 'الجوال', hidden: true, render: function (r) { return '<span class="as-num">' + esc(r.phone) + '</span>'; } },
+        { key: 'cvperm', label: 'السير والحجوزات', hidden: true, render: function (r) { return esc(cvPerm(r).level); } }
       ],
       drawerTitle: function (r) { return esc(r.name) + ' ' + sb(USER_ST, r.status); },
       detail: function (r) {
         return '<div class="as-dperson as-dperson--hero">' + R.avatar(r.name, 'xl') + R.two(r.name, r.email) + '</div>' +
           (r.twofa ? '' : R.note('<i class="fa-solid fa-shield-halved"></i> التحقق بخطوتين غير مفعّل لهذا الحساب.', 'warning')) +
           R.section('الصلاحيات', R.dl([['الدور', r.role], ['الإدارة', r.dept], ['حد التعميد', r.limit === 0 ? 'بلا حد' : r.limit < 0 ? 'لا يعتمد تعميدات' : R.money(r.limit), r.limit > 0]])) +
+          R.section('السير والحجوزات', R.dl(cvPerm(r).rows)) +
           R.section('الدخول', R.dl([['آخر دخول', R.ago(r.seen)], ['الجوال', '<span class="as-num">' + esc(r.phone) + '</span>', true]]));
       },
-      actions: function (r) { return [{ label: 'تعديل الصلاحيات', icon: 'fa-user-shield' }, { label: r.status === 'active' ? 'تعطيل' : 'تفعيل', icon: r.status === 'active' ? 'fa-user-lock' : 'fa-user-check' }]; },
+      actions: function (r) { return [{ label: 'تعديل الصلاحيات', icon: 'fa-user-shield', href: 'role-edit.html' }, { label: r.status === 'active' ? 'تعطيل' : 'تفعيل', icon: r.status === 'active' ? 'fa-user-lock' : 'fa-user-check' }]; },
       more: [{ label: 'إعادة تعيين كلمة المرور', icon: 'fa-key' }]
+    },
+
+    /* ================= CVHub: السير الذاتية ================= */
+    {
+      id: 'reservations', tab: 'الحجوزات', title: 'الحجوزات', one: 'الحجز', dept: 'الاستقدام', group: 'السير الذاتية', icon: 'fa-bookmark', total: 116,
+      desc: 'حجز العاملة لعميل قبل العقد. ينتهي وحده بعد مدة الحجز، والمنتهي الذي لم يُفك بعد يظهر بالأحمر.',
+      searchHint: 'رقم الحجز، العاملة، العميل أو الموظف',
+      create: { label: 'حجز جديد', href: 'records.html#maids/available' },
+      statuses: RES_ST, defaultStatus: 'active', sort: ['left', 'asc'],
+      sorts: [['left', 'asc', 'ينتهي أولًا'], ['at', 'desc', 'الأحدث'], ['at', 'asc', 'الأقدم']],
+      range: { label: 'وقت الحجز' },
+      filters: [{ key: 'staff', label: 'موظف المبيعات', all: 'كل الموظفين', options: STAFF }, { key: 'agency', label: 'المكتب الخارجي', all: 'كل المكاتب', options: AG_OPT, more: true }],
+      flags: [{ key: 'soon', label: 'تنتهي خلال 6 ساعات', icon: 'fa-hourglass-end' }, { key: 'over', label: 'انتهت ولم تُفك', icon: 'fa-circle-exclamation' }],
+      bulk: [{ label: 'تصدير المحدد', icon: 'fa-file-excel' }],
+      columns: [
+        { key: 'maid', label: 'العاملة', fixed: true, primary: true, render: function (r) { return R.person(r.maid, r.maidRef + ' · ' + r.nat, { subNum: false }); } },
+        { key: 'client', label: 'العميل', render: function (r) { return R.two(r.client, r.phone, { subNum: true }); } },
+        { key: 'staff', label: 'موظف المبيعات', render: function (r) { return esc(r.staff); } },
+        { key: 'at', label: 'وقت الحجز', sort: 'at', render: function (r) { return R.two(r.at, r.time, { num: true, subNum: true }); } },
+        { key: 'left', label: 'ينتهي بعد', sort: 'left', render: function (r) {
+          if (r.status !== 'active') return R.none();
+          if (r.left <= 0) return '<span class="as-timer is-low"><i class="fa-solid fa-circle-exclamation"></i>انتهى منذ ' + hours(-r.left) + '</span>';
+          return '<span class="as-timer' + (r.left <= 6 ? ' is-low' : '') + '"><i class="fa-regular fa-clock"></i>باقي <span class="as-num">' + r.left + '</span> س</span>';
+        } },
+        { key: 'status', label: 'الحالة', render: function (r) { return r.contract ? R.two('', '', { mainHtml: sb(RES_ST, r.status), subHtml: link('recruitment', r.contract) }) : sb(RES_ST, r.status); } },
+        { key: 'agency', label: 'المكتب', hidden: true, render: function (r) { return esc(r.agency); } },
+        { key: 'ref', label: 'رقم الحجز', hidden: true, render: function (r) { return '<span class="as-num">' + esc(r.ref) + '</span>'; } }
+      ],
+      drawerTitle: function (r) { return 'حجز <span class="as-num">' + esc(r.ref) + '</span> ' + sb(RES_ST, r.status); },
+      detail: function (r) {
+        return (r.status === 'active' && r.left <= 0 ? R.note('<i class="fa-solid fa-circle-exclamation"></i> انتهت مدة الحجز منذ ' + hours(-r.left) + ' ولم يُفك بعد. حوّله إلى عقد أو فكّه.', 'danger')
+            : r.status === 'active' && r.left <= 6 ? R.note('<i class="fa-regular fa-clock"></i> ينتهي الحجز بعد <strong class="as-num">' + r.left + '</strong> ساعة، ثم تعود العاملة «متاحة».', 'warning') : '') +
+          (r.reason ? R.note('<i class="fa-solid fa-link-slash"></i> السبب: ' + esc(r.reason), 'neutral') : '') +
+          R.section('الأطراف', '<div class="as-dpair"><div class="as-dperson">' + R.avatar(r.maid, 'lg') + R.two(r.maid, r.maidRef + ' · ' + r.nat) + '</div><div class="as-dperson">' + R.avatar(r.client, 'lg') + R.two(r.client, r.phone, { subNum: true }) + '</div></div>') +
+          R.section('الحجز', R.dl([['موظف المبيعات', r.staff], ['وقت الحجز', '<span class="as-num">' + r.at + ' ' + r.time + '</span>', true], ['المكتب الخارجي', r.agency], ['العقد', r.contract ? link('recruitment', r.contract) : '', !!r.contract], ['استُبدلت العاملة', r.replaced ? 'نعم، مرة واحدة' : 'لا']]));
+      },
+      actions: function (r) {
+        if (r.status !== 'active') return r.contract ? [{ label: 'فتح العقد', icon: 'fa-file-signature' }] : [];
+        return [{ label: 'تحويل إلى عقد', icon: 'fa-file-signature', href: 'recruitment-contract-create.html' }, { label: 'استبدال العاملة', icon: 'fa-right-left' },
+          { label: 'فك الحجز', icon: 'fa-link-slash', reasons: REASONS.release, hint: 'تعود العاملة «متاحة» ويُسجَّل السبب في «الإلغاءات والإيقافات».' }];
+      }
+    },
+    {
+      id: 'send-sessions', tab: 'جلسات الإرسال', title: 'جلسات الإرسال', one: 'جلسة الإرسال', dept: 'الاستقدام', group: 'السير الذاتية', icon: 'fa-paper-plane', total: 54,
+      desc: 'السير التي يجهّزها الموظف ويرسلها لعميل على دفعات. أداة بيع داخل CVHub، لا تغيّر شيئًا في العقود.',
+      searchHint: 'رقم الجلسة، العميل أو الموظف',
+      create: { label: 'جلسة جديدة', route: '/admin/send-sessions/create' },
+      statuses: [{ id: 'open', label: 'مفتوحة', tone: 'info' }, { id: 'closed', label: 'مغلقة', tone: 'neutral' }], defaultStatus: 'open', sort: ['at', 'desc'],
+      range: { label: 'تاريخ الجلسة' },
+      filters: [{ key: 'who', label: 'الجلسات', all: 'الكل', options: [['mine', 'جلساتي']] }, { key: 'staff', label: 'الموظف', all: 'كل الموظفين', options: STAFF }],
+      columns: [
+        { key: 'ref', label: 'الجلسة', fixed: true, primary: true, sort: 'id', render: function (r) { return R.two(r.ref, r.at, { num: true, subNum: true }); } },
+        { key: 'client', label: 'العميل', render: function (r) { return R.person(r.client, r.phone, { subNum: true }); } },
+        { key: 'owner', label: 'المالك', render: function (r) { return esc(r.owner); } },
+        { key: 'sent', label: 'الجاهز والمرسل', w: '170px', render: function (r) { return R.bar(r.sent, r.ready, r.sent === r.ready ? 'success' : '', '<span class="as-num">' + r.sent + '</span> من <span class="as-num">' + r.ready + '</span>'); } },
+        { key: 'batches', label: 'الدفعات', num: true, render: function (r) { return R.n(r.batches); } },
+        { key: 'status', label: 'الحالة', render: function (r) { return R.two('', '', { mainHtml: R.badge(r.status === 'open' ? 'مفتوحة' : 'مغلقة', r.status === 'open' ? 'info' : 'neutral'), subHtml: 'آخر إرسال ' + r.last }); } },
+        { key: 'channel', label: 'القناة', hidden: true, render: function (r) { return esc(r.channel); } }
+      ],
+      drawerTitle: function (r) { return 'جلسة <span class="as-num">' + esc(r.ref) + '</span> ' + R.badge(r.status === 'open' ? 'مفتوحة' : 'مغلقة', r.status === 'open' ? 'info' : 'neutral'); },
+      detail: function (r) {
+        return R.section('العميل', '<div class="as-dperson">' + R.avatar(r.client, 'lg') + R.two(r.client, r.phone, { subNum: true }) + '</div>') +
+          R.section('الإرسال', R.bar(r.sent, r.ready, '', 'أُرسلت <span class="as-num">' + r.sent + '</span> من <span class="as-num">' + r.ready + '</span> سيرة') +
+            R.dl([['المالك', r.owner], ['الدفعات', '<span class="as-num">' + r.batches + '</span>', true], ['القناة', r.channel], ['بدأت', R.date(r.at), true], ['آخر إرسال', R.date(r.last), true]]));
+      },
+      actions: function (r) {
+        return r.status === 'open' ? [{ label: 'إرسال الدفعة التالية', icon: 'fa-paper-plane' }, { label: 'إضافة سير', icon: 'fa-plus', href: 'records.html#maids/available' }, { label: 'إغلاق الجلسة', icon: 'fa-lock' }]
+          : [{ label: 'نسخ إلى جلسة جديدة', icon: 'fa-copy' }];
+      }
+    },
+    {
+      id: 'unlink-requests', tab: 'طلبات فك الربط', title: 'طلبات فك الربط', one: 'طلب فك الربط', dept: 'الاستقدام', group: 'السير الذاتية', icon: 'fa-link-slash', total: 18,
+      alert: { n: 4, label: 'طلبات معلّقة' },
+      desc: 'المكتب الخارجي يطلب فك ربط عاملة من عقدها. القبول يجعل العقد «أُلغي من المكتب الخارجي» للمراجعة دون أي إجراء مالي.',
+      searchHint: 'رقم الطلب، العاملة أو المكتب',
+      create: { label: 'طلب جديد', route: '/admin/unlink-requests/create' },
+      statuses: UNLINK_ST, sort: ['age', 'desc'],
+      range: { label: 'تاريخ الطلب' },
+      filters: [{ key: 'agency', label: 'المكتب الخارجي', all: 'كل المكاتب', options: AG_OPT }],
+      columns: [
+        { key: 'ref', label: 'الطلب', fixed: true, primary: true, sort: 'id', render: function (r) { return R.two(r.ref, r.at, { num: true, subNum: true }); } },
+        { key: 'maid', label: 'العاملة', render: function (r) { return R.person(r.maid, r.maidRef + ' · ' + r.nat); } },
+        { key: 'agency', label: 'المكتب', render: function (r) { return esc(r.agency); } },
+        { key: 'contract', label: 'العقد', render: function (r) { return R.two('', '', { mainHtml: link('recruitment', r.contract), subHtml: 'مساند ' + r.msaned }); } },
+        { key: 'reason', label: 'السبب', render: function (r) { return esc(r.reason); } },
+        { key: 'age', label: 'منذ', sort: 'age', render: function (r) { return r.status === 'pending' && r.age > 2 ? '<span class="as-late">' + R.ago(r.age) + '</span>' : esc(R.ago(r.age)); } },
+        { key: 'status', label: 'الحالة', render: function (r) { return sb(UNLINK_ST, r.status); } }
+      ],
+      drawerTitle: function (r) { return 'طلب <span class="as-num">' + esc(r.ref) + '</span> ' + sb(UNLINK_ST, r.status); },
+      detail: function (r) {
+        return (r.status === 'pending' ? R.note('<i class="fa-solid fa-circle-info"></i> قبول الطلب يجعل العقد #' + r.contract + ' «أُلغي من المكتب الخارجي» للمراجعة، ولا يُحذف ولا يُنفّذ أي إجراء مالي.', 'warning') : '') +
+          (r.reply ? R.note('<i class="fa-regular fa-comment"></i> ' + esc(r.reply), r.status === 'clarify' ? 'warning' : 'neutral') : '') +
+          R.section('سبب المكتب', '<blockquote class="as-quote">' + esc(r.reason) + '</blockquote>') +
+          R.section('الطلب', R.dl([['العاملة', r.maid + ' · ' + r.maidRef], ['المكتب الخارجي', r.agency], ['العقد', link('recruitment', r.contract), true], ['رقم مساند', '<span class="as-num">' + r.msaned + '</span>', true], ['تاريخ الطلب', R.date(r.at), true], ['راجعه', r.by]]));
+      },
+      actions: function (r) {
+        if (r.status !== 'pending' && r.status !== 'clarify') return [{ label: 'فتح العقد', icon: 'fa-file-signature' }];
+        return [{ label: 'قبول فك الربط', icon: 'fa-check' }, { label: 'طلب توضيح', icon: 'fa-circle-question', reasons: ['نحتاج ما يثبت رفض العاملة السفر', 'وضّح سبب الطلب', 'أرفق تقرير الفحص الطبي'], reasonLabel: 'ما المطلوب من المكتب' },
+          { label: 'رفض الطلب', icon: 'fa-xmark', reasons: ['العقد في مرحلة متقدمة', 'السبب غير كافٍ', 'العميل متمسك بالعاملة'], reasonLabel: 'سبب الرفض' }];
+      }
+    },
+    {
+      id: 'cancellations', tab: 'الإلغاءات والإيقافات', title: 'الإلغاءات والإيقافات', one: 'الإجراء', dept: 'الاستقدام', group: 'السير الذاتية', icon: 'fa-ban', total: 144,
+      desc: 'كل فك حجز أو إيقاف أو باك اوت أو أرشفة على السير، مع سببه ومن نفّذه.',
+      searchHint: 'العاملة، السبب أو المكتب',
+      create: { label: 'تسجيل إجراء', href: 'records.html#maids' },
+      statuses: CANCEL_ST, sort: ['at', 'desc'],
+      range: { label: 'تاريخ الإجراء' },
+      filters: [
+        { key: 'src', label: 'المصدر', all: 'كل المصادر', options: [['asuss', 'أسس'], ['cvhub', 'CVHub'], ['agency', 'المكتب الخارجي']] },
+        { key: 'staff', label: 'نفّذه', all: 'كل الموظفين', options: STAFF.concat([['auto', 'تلقائي']]) },
+        { key: 'agency', label: 'المكتب الخارجي', all: 'كل المكاتب', options: AG_OPT, more: true }
+      ],
+      columns: [
+        { key: 'maid', label: 'العاملة', fixed: true, primary: true, render: function (r) { return R.person(r.maid, r.maidRef + ' · ' + r.nat); } },
+        { key: 'status', label: 'الإجراء', render: function (r) { return sb(CANCEL_ST, r.status); } },
+        { key: 'reason', label: 'السبب', render: function (r) { return esc(r.reason); } },
+        { key: 'by', label: 'نفّذه', render: function (r) { return R.two(r.by, r.src); } },
+        { key: 'agency', label: 'المكتب', render: function (r) { return esc(r.agency); } },
+        { key: 'at', label: 'التاريخ', sort: 'at', render: function (r) { return R.two(r.at, R.ago(r.age), { num: true }); } }
+      ],
+      drawerTitle: function (r) { return esc(r.maid) + ' ' + sb(CANCEL_ST, r.status); },
+      detail: function (r) {
+        return R.section('السبب', '<blockquote class="as-quote">' + esc(r.reason) + '</blockquote>') +
+          R.section('الإجراء', R.dl([['العاملة', r.maid + ' · ' + r.maidRef], ['المكتب الخارجي', r.agency], ['نفّذه', r.by], ['المصدر', r.src], ['التاريخ', R.date(r.at), true], ['ملاحظة', r.note]]));
+      },
+      actions: function (r) { return [{ label: 'فتح السيرة', icon: 'fa-id-card', href: 'records.html#maids' }]; }
+    },
+    {
+      id: 'downloads', tab: 'التنزيلات', title: 'التنزيلات', one: 'دفعة التنزيل', dept: 'الاستقدام', group: 'السير الذاتية', icon: 'fa-file-arrow-down', total: 37,
+      desc: 'دفعات تنزيل السير PDF أو الصور. الرابط صالح لمدة محددة ثم ينتهي.',
+      searchHint: 'رقم الدفعة، العميل أو الموظف',
+      create: { label: 'تنزيل سير', href: 'records.html#maids' },
+      statuses: DL_ST, sort: ['at', 'desc'],
+      range: { label: 'تاريخ الطلب' },
+      filters: [{ key: 'staff', label: 'الموظف', all: 'كل الموظفين', options: STAFF }],
+      columns: [
+        { key: 'ref', label: 'الدفعة', fixed: true, primary: true, sort: 'id', render: function (r) { return R.two(r.ref, r.at + ' ' + r.time, { num: true, subNum: true }); } },
+        { key: 'count', label: 'العدد', num: true, render: function (r) { return R.two('', '', { mainHtml: R.n(r.count) + ' سيرة', subHtml: esc(r.format) }); } },
+        { key: 'client', label: 'العميل', render: function (r) { return r.client ? esc(r.client) : R.none('بدون عميل'); } },
+        { key: 'staff', label: 'الموظف', render: function (r) { return esc(r.staff); } },
+        { key: 'left', label: 'ينتهي في', render: function (r) { return r.status === 'ready' ? '<span class="as-timer' + (r.left <= 3 ? ' is-low' : '') + '"><i class="fa-regular fa-clock"></i>باقي <span class="as-num">' + r.left + '</span> س</span>' : r.status === 'processing' ? R.bar(r.done, 100, '', '<span class="as-num">' + r.done + '%</span>') : R.none(); } },
+        { key: 'status', label: 'الحالة', render: function (r) { return sb(DL_ST, r.status); } },
+        { key: 'get', label: 'تحميل', render: function (r) { return r.status === 'ready' ? '<button type="button" class="as-btn as-btn--sm as-btn--soft" data-rec-act="تحميل الملف"><i class="fa-solid fa-download"></i>تحميل</button>' : R.none(); } }
+      ],
+      drawerTitle: function (r) { return 'دفعة <span class="as-num">' + esc(r.ref) + '</span> ' + sb(DL_ST, r.status); },
+      detail: function (r) {
+        return (r.status === 'failed' ? R.note('<i class="fa-solid fa-circle-exclamation"></i> تعذّر تجهيز الملف. أعد المحاولة؛ لا يُحتسب ضمن حد التنزيل المتزامن.', 'danger') : '') +
+          R.section('الدفعة', R.dl([['العدد', r.count + ' سيرة'], ['الصيغة', r.format], ['العميل', r.client], ['الموظف', r.staff], ['طُلبت', '<span class="as-num">' + r.at + ' ' + r.time + '</span>', true], ['ينتهي الرابط', r.status === 'ready' ? 'بعد ' + hours(r.left) : r.status === 'expired' ? 'انتهى' : '—']]));
+      },
+      actions: function (r) { return r.status === 'ready' ? [{ label: 'تحميل الملف', icon: 'fa-download' }] : r.status === 'failed' ? [{ label: 'إعادة المحاولة', icon: 'fa-rotate' }] : r.status === 'expired' ? [{ label: 'تجهيز من جديد', icon: 'fa-rotate' }] : []; }
+    },
+
+    /* ================= CVHub: المكاتب الخارجية ================= */
+    {
+      id: 'agencies', tab: 'المكاتب الخارجية', title: 'المكاتب الخارجية', one: 'المكتب الخارجي', dept: 'الاستقدام', group: 'المكاتب الخارجية', icon: 'fa-building-flag', total: 42,
+      alert: { n: 2, label: 'يحتاج تسعير' },
+      desc: 'مكاتب الاستقدام في بلد العاملة. بيانات مكاتب CVHub تأتي منه؛ الأسعار وتقسيم الاستحقاق تبقى في مالية أسس.',
+      searchHint: 'اسم المكتب، الرمز أو الدولة',
+      create: { label: 'مكتب خارجي جديد', href: 'agency-create.html' },
+      statuses: [{ id: 'active', label: 'نشط', tone: 'success' }, { id: 'suspended', label: 'موقوف', tone: 'neutral' }], sort: ['cvs', 'desc'],
+      filters: [
+        { key: 'src', label: 'المصدر', all: 'كل المكاتب', options: [['cvhub', 'مربوط بـ CVHub'], ['asuss', 'في أسس فقط']] },
+        { key: 'nat', label: 'الجنسية', all: 'كل الجنسيات', options: NAT }
+      ],
+      flags: [{ key: 'pricing', label: 'يحتاج تسعير', icon: 'fa-tag' }, { key: 'hidden', label: 'مخفي عن الموظفين', icon: 'fa-eye-slash' }],
+      columns: [
+        { key: 'name', label: 'المكتب', fixed: true, primary: true, sort: 'name', render: function (r) {
+          return R.person(r.en, r.ar || r.country, { mainHtml: esc(r.en) + (r.pricing ? ' ' + R.badge('يحتاج تسعير', 'warning') : '') });
+        } },
+        { key: 'code', label: 'الرمز', render: function (r) { return r.code ? '<span class="as-num">' + esc(r.code) + '</span>' : R.none(); } },
+        { key: 'country', label: 'الدولة', render: function (r) { return R.two(r.country, r.nat); } },
+        { key: 'contact', label: 'المسؤول', render: function (r) { return r.contact ? R.two(r.contact, r.phone, { subNum: true }) : R.none(); } },
+        { key: 'cvs', label: 'السير', num: true, sort: 'cvs', render: function (r) { return r.cvhub ? R.n(r.cvs) : R.none('—'); } },
+        { key: 'src', label: 'المصدر', render: function (r) { return r.cvhub ? R.tag('CVHub', 'fa-link') : R.tag('أسس فقط'); } },
+        { key: 'status', label: 'الحالة', render: function (r) { return R.two('', '', { mainHtml: R.badge(r.status === 'active' ? 'نشط' : 'موقوف', r.status === 'active' ? 'success' : 'neutral'), subHtml: r.hidden ? '<i class="fa-solid fa-eye-slash"></i> مخفي عن الموظفين' : '' }); } },
+        { key: 'users', label: 'مستخدمو البوابة', num: true, hidden: true, render: function (r) { return r.cvhub ? R.n(r.users) : R.none('0'); } },
+        { key: 'email', label: 'البريد', hidden: true, render: function (r) { return r.email ? '<span class="as-num">' + esc(r.email) + '</span>' : R.none(); } }
+      ],
+      drawerTitle: function (r) { return esc(r.en) + ' ' + R.badge(r.status === 'active' ? 'نشط' : 'موقوف', r.status === 'active' ? 'success' : 'neutral'); },
+      detail: function (r) {
+        return (r.hidden ? R.note('<i class="fa-solid fa-eye-slash"></i> المكتب مخفي عن الموظفين: سيره لا تظهر في القوائم والبحث والتصدير واختيار العاملة للعقد.', 'warning') : '') +
+          (r.cvhub ? R.note('<i class="fa-solid fa-link"></i> مربوط بـ CVHub: الأسماء والرمز والدولة والتواصل والحالة تُحدَّث من هناك.', 'info') : '') +
+          R.section('البيانات', R.dl([['الاسم بالإنجليزية', r.en], ['الاسم بالعربية', r.ar], ['الرمز', r.code ? '<span class="as-num">' + esc(r.code) + '</span>' : '', true], ['الدولة', r.country], ['الجنسية', r.nat], ['أُضيف', R.date(r.added), true]])) +
+          R.section('المسؤول والتواصل', R.dl([['المسؤول', r.contact], ['الجوال', r.phone ? '<span class="as-num">' + esc(r.phone) + '</span>' : '', !!r.phone], ['البريد', r.email ? '<span class="as-num">' + esc(r.email) + '</span>' : '', !!r.email], ['مستخدمو البوابة', r.cvhub ? String(r.users) : '0']])) +
+          R.section('النشاط', '<div class="as-dstats"><div><strong class="as-num">' + r.cvs + '</strong><span>سيرة</span></div><div><strong class="as-num">' + r.contracts + '</strong><span>عقد</span></div><div><strong class="as-num">' + r.users + '</strong><span>مستخدم بوابة</span></div></div>') +
+          R.section('المالية', (r.pricing ? R.note('<i class="fa-solid fa-tag"></i> مكتب جديد بلا أسعار. لا يُختار في عقد حتى تسعّره المالية.', 'warning') : '') +
+            '<p class="as-dsec__p">الأسعار وتقسيم الاستحقاق تُدار من المالية في أسس، ولا تأتي من CVHub ولا تتغير بالمزامنة.</p>');
+      },
+      actions: function (r) {
+        return [{ label: 'تعديل', icon: 'fa-pen', href: 'agency-create.html' }].concat(r.pricing ? [{ label: 'فتح التسعير', icon: 'fa-tag' }] : [], [{ label: 'سير المكتب', icon: 'fa-id-card', href: 'records.html#maids/' + (AG.filter(function (a) { return a[2] === r.en; })[0] || ['all'])[0] }]);
+      },
+      more: function (r) { return [{ label: r.hidden ? 'إظهار للموظفين' : 'إخفاء عن الموظفين', icon: r.hidden ? 'fa-eye' : 'fa-eye-slash' }, { label: r.status === 'active' ? 'إيقاف المكتب' : 'تفعيل المكتب', icon: 'fa-power-off', danger: r.status === 'active', sep: true }]; }
+    },
+
+    /* ================= العملاء: طلبات الإشراف ================= */
+    {
+      id: 'supervision', tab: 'طلبات الإشراف', title: 'طلبات الإشراف', one: 'طلب الإشراف', dept: 'الاستقدام', icon: 'fa-user-shield', total: 43,
+      alert: { n: 3, label: 'بانتظار الاعتماد' },
+      desc: 'موظف يطلب الإشراف على عميل لمدة محددة بالساعات، فلا يخدمه غيره خلالها.',
+      searchHint: 'رقم الطلب، العميل أو الموظف',
+      create: { label: 'طلب إشراف', route: '/admin/supervision/create' },
+      statuses: SUP_ST, sort: ['at', 'desc'],
+      range: { label: 'تاريخ الطلب' },
+      filters: [{ key: 'staff', label: 'الموظف', all: 'كل الموظفين', options: STAFF }],
+      flags: [{ key: 'conflict', label: 'للعميل مشرف آخر', icon: 'fa-user-group' }],
+      columns: [
+        { key: 'ref', label: 'الطلب', fixed: true, primary: true, sort: 'id', render: function (r) { return R.two(r.ref, r.at, { num: true, subNum: true }); } },
+        { key: 'client', label: 'العميل', render: function (r) { return R.person(r.client, r.phone, { subNum: true }); } },
+        { key: 'staff', label: 'طالب الإشراف', render: function (r) { return esc(r.staff); } },
+        { key: 'current', label: 'المشرف الحالي', render: function (r) { return r.current ? '<span class="as-wait"><i class="fa-solid fa-user-group"></i>' + esc(r.current) + '</span>' : R.none('لا يوجد'); } },
+        { key: 'hours', label: 'المدة', render: function (r) { return R.two(hours(r.hours), r.status === 'approved' ? 'باقي ' + hours(r.left) : ''); } },
+        { key: 'status', label: 'الحالة', render: function (r) { return sb(SUP_ST, r.status); } }
+      ],
+      drawerTitle: function (r) { return 'طلب <span class="as-num">' + esc(r.ref) + '</span> ' + sb(SUP_ST, r.status); },
+      detail: function (r) {
+        return (r.current && r.status === 'pending' ? R.note('<i class="fa-solid fa-user-group"></i> العميل تحت إشراف ' + esc(r.current) + '. الاعتماد ينقل الإشراف إلى ' + esc(r.staff) + '.', 'warning') : '') +
+          R.section('العميل', '<div class="as-dperson">' + R.avatar(r.client, 'lg') + R.two(r.client, r.phone, { subNum: true }) + '</div>') +
+          R.section('الطلب', R.dl([['طالب الإشراف', r.staff], ['المدة', hours(r.hours)], ['الملاحظة', r.note], ['تاريخ الطلب', R.date(r.at), true], ['اعتمده', r.by]]));
+      },
+      actions: function (r) {
+        return r.status === 'pending' ? [{ label: 'اعتماد الإشراف', icon: 'fa-check' }, { label: 'رفض', icon: 'fa-xmark', reasons: ['العميل تحت إشراف قائم', 'لا يوجد تواصل سابق مع العميل', 'المدة طويلة'], reasonLabel: 'سبب الرفض' }]
+          : r.status === 'approved' ? [{ label: 'إنهاء الإشراف', icon: 'fa-user-slash' }, { label: 'تمديد', icon: 'fa-clock-rotate-left' }] : [];
+      }
+    },
+
+    /* ================= الإدارة: البيانات الأساسية وسجل الربط ================= */
+    {
+      id: 'lookups', tab: 'القوائم المرجعية', title: 'القوائم المرجعية', one: 'العنصر', dept: 'الإدارة', group: 'البيانات الأساسية', icon: 'fa-list-ul', total: 57,
+      desc: 'الجنسيات والدول والمدن والمناطق والديانات والحالات الاجتماعية والمهارات واللغات والأسباب. المكرر يُدمج، والقديم يُعطَّل ولا يُحذف.',
+      searchHint: 'الاسم بالعربية أو الإنجليزية أو الرمز',
+      create: { label: 'عنصر جديد', route: '/admin/lookups/create' },
+      statuses: [{ id: 'active', label: 'مفعّل', tone: 'success' }, { id: 'disabled', label: 'معطّل', tone: 'neutral' }], sort: ['used', 'desc'],
+      filters: [
+        { key: 'list', label: 'القائمة', all: 'كل القوائم', options: [['nat', 'الجنسيات'], ['country', 'الدول'], ['city', 'المدن'], ['region', 'المناطق'], ['religion', 'الديانات'], ['marital', 'الحالات الاجتماعية'], ['skill', 'المهارات'], ['lang', 'اللغات'], ['reason', 'الأسباب']] },
+        { key: 'src', label: 'المصدر', all: 'كل المصادر', options: [['cvhub', 'CVHub'], ['asuss', 'أسس']] }
+      ],
+      flags: [{ key: 'dup', label: 'مكرر محتمل', icon: 'fa-clone' }, { key: 'unused', label: 'غير مستخدم', icon: 'fa-circle-minus' }],
+      columns: [
+        { key: 'name', label: 'العنصر', fixed: true, primary: true, sort: 'name', render: function (r) { return R.two(r.ar, r.en, { mainHtml: esc(r.ar) + (r.dup ? ' <span class="as-flag" title="مكرر مع ' + esc(r.dupOf) + '"><i class="fa-solid fa-clone"></i></span>' : '') + (r.pricing ? ' ' + R.badge('يحتاج تسعير', 'warning') : '') }); } },
+        { key: 'list', label: 'القائمة', render: function (r) { return esc(r.list); } },
+        { key: 'code', label: 'الرمز', render: function (r) { return r.code ? '<span class="as-num">' + esc(r.code) + '</span>' : R.none(); } },
+        { key: 'used', label: 'الاستخدام', num: true, sort: 'used', render: function (r) { return r.used ? R.n(r.used) : R.none('0'); } },
+        { key: 'src', label: 'المصدر', render: function (r) { return r.src === 'cvhub' ? R.tag('CVHub', 'fa-link') : R.tag('أسس'); } },
+        { key: 'status', label: 'الحالة', render: function (r) { return R.badge(r.status === 'active' ? 'مفعّل' : 'معطّل', r.status === 'active' ? 'success' : 'neutral'); } }
+      ],
+      drawerTitle: function (r) { return esc(r.ar) + ' ' + R.badge(r.status === 'active' ? 'مفعّل' : 'معطّل', r.status === 'active' ? 'success' : 'neutral'); },
+      detail: function (r) {
+        return (r.dup ? R.note('<i class="fa-solid fa-clone"></i> يبدو مكررًا مع «' + esc(r.dupOf) + '». الدمج ينقل كل الإشارات (' + r.used + ') إلى العنصر الباقي ويحفظ هذا الاسم بديلًا له.', 'warning') : '') +
+          (r.pricing ? R.note('<i class="fa-solid fa-tag"></i> جنسية جديدة من CVHub: تحتاج تسعيرًا من المالية قبل استخدامها في عقد.', 'warning') : '') +
+          R.section('العنصر', R.dl([['القائمة', r.list], ['بالعربية', r.ar], ['بالإنجليزية', r.en], ['الرمز', r.code ? '<span class="as-num">' + esc(r.code) + '</span>' : '', !!r.code], ['الاستخدام', r.used + ' سجل'], ['المصدر', r.src === 'cvhub' ? 'CVHub' : 'أسس']])) +
+          '<p class="as-dsec__p">أسماء أسس وترجماتها لا تتغير عند الربط أو إعادة المزامنة.</p>';
+      },
+      actions: function (r) {
+        var mates = { 'Islam': ['مسلمة', 'مسيحية', 'أخرى'], 'Babysitting': ['رعاية الأطفال', 'رعاية كبار السن', 'التنظيف'] }[r.ar] || ['اختر من نفس القائمة'];
+        return (r.dup ? [{ label: 'دمج مع عنصر آخر', icon: 'fa-code-merge', reasons: mates, reasonLabel: 'العنصر الباقي', hint: 'تُنقل كل الإشارات إليه، ولا يُحذف شيء.' }] : []).concat([{ label: 'تعديل التسمية', icon: 'fa-pen' }, { label: r.status === 'active' ? 'تعطيل' : 'تفعيل', icon: 'fa-power-off' }]);
+      }
+    },
+    {
+      id: 'templates', tab: 'قوالب السير', title: 'قوالب السير الذاتية', one: 'القالب', dept: 'الإدارة', group: 'البيانات الأساسية', icon: 'fa-file-image', total: 5,
+      desc: 'شكل صورة السيرة المولّدة لكل جنسية. تغيير القالب يعيد توليد صور السير التي تستخدمه.',
+      searchHint: 'اسم القالب أو الجنسية',
+      create: { label: 'قالب جديد', route: '/admin/cv-templates/create' },
+      statuses: [{ id: 'active', label: 'مفعّل', tone: 'success' }, { id: 'draft', label: 'مسودة', tone: 'warning' }, { id: 'disabled', label: 'معطّل', tone: 'neutral' }], sort: ['used', 'desc'],
+      columns: [
+        { key: 'name', label: 'القالب', fixed: true, primary: true, sort: 'name', render: function (r) { return R.two(r.name, r.layout, { mainHtml: esc(r.name) + (r.def ? ' ' + R.badge('الافتراضي', 'info') : '') }); } },
+        { key: 'nats', label: 'الجنسيات', render: function (r) { return esc(r.nats); } },
+        { key: 'lang', label: 'اللغة', render: function (r) { return esc(r.lang); } },
+        { key: 'used', label: 'السير', num: true, sort: 'used', render: function (r) { return r.used ? R.n(r.used) : R.none('0'); } },
+        { key: 'updated', label: 'آخر تعديل', render: function (r) { return R.two(R.ago(r.updatedAgo), r.updated, { subNum: true }); } },
+        { key: 'status', label: 'الحالة', render: function (r) { return R.badge({ active: 'مفعّل', draft: 'مسودة', disabled: 'معطّل' }[r.status], { active: 'success', draft: 'warning', disabled: 'neutral' }[r.status]); } }
+      ],
+      card: function (r) {
+        return '<div class="as-rcard__photo"><span class="as-ava as-ava--xl" aria-hidden="true"><i class="fa-solid fa-file-image"></i></span><span class="as-rcard__status">' + R.badge({ active: 'مفعّل', draft: 'مسودة', disabled: 'معطّل' }[r.status], { active: 'success', draft: 'warning', disabled: 'neutral' }[r.status]) + '</span></div>' +
+          '<div class="as-rcard__body"><h4>' + esc(r.name) + '</h4><p>' + esc(r.nats) + '</p><div class="as-rcard__tags">' + R.tag(r.layout) + R.tag(r.fields + ' حقلًا') + '</div>' +
+          '<div class="as-rcard__foot"><span><span class="as-num">' + r.used + '</span> سيرة</span></div></div>';
+      },
+      drawerTitle: function (r) { return esc(r.name); },
+      detail: function (r) {
+        return R.section('القالب', R.dl([['الجنسيات', r.nats], ['التخطيط', r.layout], ['الحقول الظاهرة', r.fields + ' حقلًا'], ['اللغة', r.lang], ['السير التي تستخدمه', String(r.used)], ['آخر تعديل', R.date(r.updated), true]])) +
+          '<p class="as-dsec__p">تعديل القالب يعيد توليد صورة السيرة لكل السير التي تستخدمه.</p>';
+      },
+      actions: function (r) { return [{ label: 'تعديل القالب', icon: 'fa-pen' }, { label: 'معاينة على سيرة', icon: 'fa-eye' }].concat(r.def ? [] : [{ label: 'تعيين افتراضيًا', icon: 'fa-star' }]); },
+      more: function (r) { return [{ label: 'نسخ القالب', icon: 'fa-copy' }, { label: r.status === 'disabled' ? 'تفعيل' : 'تعطيل', icon: 'fa-power-off', sep: true }]; }
+    },
+    {
+      id: 'reasons', tab: 'أسباب الإلغاء والإيقاف', title: 'أسباب الإلغاء والإيقاف', one: 'السبب', dept: 'الإدارة', group: 'البيانات الأساسية', icon: 'fa-table-cells', total: 22,
+      desc: 'مصفوفة الأسباب: أي سبب يظهر مع أي إجراء على السيرة.',
+      searchHint: 'نص السبب',
+      create: { label: 'سبب جديد', route: '/admin/reasons/create' },
+      statuses: [{ id: 'active', label: 'مفعّل', tone: 'success' }, { id: 'disabled', label: 'معطّل', tone: 'neutral' }],
+      filters: [{ key: 'act', label: 'الإجراء', all: 'كل الإجراءات', options: Object.keys(CV_ACT).map(function (k) { return [k, CV_ACT[k].label]; }) }],
+      columns: [{ key: 'name', label: 'السبب', fixed: true, primary: true, render: function (r) { return R.two(r.name, r.src); } }].concat(Object.keys(CV_ACT).map(function (k) {
+        return { key: k, label: CV_ACT[k].label, render: function (r) { return r.acts.indexOf(k) >= 0 ? '<span class="as-yes"><i class="fa-solid fa-check"></i><span class="as-sr">نعم</span></span>' : R.none(); } };
+      }), [{ key: 'status', label: 'الحالة', render: function (r) { return R.badge(r.status === 'active' ? 'مفعّل' : 'معطّل', r.status === 'active' ? 'success' : 'neutral'); } }]),
+      drawerTitle: function (r) { return esc(r.name); },
+      detail: function (r) {
+        return R.section('يظهر مع', R.dl(Object.keys(CV_ACT).map(function (k) { return [CV_ACT[k].label, r.acts.indexOf(k) >= 0 ? '<span class="as-yes"><i class="fa-solid fa-check"></i> نعم</span>' : '<span class="as-none">لا</span>', true]; }))) +
+          '<p class="as-dsec__p">السبب يُرسل مع كل إلغاء أو إرجاع إلى CVHub. «أخرى» يطلب كتابة السبب.</p>';
+      },
+      actions: function (r) { return [{ label: 'تعديل الإجراءات', icon: 'fa-table-cells' }, { label: r.status === 'active' ? 'تعطيل' : 'تفعيل', icon: 'fa-power-off' }]; }
+    },
+    {
+      id: 'integration', tab: 'سجل الربط', title: 'سجل الربط', one: 'سجل الربط', dept: 'الإدارة', group: 'البيانات الأساسية', icon: 'fa-right-left', total: 470,
+      alert: { n: 17, label: 'بانتظار المراجعة' },
+      desc: 'كل ما وصل من CVHub أو أُرسل إليه ولم يكتمل وحده: يقرّر فيه شخص بالربط أو الإنشاء أو التجاهل. لا تظهر هنا أي بيانات هوية.',
+      searchHint: 'رقم السجل، المرجع أو السبب',
+      create: { label: 'مزامنة الآن', route: '/admin/cvhub/sync' },
+      statuses: INT_ST, sort: ['age', 'asc'],
+      range: { label: 'التاريخ' },
+      filters: [
+        { key: 'type', label: 'النوع', all: 'كل الأنواع', options: [['worker', 'عاملة'], ['contract', 'عقد'], ['client', 'عميل'], ['agency', 'مكتب'], ['lookup', 'قائمة مرجعية'], ['inbox', 'رسالة واردة'], ['outbox', 'رسالة صادرة']] },
+        { key: 'why', label: 'سبب المراجعة', all: 'كل الأسباب', options: [['ambiguous', 'مطابقة ملتبسة'], ['missing', 'مرجع ناقص'], ['identity', 'تعارض هوية'], ['local_cancel', 'عقد ملغى محليًا'], ['source_cancel', 'عقد ملغى من المصدر'], ['link_failed', 'فشل ربط مساند في المصدر'], ['status', 'حالة عاملة غير معروفة'], ['media', 'فشل تنزيل الوسائط'], ['merge', 'تعارض عند الدمج'], ['reason', 'سبب الإلغاء غير محدد'], ['rejected', 'رفضه CVHub'], ['contract_changed', 'تغيّر العقد في المصدر']] }
+      ],
+      columns: [
+        { key: 'ref', label: 'السجل', fixed: true, primary: true, sort: 'id', render: function (r) { return R.two(r.ref, r.at, { num: true, subNum: true }); } },
+        { key: 'type', label: 'النوع', render: function (r) { return R.tag(r.type, { worker: 'fa-id-card', contract: 'fa-file-signature', client: 'fa-user', agency: 'fa-building-flag', lookup: 'fa-list-ul', inbox: 'fa-arrow-down', outbox: 'fa-arrow-up' }[r.typeKey]); } },
+        { key: 'label', label: 'من CVHub', render: function (r) { return '<span class="as-num">' + esc(r.label) + '</span>'; } },
+        { key: 'local', label: 'في أسس', render: function (r) { return r.local ? esc(r.local) : R.none('غير مربوط'); } },
+        { key: 'why', label: 'السبب', render: function (r) { return r.why ? '<span class="as-wait"><i class="fa-solid fa-circle-info"></i>' + esc(r.why) + '</span>' : R.none(); } },
+        { key: 'tries', label: 'المحاولات', num: true, render: function (r) { return R.n(r.tries); } },
+        { key: 'status', label: 'الحالة', render: function (r) { return sb(INT_ST, r.status); } }
+      ],
+      drawerTitle: function (r) { return 'سجل <span class="as-num">' + esc(r.ref) + '</span> ' + sb(INT_ST, r.status); },
+      detail: function (r) {
+        var tip = { 'مطابقة ملتبسة': 'وُجد أكثر من سجل مطابق. اختر السجل الصحيح؛ لا يُنشأ أو يُدمج شيء تلقائيًا.', 'مرجع ناقص': 'جنسية أو مكتب أو عنصر قائمة بلا مقابل في أسس. اربطه أو أنشئه ثم أعد المحاولة.',
+          'تعارض هوية': 'الهوية والجوال يشيران إلى عميلين مختلفين. صحّح بيانات العميل في أسس ثم أعد المحاولة.', 'عقد ملغى محليًا': 'رقم مساند يخص عقدًا ملغى في أسس، وإلغاء أسس هو المرجع.',
+          'عقد ملغى من المصدر': 'ألغاه CVHub. راجع العقد المحلي؛ لا يُنفّذ أي إجراء مالي تلقائيًا.', 'سبب الإلغاء غير محدد': 'CVHub يطلب سببًا من قائمته. اختر السبب ثم أعد الإرسال.' }[r.why];
+        return (r.status === 'failed' ? R.note('<i class="fa-solid fa-circle-exclamation"></i> فشل الإرسال بعد ' + r.tries + ' محاولات. راجع السبب مع CVHub قبل إعادة المحاولة (المرجع <span class="as-num">' + esc(r.reqId) + '</span>).', 'danger') : '') +
+          (tip ? R.note('<i class="fa-solid fa-circle-info"></i> ' + tip, 'warning') : '') +
+          R.section('السجل', R.dl([['النوع', r.type], ['من CVHub', '<span class="as-num">' + esc(r.label) + '</span>', true], ['في أسس', r.local || 'غير مربوط'], ['السبب', r.why], ['المحاولات', String(r.tries)], ['التاريخ', R.date(r.at), true]])) +
+          '<p class="as-dsec__p">لا يُعرض محتوى الرسالة ولا أرقام الهوية أو الجوال أو الجواز.</p>';
+      },
+      actions: function (r) {
+        if (r.status === 'failed') return [{ label: 'إعادة المحاولة', icon: 'fa-rotate' }, { label: 'تجاهل', icon: 'fa-eye-slash', reasons: ['سُوّي يدويًا مع CVHub', 'رسالة قديمة لم تعد لازمة'] }];
+        if (r.status === 'ignored') return [{ label: 'إعادة إلى المراجعة', icon: 'fa-rotate-left' }];
+        if (r.status === 'linked') return [{ label: 'فتح السجل في أسس', icon: 'fa-up-right-from-square' }];
+        var out = [];
+        if (r.typeKey !== 'inbox' && r.typeKey !== 'outbox') out.push({ label: 'ربط بسجل موجود', icon: 'fa-link', reasons: { worker: ['سيرة #4107', 'سيرة #3982'], contract: ['عقد #301', 'عقد #288'], client: ['عميل #3511', 'عميل #2790'], agency: ['Golden Hands Agency', 'Trust Manpower Agency'], lookup: ['اختر من القائمة المقابلة'] }[r.typeKey], reasonLabel: 'السجل في أسس', hint: 'المرشحون بنفس الجواز أو الهوية أو رقم مساند.' });
+        if (r.typeKey === 'lookup' || r.typeKey === 'agency') out.push({ label: 'إنشاء في أسس', icon: 'fa-plus' });
+        out.push({ label: 'إعادة المحاولة', icon: 'fa-rotate' }, { label: 'تجاهل', icon: 'fa-eye-slash', reasons: ['سجل تجريبي', 'مكرر سُوّي يدويًا', 'خارج نطاق الربط'] });
+        return out;
+      }
     }
   ];
 

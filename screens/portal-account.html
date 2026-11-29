@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الحساب | أسس الإنجاز للاستقدام</title>
+<link rel="icon" href="../assets/admin/assets/img/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../assets/admin/custom/kit-overrides.css">
+</head>
+<body class="as-app">
+<a class="as-sr" href="#as-content">تخطَّ إلى المحتوى</a>
+<div class="as-layout">
+
+<aside class="as-sidebar" aria-label="القائمة الرئيسية">
+  <div class="as-rail">
+    <a class="as-rail__logo" href="dashboard.html" aria-label="أسس الإنجاز — لوحة المعلومات"><img src="../assets/web/assets/images/logo-mark-white.svg" alt=""></a>
+    <ul class="as-rail__list">
+<li><button class="as-rail__btn is-active" type="button" data-dept="portal" aria-pressed="true" title="بوابة المكتب"><i class="fa-solid fa-building-flag" aria-hidden="true"></i><span>بوابة المكتب</span></button></li>
+    </ul>
+    <div class="as-rail__foot">
+      <button class="as-rail__btn as-rail__toggle" type="button" data-as-toggle-panel aria-label="إخفاء أو إظهار القائمة" title="إخفاء أو إظهار القائمة"><i class="fa-solid fa-table-columns" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div class="as-panel">
+    <div class="as-panel__head">
+      <p class="as-panel__title">بوابة المكتب</p>
+      <button class="as-iconbtn as-sidebar__close" type="button" data-as-close-nav aria-label="إغلاق القائمة"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="as-sidebar__search">
+      <label class="as-flt">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <span class="as-sr">فلترة القائمة</span>
+        <input id="as-nav-search" type="search" placeholder="فلترة القائمة" autocomplete="off">
+        <button class="as-flt__x" type="button" data-as-nav-clear aria-label="مسح"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      </label>
+      <p class="as-panel__meta" aria-live="polite"></p>
+    </div>
+    <nav class="as-nav" data-current="portal">
+<section class="as-pane" data-dept="portal" aria-label="بوابة المكتب">
+<p class="as-pane__title"><i class="fa-solid fa-building-flag" aria-hidden="true"></i><span>بوابة المكتب</span></p>
+<div class="as-nav__group">
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="portal.html#portal-maids"><span class="as-nav__text">سير المكتب</span><span class="as-nav__count as-num">64</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="portal-maid-create.html"><span class="as-nav__text">إضافة سيرة</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="portal.html#portal-unlink"><span class="as-nav__text">طلبات فك الربط</span><span class="as-nav__count as-num">2</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="portal.html#portal-cancellations"><span class="as-nav__text">الإلغاءات</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link is-active" href="portal-account.html" aria-current="page"><span class="as-nav__text">الحساب</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+</ul></div>
+</section>
+      <div class="as-nav__empty"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><b></b><p>جرّب كلمة أخرى، مثل «رحلات» أو «طيران».</p><button class="as-lnk" type="button" data-as-nav-to-records><span></span><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button></div>
+    </nav>
+    <div class="as-panel__hint"><span><kbd>Enter</kbd>يفتح الأول</span><span><kbd>Esc</kbd>يمسح</span></div>
+    <div class="as-me as-dd">
+      <span class="as-avatar">G</span>
+      <div class="as-me__who"><b>Golden Hands Agency</b><small>مستخدم البوابة</small></div>
+      <button class="as-iconbtn" type="button" data-as-dd aria-expanded="false" aria-haspopup="true" aria-label="حسابي"><i class="fa-solid fa-ellipsis"></i></button>
+      <div class="as-dd__menu">
+        <a href="portal-account.html"><i class="fa-regular fa-user"></i>الحساب</a>
+        <a href="#" data-route="/lang/en"><i class="fa-solid fa-language"></i>English</a>
+        <div class="as-dd__sep"></div>
+        <a href="login.html"><i class="fa-solid fa-arrow-right-from-bracket fa-flip-horizontal"></i>تسجيل الخروج</a>
+      </div>
+    </div>
+  </div>
+</aside>
+<div class="as-overlay" aria-hidden="true"></div>
+
+<div class="as-main">
+  <header class="as-topbar">
+    <button class="as-iconbtn as-topbar__menu" type="button" data-as-open-nav aria-label="فتح القائمة"><i class="fa-solid fa-bars"></i></button>
+    <div class="as-topbar__title">
+      <ol class="as-crumbs"><li>بوابة المكتب</li><li>الحساب</li></ol>
+      <h1>الحساب</h1>
+    </div>
+    <label class="as-search as-topbar__search">
+      <span class="as-sr">بحث في السجلات</span>
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input id="as-records-search" type="search" placeholder="ابحث باسم العاملة أو رقم المرجع أو الجواز" autocomplete="off">
+      <kbd aria-hidden="true">/</kbd>
+    </label>
+    <div class="as-topbar__actions">
+      <div class="as-dd">
+        <button class="as-iconbtn" type="button" data-as-dd aria-expanded="false" aria-label="الإشعارات، 3 جديدة"><i class="fa-regular fa-bell"></i><span class="as-dot"></span></button>
+        <div class="as-dd__menu" style="min-width:300px">
+          <p class="as-dd__head">الإشعارات</p>
+          <a href="portal.html#portal-unlink/clarify"><i class="fa-solid fa-circle-question"></i>طلب فك ربط يحتاج توضيحًا</a>
+          <a href="portal.html#portal-maids/incomplete"><i class="fa-solid fa-image"></i>5 سير بصور ناقصة</a>
+          <a href="portal.html#portal-cancellations"><i class="fa-solid fa-ban"></i>إيقاف سيرة بسبب انتهاء الجواز</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="as-content" id="as-content">
+<div class="as-pagehead">
+  <div>
+    <a class="as-back" href="portal.html#portal-maids"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>سير المكتب</a>
+    <h2>الحساب</h2>
+    <p>بيانات مكتبك وحسابات مستخدمي البوابة وكلمة المرور.</p>
+  </div>
+</div>
+
+<form class="as-form" data-as-form data-done="portal.html#portal-maids" data-saved="تم حفظ الحساب." action="#" method="post" novalidate>
+  <div class="as-form__main">
+    <section class="as-fsec" id="sec-office" aria-labelledby="sec-office-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">1</span>
+        <div><h3 id="sec-office-t">بيانات المكتب</h3><p>تظهر لموظفي أسس مع كل سيرة ترسلها.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid">
+          <div class="as-f"><label class="as-f__label" for="p-ar">الاسم بالعربية</label><input class="as-input" id="p-ar" value="مكتب الأيدي الذهبية" readonly></div>
+          <div class="as-f"><label class="as-f__label" for="p-en">الاسم بالإنجليزية</label><input class="as-input" id="p-en" dir="ltr" value="Golden Hands Agency" readonly></div>
+          <div class="as-f"><label class="as-f__label" for="p-code">الرمز</label><input class="as-input" id="p-code" dir="ltr" value="GHA" readonly></div>
+          <div class="as-f"><label class="as-f__label" for="p-country">الدولة</label><input class="as-input" id="p-country" value="الفلبين" readonly></div>
+        </div>
+        <p class="as-dnote as-dnote--info" style="margin:0"><i class="fa-solid fa-circle-info"></i> <span>لا يمكن تعديل هذه البيانات من البوابة. لتغييرها اطلب ذلك من أسس.</span></p>
+      </div>
+    </section>
+    <section class="as-fsec" id="sec-contact" aria-labelledby="sec-contact-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">2</span>
+        <div><h3 id="sec-contact-t">المسؤول والتواصل</h3><p>نتواصل معه في شؤون السير والعقود.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid">
+          <div class="as-f">
+            <label class="as-f__label" for="p-contact">اسم المسؤول</label>
+            <input class="as-input" id="p-contact" name="contact" autocomplete="off">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="p-phone">الجوال</label>
+            <div class="as-ig as-ig--pre" dir="ltr"><span class="as-ig__add">+</span><input class="as-input" id="p-phone" name="phone" dir="ltr" inputmode="tel" data-pattern="\d{8,15}" data-err="الجوال مع رمز الدولة، من 8 إلى 15 رقمًا" placeholder="63 9XX XXX XXXX"></div>
+            <p class="as-f__hint">اكتب الرقم مع رمز الدولة.</p>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="p-email">البريد الإلكتروني</label>
+            <input class="as-input" id="p-email" name="email" type="email" dir="ltr" autocomplete="off" data-pattern="[^@\s]+@[^@\s]+\.[^@\s]+" data-err="اكتب بريدًا صحيحًا مثل name@example.com" placeholder="name@example.com">
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="as-fsec" id="sec-users" aria-labelledby="sec-users-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">3</span>
+        <div><h3 id="sec-users-t">مستخدمو البوابة</h3><p>من يستطيع الدخول باسم المكتب.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-f">
+          <div class="as-repeat" data-repeat="users">
+            <div class="as-repeat__row as-repeat__row--3">
+              <div class="as-f"><label class="as-f__label" for="p-un">الاسم</label><input class="as-input" id="p-un" name="user_name[]" autocomplete="off"></div>
+              <div class="as-f"><label class="as-f__label" for="p-ue">البريد الإلكتروني</label><input class="as-input" id="p-ue" name="user_email[]" type="email" dir="ltr" autocomplete="off" data-pattern="[^@\s]+@[^@\s]+\.[^@\s]+" data-err="اكتب بريدًا صحيحًا مثل name@example.com" placeholder="name@example.com"></div>
+              <div class="as-f"><label class="as-f__label" for="p-ur">الصلاحية</label><select class="as-select" id="p-ur" name="user_role[]"><option value="">اختر</option><option>مدير المكتب</option><option>مدخل بيانات</option></select></div>
+              <button class="as-iconbtn" type="button" data-repeat-del aria-label="حذف المستخدم"><i class="fa-regular fa-trash-can"></i></button>
+            </div>
+          </div>
+          <template data-for="users">
+            <div class="as-repeat__row as-repeat__row--3">
+              <div class="as-f"><input class="as-input" name="user_name[]" aria-label="الاسم" autocomplete="off"></div>
+              <div class="as-f"><input class="as-input" name="user_email[]" type="email" dir="ltr" aria-label="البريد الإلكتروني" autocomplete="off" data-pattern="[^@\s]+@[^@\s]+\.[^@\s]+" data-err="اكتب بريدًا صحيحًا مثل name@example.com" placeholder="name@example.com"></div>
+              <div class="as-f"><select class="as-select" name="user_role[]" aria-label="الصلاحية"><option value="">اختر</option><option>مدير المكتب</option><option>مدخل بيانات</option></select></div>
+              <button class="as-iconbtn" type="button" data-repeat-del aria-label="حذف المستخدم"><i class="fa-regular fa-trash-can"></i></button>
+            </div>
+          </template>
+          <div><button class="as-btn as-btn--ghost as-btn--sm" type="button" data-repeat-add="users"><i class="fa-solid fa-plus"></i>إضافة مستخدم</button></div>
+          <p class="as-f__hint">يدخل هؤلاء المستخدمون إلى «بوابة المكتب الخارجي» بالبريد الذي تكتبه هنا، وكلمة المرور تصلهم برسالة.</p>
+        </div>
+      </div>
+    </section>
+    <section class="as-fsec" id="sec-pass" aria-labelledby="sec-pass-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">4</span>
+        <div><h3 id="sec-pass-t">كلمة المرور</h3><p>اتركها فارغة إن لم ترد تغييرها.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid as-fgrid--3">
+          <div class="as-f"><label class="as-f__label" for="p-cur">كلمة المرور الحالية</label><input class="as-input" id="p-cur" name="password_current" type="password" dir="ltr" autocomplete="current-password"></div>
+          <div class="as-f"><label class="as-f__label" for="p-new">كلمة المرور الجديدة</label><input class="as-input" id="p-new" name="password" type="password" dir="ltr" autocomplete="new-password" data-pattern=".{8,}" data-err="8 أحرف على الأقل"><p class="as-f__hint">8 أحرف على الأقل.</p></div>
+          <div class="as-f"><label class="as-f__label" for="p-conf">تأكيد كلمة المرور</label><input class="as-input" id="p-conf" name="password_confirm" type="password" dir="ltr" autocomplete="new-password"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="as-form__aside">
+    <nav class="as-card as-formnav" data-form-nav aria-label="أقسام النموذج">
+      <div class="as-formnav__state"><span>اكتمال البيانات المطلوبة</span><span class="as-num" data-form-pct>0%</span></div>
+      <div class="as-formnav__bar"><div class="as-pbar as-pbar--success"><span class="as-pbar__track"><span style="width:0"></span></span></div></div>
+      <ol></ol>
+    </nav>
+  </aside>
+
+  <div class="as-formbar">
+    <span class="as-formbar__state" data-form-state aria-live="polite"></span>
+    <div class="as-formbar__acts">
+      <a class="as-btn as-btn--ghost" href="portal.html#portal-maids" data-cancel>إلغاء</a>
+      <button class="as-btn as-btn--primary" type="submit"><i class="fa-solid fa-check"></i>حفظ الحساب</button>
+    </div>
+  </div>
+</form>
+  </main>
+</div>
+</div>
+<script src="../assets/admin/custom/asuss-ui.js"></script>
+<script src="../assets/admin/custom/asuss-forms.js"></script>
+<script>
+  // password checks that the generic form script does not know
+  (function () {
+    var f = document.querySelector('form[data-as-form]');
+    f.addEventListener('submit', function (e) {
+      var cur = f.password_current.value, nw = f.password.value, cf = f.password_confirm.value, errs = {};
+      if (nw && !cur) errs.password_current = 'اكتب كلمة المرور الحالية';
+      if (nw && cf !== nw) errs.password_confirm = 'غير مطابقة لكلمة المرور الجديدة';
+      if (Object.keys(errs).length) { e.preventDefault(); e.stopImmediatePropagation(); AsForms.errors(f, errs); }
+    }, true);
+  })();
+</script>
+<script src="../kit/kit.js"></script>
+</body>
+</html>

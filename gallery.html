@@ -63,7 +63,7 @@ fetch('kit/screens.json').then(r => r.json()).then(({ screens }) => {
     const grid = document.createElement('div'); grid.className = 'grid'; app.appendChild(grid);
     for (const [slug, s] of items) {
       const a = document.createElement('a');
-      a.className = 'card'; a.href = 'screens/' + slug + '.html';
+      a.className = 'card'; a.href = s.href || 'screens/' + slug + '.html';   // a records section links to records.html#<id>
       a.innerHTML = `<div class="thumb" style="background-image:url('kit/thumbs/${slug}.png')"></div>
         <div class="body"><div class="title"></div><div class="route"></div><div class="view"></div>
         <span class="tag ${s.sample_rows ? '' : 'empty'}">${s.sample_rows ? 'جدول ببيانات عينة' : 'شاشة ثابتة'}</span>${s.redesign ? '<span class="tag new">التصميم الجديد</span>' : ''}</div>`;
