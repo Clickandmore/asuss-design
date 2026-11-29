@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شاشات السير الذاتية والمكاتب الخارجية | أسس الإنجاز للاستقدام</title>
+<link rel="icon" href="../../assets/admin/assets/img/favicon.ico">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap">
+<style>
+:root { --navy:#191936; --navy2:#24244a; --blue:#1D70B7; --brand:#1a5f9e; --ink:#101828; --text:#344054; --soft:#475467; --muted:#667085; --line:#eaecf0; --page:#f9fafb; --tint:#eef5fb; }
+* { box-sizing:border-box; margin:0; padding:0; }
+@page { size:1600px 900px; margin:0; }
+html { background:#e9ebf0; }
+body { font-family:'Cairo',sans-serif; color:var(--text); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.slide { width:1600px; height:900px; margin:24px auto; background:#fff; position:relative; overflow:hidden; display:flex; flex-direction:column; padding:44px 64px 0; page-break-after:always; break-after:page; box-shadow:0 10px 30px -12px rgba(16,24,40,.25); }
+@media print { html { background:#fff; } .slide { margin:0; box-shadow:none; } }
+.top { display:flex; align-items:center; justify-content:space-between; height:44px; flex:none; }
+.top__logo { height:40px; }
+.top__kick { font-size:15px; font-weight:600; color:var(--brand); background:var(--tint); padding:6px 16px; border-radius:999px; }
+.body { flex:1; display:grid; grid-template-columns:360px 1fr; gap:40px; align-items:center; min-height:0; }
+.txt h2 { font-size:36px; font-weight:700; color:var(--ink); line-height:1.35; }
+.sum h2 { font-size:40px; font-weight:700; color:var(--ink); line-height:1.35; }
+.lead { margin-top:12px; font-size:19px; line-height:1.8; color:var(--soft); }
+.txt ul { margin-top:28px; list-style:none; display:flex; flex-direction:column; gap:16px; }
+.txt li { position:relative; padding-inline-start:26px; font-size:16.5px; line-height:1.75; color:var(--text); }
+.txt li::before { content:''; position:absolute; inset-inline-start:0; top:11px; width:9px; height:9px; border-radius:3px; background:var(--blue); }
+.pics { position:relative; height:100%; display:flex; align-items:center; }
+.shot { background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:0 24px 48px -16px rgba(16,24,40,.22); }
+.shot__bar { display:flex; gap:6px; padding:10px 14px; background:var(--page); border-bottom:1px solid var(--line); direction:ltr; }
+.shot__bar i { width:10px; height:10px; border-radius:50%; background:#d0d5dd; }
+.shot img { display:block; width:100%; }
+.shot--main { width:100%; }
+.pics--two .shot--main { width:86%; margin-inline-start:auto; align-self:flex-start; margin-top:20px; }
+.shot--inset { position:absolute; width:50%; inset-inline-end:auto; left:0; bottom:28px; border:1px solid var(--line); box-shadow:0 30px 60px -12px rgba(16,24,40,.35); }
+.foot { height:64px; flex:none; display:flex; align-items:center; justify-content:space-between; border-top:1px solid var(--line); margin-top:28px; font-size:13px; color:var(--muted); }
+.num { font-weight:600; color:var(--navy); direction:ltr; }
+/* cover */
+.slide--cover { background:var(--navy); color:#fff; padding:72px 96px; justify-content:space-between; }
+.slide--cover::after { content:''; position:absolute; inset:auto -160px -220px auto; width:720px; height:720px; border-radius:50%; background:radial-gradient(closest-side, rgba(29,112,183,.55), rgba(29,112,183,0)); }
+.cover__logo { height:72px; align-self:flex-start; position:relative; z-index:1; }
+.cover__txt { position:relative; z-index:1; }
+.cover__kick { display:inline-block; font-size:18px; font-weight:600; color:#cfe2f3; border:1px solid rgba(255,255,255,.25); padding:6px 18px; border-radius:999px; }
+.slide--cover h1 { margin-top:28px; font-size:72px; font-weight:700; line-height:1.3; }
+.cover__sub { margin-top:20px; font-size:24px; color:#cfd4e6; max-width:900px; line-height:1.7; }
+.cover__date { position:relative; z-index:1; font-size:18px; color:#aab0c8; }
+/* summary */
+.sum { flex:1; display:flex; flex-direction:column; justify-content:center; }
+.sum .lead { max-width:1100px; }
+.stats { margin-top:40px; display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.stats div { border:1px solid var(--line); border-radius:14px; padding:24px 28px; background:var(--page); }
+.stats strong { display:block; font-size:56px; font-weight:700; color:var(--navy); line-height:1.1; }
+.stats span { font-size:17px; color:var(--soft); }
+.rules { margin-top:28px; display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.rules div { border-inline-start:3px solid var(--blue); padding:4px 18px; }
+.rules b { display:block; font-size:19px; color:var(--ink); }
+.rules span { display:block; margin-top:6px; font-size:16px; line-height:1.75; color:var(--soft); }
+.map { margin-top:40px; display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+.map__col { border:1px solid var(--line); border-radius:14px; padding:24px; }
+.map__col h3 { font-size:18px; font-weight:700; color:var(--navy); padding-bottom:14px; border-bottom:1px solid var(--line); }
+.map__col ul { list-style:none; margin-top:14px; display:flex; flex-direction:column; gap:10px; }
+.map__col li { font-size:16.5px; color:var(--text); padding:8px 12px; background:var(--page); border-radius:8px; }
+.list { list-style:none; margin-top:36px; display:grid; grid-template-columns:1fr 1fr; gap:18px 28px; }
+.list li { border:1px solid var(--line); border-radius:14px; padding:20px 24px; }
+.list b { display:block; font-size:19px; color:var(--ink); }
+.list span { display:block; margin-top:6px; font-size:16px; line-height:1.75; color:var(--soft); }
+.checks { list-style:none; margin-top:36px; display:flex; flex-direction:column; gap:16px; }
+.checks li { display:flex; align-items:center; gap:18px; font-size:22px; color:var(--ink); padding:16px 22px; border:1px solid var(--line); border-radius:12px; }
+.box { width:26px; height:26px; border:2px solid var(--navy); border-radius:6px; flex:none; }
+.next { margin-top:32px; font-size:19px; line-height:1.8; color:var(--brand); background:var(--tint); padding:18px 24px; border-radius:12px; }
+</style>
+</head>
+<body>
+<section class="slide slide--cover">
+  <img class="cover__logo" src="../../assets/web/assets/images/logoh-white.svg" alt="شركة أسس الإنجاز للاستقدام">
+  <div class="cover__txt">
+    <p class="cover__kick">عرض للاعتماد</p>
+    <h1>شاشات السير الذاتية<br>والمكاتب الخارجية</h1>
+    <p class="cover__sub">نقل منصة السير الذاتية (CVHub) إلى لوحة تحكم أسس بالتصميم الجديد</p>
+  </div>
+  <p class="cover__date">29 نوفمبر 2026</p>
+</section>
+<section class="slide">
+  <header class="top"><img class="top__logo" src="../../assets/web/assets/images/logoh.svg" alt="أسس الإنجاز"><span class="top__kick">الخلاصة</span></header>
+  <div class="sum">
+    <h2>كل ما يعمله الفريق في CVHub، داخل لوحة أسس وبشكلها الجديد</h2>
+    <p class="lead">الحالات والإجراءات والصلاحيات والمدد كما هي في CVHub. الذي تغيّر هو الشكل فقط، ليصير جزءًا من نظام أسس.</p>
+    <div class="stats">
+      <div><strong>13</strong><span>قسمًا منقولًا</span></div>
+      <div><strong>25</strong><span>لقطة شاشة في هذا العرض</span></div>
+      <div><strong>0</strong><span>تغيير في طريقة العمل</span></div>
+    </div>
+    <div class="rules">
+      <div><b>نفس المنطق</b><span>أسماء الحالات والفلاتر منسوخة من CVHub، إلا «منسحبة» تظهر «باك اوت» كما في باقي أسس.</span></div>
+      <div><b>المالية ملك أسس</b><span>أسعار المكاتب والجنسيات وتقسيم الاستحقاق تبقى في مالية أسس، ولا تأتي من CVHub.</span></div>
+      <div><b>بيانات عرض فقط</b><span>كل الأسماء والأرقام في الصور وهمية، للعرض فقط.</span></div>
+    </div>
+  </div>
+  <footer class="foot"><span>شاشات السير الذاتية والمكاتب الخارجية · للاعتماد</span><span class="num">2 / 24</span></footer>
+</section>
+<section class="slide">
+  <header class="top"><img class="top__logo" src="../../assets/web/assets/images/logoh.svg" alt="أسس الإنجاز"><span class="top__kick">أين تجدها</span></header>
+  <div class="sum"><h2>كل قسم في مكانه من القائمة الجانبية</h2><p class="lead">لا قوائم منفصلة جديدة: كل قسم يفتح في شاشة السجلات نفسها، بنفس الفلاتر والتفاصيل الجانبية.</p>
+  <div class="map"><div class="map__col"><h3>الاستقدام ← السير الذاتية</h3><ul><li>السير الذاتية</li><li>الحجوزات</li><li>جلسات الإرسال</li><li>طلبات فك الربط</li><li>الإلغاءات والإيقافات</li><li>التنزيلات</li></ul></div><div class="map__col"><h3>الاستقدام</h3><ul><li>المكاتب الخارجية</li><li>طلبات الإشراف</li><li>عقود بانتظار ربط مساند</li></ul></div><div class="map__col"><h3>الإدارة ← البيانات الأساسية</h3><ul><li>القوائم المرجعية</li><li>قوالب السير</li><li>أسباب الإلغاء والإيقاف</li><li>سجل الربط</li><li>الإعدادات والصلاحيات</li></ul></div><div class="map__col"><h3>بوابة المكتب الخارجي</h3><ul><li>سير المكتب</li><li>إضافة سيرة</li><li>طلبات فك الربط</li><li>الإلغاءات</li><li>الحساب</li></ul></div></div></div>
+  <footer class="foot"><span>شاشات السير الذاتية والمكاتب الخارجية · للاعتماد</span><span class="num">3 / 24</span></footer>
+</section>
+<section class="slide">
+  <header class="top"><img class="top__logo" src="../../assets/web/assets/images/logoh.svg" alt="أسس الإنجاز"><span class="top__kick">السير الذاتية</span></header>
+  <div class="body">
+    <div class="txt"><h2>قائمة السير الذاتية</h2><p class="lead">كل سير المكاتب الخارجية في قائمة واحدة، بحالاتها كما في CVHub.</p><ul><li>10 حالات: متاحة، محجوزة، متعاقد عليها، مرتبطة بمساند، باك اوت، متعثّرة، غير متاحة، ثم ملف موقوف وغير مكتملة ووصلت.</li><li>«منسحبة» تظهر «باك اوت» لتطابق باقي أسس.</li><li>فلاتر: الجنسية، المكتب، الديانة، الحالة الاجتماعية، المهارات، اللغات، الخبرة، القالب، تاريخ الإضافة.</li><li>تنبيهات سريعة: وهمية، مخفية بسبب المكتب، بلا فيديو، صور ناقصة، صورة سيرة قديمة.</li></ul></div>
+    <div class="pics"><figure class="shot shot--main"><span class="shot__bar"><i></i><i></i><i></i></span><img src="shots/maids.jpg" alt=""></figure></div>
+  </div>
+  <footer class="foot"><span>شاشات السير الذاتية والمكاتب الخارجية · للاعتماد</span><span class="num">4 / 24</span></footer>
+</section>
+<section class="slide">
+  <header class="top"><img class="top__logo" src="../../assets/web/assets/images/logoh.svg" alt="أسس الإنجاز"><span class="top__kick">السير الذاتية</span></header>
+  <div class="body">
+    <div class="txt"><h2>عرض اللوحة حسب الحالة</h2><p class="lead">نفس السير مرتبة أعمدةً حسب الحالة، لمن يفضّل متابعتها بهذا الشكل.</p><ul><li>عمود لكل حالة وعدد السير فيه.</li><li>الحجز الذي يوشك أن ينتهي يظهر بخط أحمر.</li><li>الترتيب: الأحدث، الأقدم، الراتب، العمر، الاسم.</li><li>التنقل بين الجدول والبطاقات واللوحة بضغطة.</li></ul></div>
+    <div class="pics"><figure class="shot shot--main"><span class="shot__bar"><i></i><i></i><i></i></span><img src="shots/maids-board.jpg" alt=""></figure></div>
+  </div>
+  <footer class="foot"><span>شاشات السير الذاتية والمكاتب الخارجية · للاعتماد</span><span class="num">5 / 24</span></footer>
+</section>
+<section class="slide">
+  <header class="top"><img class="top__logo" src="../../assets/web/assets/images/logoh.svg" alt="أسس الإنجاز"><span class="top__kick">السير الذاتية</span></header>
+  <div class="body">
+    <div class="txt"><h2>تفاصيل السيرة</h2><p class="lead">الضغط على أي سيرة يفتح تفاصيلها جانبًا دون مغادرة القائمة.</p><ul><li>صورة السيرة والصورة الشخصية والمعرض والفيديو، والناقص منها واضح.</li><li>الحجز أو العقد الحالي وموعد انتهاء الحجز.</li><li>رقم المرجع والمكتب والقالب والطول والوزن واللغات.</li><li>سجل السيرة: كل ما حدث لها وتاريخه.</li></ul></div>
+    <div class="pics"><figure class="shot shot--main"><span class="shot__bar"><i></i><i></i><i></i></span><img src="shots/maids-drawer.jpg" alt=""></figure></div>
+  </div>
+  <footer class="foot"><span>شاشات السير الذاتية والمكاتب الخارجية · للاعتماد</span><span class="num">6 / 24</span></footer>
+</section>
+<section class="slide">
+  <header class="top"><img class="top__logo" src="../../assets/web/assets/images/logoh.svg" alt="أسس الإنجاز"><span class="top__kick">السير الذاتية</span></header>
+  <div class="body">
+    <div class="txt"><h2>الإجراءات بسبب</h2><p class="lead">كل إجراء يغيّر حالة السيرة يطلب سببه في نفس المكان.</p><ul><li>حجز، فك الحجز، إيقاف، غير متاحة، متعثّرة، باك اوت، أرشفة، استبدال، طلب فك ربط من المكتب، وسم وهمية.</li><li>الإجراءات المتاحة تتغير حسب حالة السيرة.</li><li>الأسباب تأتي من قائمة «أسباب الإلغاء والإيقاف».</li><li>كل إجراء يُسجَّل في «الإلغاءات والإيقافات».</li></ul></div>
+    <div class="pics"><figure class="shot shot--main"><span class="shot__bar"><i></i><i></i><i></i></span><img src="shots/maid-reason.jpg" alt=""></figure></div>
+  </div>
+  <footer class="foot"><span>شاشات السير الذاتية والمكاتب الخارجية · للاعتماد</span><span class="num">7 / 24</span></footer>
+</section>
+<section class="slide">
+  <header class="top"><img class="top__logo" src="../../assets/web/assets/images/logoh.svg" alt="أسس الإنجاز"><span class="top__kick">السير الذاتية</span></header>
+  <div class="body">
+    <div class="txt"><h2>إضافة سيرة</h2><p class="lead">نموذج واحد مرتب بأقسام، والناقص يُعلَّم قبل الحفظ.</p><ul><li>الطول والوزن، والخبرات حسب الدولة.</li><li>اللغات بمستوى الإتقان، والحقول الإضافية.</li><li>القالب الذي تُولَّد به صورة السيرة.</li><li>الصورة والمعرض والفيديو بحدود المدة والحجم.</li></ul></div>
+    <div class="pics"><figure class="shot shot--main"><span class="shot__bar"><i></i><i></i><i></i></span><img src="shots/maid-create.jpg" alt=""></figure></div>
+  </div>
+  <footer class="foot"><span>شاشات السير الذاتية والمكاتب الخارجية · للاعتماد</span><span class="num">8 / 24</span></footer>
+</section>
+<section class="slide">
+  <header class="top"><img class="top__logo" src="../../assets/web/assets/images/logoh.svg" alt="أسس الإنجاز"><span class="top__kick">السير الذاتية</span></header>
+  <div class="body">
+    <div class="txt"><h2>الحجوزات</h2><p class="lead">حجز العاملة لعميل قبل العقد، ومتى ينتهي.</p><ul><li>الحالات: حجز قائم، تحوّل إلى عقد، انتهت مدته، أُلغي.</li><li>عدّاد «ينتهي بعد» لكل حجز، والمنتهي يظهر بالأحمر.</li><li>الإجراءات: تحويل إلى عقد، استبدال العاملة، فك الحجز مع السبب.</li><li>فلاتر: الحالة، موظف المبيعات، الترتيب.</li></ul></div>
+    <div class="pics"><figure class="shot shot--main"><span class="shot__bar"><i></i><i></i><i></i></span><img src="shots/reservations.jpg" alt=""></figure></div>
+  </div>
+  <footer class="foot"><span>شاشات السير الذاتية والمكاتب الخارجية · للاعتماد</span><span class="num">9 / 24</span></footer>
+</section>
+<section class="slide">
+  <header class="top"><img class="top__logo" src="../../assets/web/assets/images/logoh.svg" alt="أسس الإنجاز"><span class="top__kick">السير الذاتية</span></header>
+  <div class="body">
+    <div class="txt"><h2>جلسات الإرسال والتنزيلات</h2><p class="lead">أدوات البيع اليومية: إرسال السير للعميل على دفعات، وتنزيلها.</p><ul><li>الجلسة: مفتوحة أو مغلقة، المالك، العميل، الجاهز والمرسل، عدد الدفعات.</li><li>فلتر «جلساتي / الكل» والموظف والفترة.</li><li>التنزيلات: العدد، الحالة، العميل، الموظف، متى ينتهي الرابط، وزر التحميل.</li></ul></div>
+    <div class="pics pics--two"><figure class="shot shot--main"><span class="shot__bar"><i></i><i></i><i></i></span><img src="shots/send-sessions.jpg" alt=""></figure><figure class="shot shot--inset"><span class="shot__bar"><i></i><i></i><i></i></span><img src="shots/downloads.jpg" alt=""></figure></div>
+  </div>
+  <footer class="foot"><span>شاشات السير الذاتية والمكاتب الخارجية · للاعتماد</span><span class="num">10 / 24</span></footer>
+</section>
+<section class="slide">
+  <header class="top"><img class="top__logo" src="../../assets/web/assets/images/logoh.svg" alt="أسس الإنجاز"><span class="top__kick">السير الذاتية</span></header>
+  <div class="body">
+    <div class="txt"><h2>طلبات فك الربط</h2><p class="lead">المكتب الخارجي يطلب فك عاملة من عقدها، وأسس تقرر.</p><ul><li>الحالات: معلّق، يحتاج توضيح، مقبول، مرفوض.</li><li>الإجراءات: قبول، رفض مع السبب، طلب توضيح.</li><li>القبول يجعل العقد «أُلغي من المكتب الخارجي» للمراجعة، دون حذف ودون أي إجراء مالي.</li><li>فلتر حسب المكتب.</li></ul></div>
+    <div class="pics"><figure class="shot shot--main"><span class="shot__bar"><i></i><i></i><i></i></span><img src="shots/unlink.jpg" alt=""></figure></div>
+  </div>
+  <footer class="foot"><span>شاشات السير الذاتية والمكاتب الخارجية · للاعتماد</span><span class="num">11 / 24</span></footer>
+</section>
+<section class="slide">
+  <header class="top"><img class="top__logo" src="../../assets/web/assets/images/logoh.svg" alt="أسس الإنجاز"><span class="top__kick">السير الذاتية</span></header>
+  <div class="body">
+    <div class="txt"><h2>الإلغاءات والإيقافات</h2><p class="lead">سجل واحد لكل ما حدث على السير وسببه.</p><ul><li>فك الحجز، الإيقاف، غير متاحة، متعثّرة، باك اوت، الأرشفة.</li><li>السبب، ومن نفّذه، ومن أين: أسس أو CVHub أو المكتب.</li><li>فلاتر: المصدر، الموظف، المكتب، الفترة.</li></ul></div>
+    <div class="pics"><figure class="shot shot--main"><span class="shot__bar"><i></i><i></i><i></i></span><img src="shots/cancellations.jpg" alt=""></figure></div>
+  </div>
+  <footer class="foot"><span>شاشات السير الذاتية والمكاتب الخارجية · للاعتماد</span><span class="num">12 / 24</span></footer>
+</section>
+<section class="slide">
+  <header class="top"><img class="top__logo" src="../../assets/web/assets/images/logoh.svg" alt="أسس الإنجاز"><span class="top__kick">المكاتب الخارجية</span></header>
+  <div class="body">
+    <div class="txt"><h2>المكاتب الخارجية</h2><p class="lead">بيانات المكتب تأتي من CVHub، وأسعاره تبقى في مالية أسس.</p><ul><li>الاسم عربي وإنجليزي، الرمز، الدولة والجنسية، المسؤول وجواله وبريده، الحالة.</li><li>ظاهر أو مخفي عن الموظفين، ومستخدمو البوابة.</li><li>المكتب الجديد يظهر بشارة «يحتاج تسعير» حتى تسعّره المالية.</li><li>قسم المالية للقراءة فقط: الأسعار وتقسيم الاستحقاق من المالية.</li></ul></div>
+    <div class="pics pics--two"><figure class="shot shot--main"><span class="shot__bar"><i></i><i></i><i></i></span><img src="shots/agencies.jpg" alt=""></figure><figure class="shot shot--inset"><span class="shot__bar"><i></i><i></i><i></i></span><img src="shots/agency-create.jpg" alt=""></figure></div>
+  </div>
+  <footer class="foot"><span>شاشات السير الذاتية والمكاتب الخارجية · للاعتماد</span><span class="num">13 / 24</span></footer>
+</section>
+<section class="slide">
+  <header class="top"><img class="top__logo" src="../../assets/web/assets/images/logoh.svg" alt="أسس الإنجاز"><span class="top__kick">العملاء</span></header>
+  <div class="body">
+    <div class="txt"><h2>العملاء وطلبات الإشراف</h2><p class="lead">صورة كاملة للعميل: حجوزاته وعقوده وتنزيلاته ومن يشرف عليه.</p><ul><li>أعمدة الحجوزات والعقود والتنزيلات والإشراف.</li><li>علامة «مكرر» مع إجراء الدمج، دون حذف أي سجل.</li><li>طلبات الإشراف: الموظف يطلب الإشراف على عميل لعدد ساعات، والمدير يعتمد أو يرفض.</li></ul></div>
+    <div class="pics pics--two"><figure class="shot shot--main"><span class="shot__bar"><i></i><i></i><i></i></span><img src="shots/clients.jpg" alt=""></figure><figure class="shot shot--inset"><span class="shot__bar"><i></i><i></i><i></i></span><img src="shots/supervision.jpg" alt=""></figure></div>
+  </div>
+  <footer class="foot"><span>شاشات السير الذاتية والمكاتب الخارجية · للاعتماد</span><span class="num">14 / 24</span></footer>
+</section>
+<section class="slide">
+  <header class="top"><img class="top__logo" src="../../assets/web/assets/images/logoh.svg" alt="أسس الإنجاز"><span class="top__kick">عقود الاستقدام</span></header>
+  <div class="body">
+    <div class="txt"><h2>عقود بانتظار ربط مساند</h2><p class="lead">مرحلة جديدة قبل «مساند» داخل نفس قائمة العقود، بلا قائمة ثانية.</p><ul><li>العقد القادم من CVHub ينتظر اعتماد ربط مساند هناك.</li><li>عمر الانتظار بالأيام، ويظهر بالأحمر بعد المدة المحددة في الإعدادات.</li><li>حالتان جديدتان ضمن المرتجعة والملغية: «فشل الربط» و«أُلغي من المكتب الخارجي».</li></ul></div>
+    <div class="pics"><figure class="shot shot--main"><span class="shot__bar"><i></i><i></i><i></i></span><img src="shots/linkwait.jpg" alt=""></figure></div>
+  </div>
+  <footer class="foot"><span>شاشات السير الذاتية والمكاتب الخارجية · للاعتماد</span><span class="num">15 / 24</span></footer>
+</section>
+<section class="slide">
+  <header class="top"><img class="top__logo" src="../../assets/web/assets/images/logoh.svg" alt="أسس الإنجاز"><span class="top__kick">الرئيسية</span></header>
+  <div class="body">
+    <div class="txt"><h2>لوحة المعلومات</h2><p class="lead">ما يحتاج إجراءً اليوم، ومنه ما يخص السير والحجوزات.</p><ul><li>«حجوزات تنتهي خلال 6 ساعات».</li><li>«عقود متأخرة بانتظار ربط مساند».</li><li>السير المتاحة والمحجوزة في بطاقة السير.</li><li>كل رقم يفتح القائمة المقابلة مباشرة.</li></ul></div>
+    <div class="pics"><figure class="shot shot--main"><span class="shot__bar"><i></i><i></i><i></i></span><img src="shots/dashboard.jpg" alt=""></figure></div>
+  </div>
+  <footer class="foot"><span>شاشات السير الذاتية والمكاتب الخارجية · للاعتماد</span><span class="num">16 / 24</span></footer>
+</section>
+<section class="slide">
+  <header class="top"><img class="top__logo" src="../../assets/web/assets/images/logoh.svg" alt="أسس الإنجاز"><span class="top__kick">التقارير</span></header>
+  <div class="body">
+    <div class="txt"><h2>تقرير المكاتب الخارجية</h2><p class="lead">من الإتاحة حتى الوصول، لكل جنسية ولكل مكتب.</p><ul><li>المراحل: متاحة ← محجوزة ← متعاقد عليها ← وصلت، ونسبة التحويل بينها.</li><li>حسب الجنسية، وحسب المكتب، ومتوسط المدد بين المراحل.</li><li>المتصدرون من المكاتب وموظفي المبيعات.</li><li>مفتاح «مع / بدون الوهمية» والفترة، ولكل رسم جدول.</li></ul></div>
+    <div class="pics"><figure class="shot shot--main"><span class="shot__bar"><i></i><i></i><i></i></span><img src="shots/reports.jpg" alt=""></figure></div>
+  </div>
+  <footer class="foot"><span>شاشات السير الذاتية والمكاتب الخارجية · للاعتماد</span><span class="num">17 / 24</span></footer>
+</section>
+<section class="slide">
+  <header class="top"><img class="top__logo" src="../../assets/web/assets/images/logoh.svg" alt="أسس الإنجاز"><span class="top__kick">الإعدادات</span></header>
+  <div class="body">
+    <div class="txt"><h2>إعدادات السير الذاتية والمكاتب</h2><p class="lead">كل المدد والحدود في مكان واحد.</p><ul><li>مدة الحجز ومدة الإشراف بالساعات، ومدة انتظار ربط مساند بالأيام.</li><li>حد التنزيل المتزامن، وأقصى مدة وحجم للفيديو، وروابط الفيديو العامة.</li><li>تخزين ملفات CVHub مع زر «اختبار قراءة ملف فقط» قبل التفعيل.</li></ul></div>
+    <div class="pics"><figure class="shot shot--main"><span class="shot__bar"><i></i><i></i><i></i></span><img src="shots/settings.jpg" alt=""></figure></div>
+  </div>
+  <footer class="foot"><span>شاشات السير الذاتية والمكاتب الخارجية · للاعتماد</span><span class="num">18 / 24</span></footer>
+</section>
+<section class="slide">
+  <header class="top"><img class="top__logo" src="../../assets/web/assets/images/logoh.svg" alt="أسس الإنجاز"><span class="top__kick">البيانات الأساسية</span></header>
+  <div class="body">
+    <div class="txt"><h2>القوائم المرجعية والأسباب والقوالب</h2><p class="lead">القوائم التي تُبنى عليها السير، بلا حذف.</p><ul><li>الجنسيات والدول والمدن والمناطق والديانات والحالات الاجتماعية والمهارات واللغات والأسباب.</li><li>عدّاد الاستخدام، ودمج المكرر، والتعطيل بدل الحذف.</li><li>مصفوفة الأسباب: أي سبب يظهر مع أي إجراء.</li><li>قوالب السير الذاتية لكل جنسية.</li></ul></div>
+    <div class="pics pics--two"><figure class="shot shot--main"><span class="shot__bar"><i></i><i></i><i></i></span><img src="shots/lookups.jpg" alt=""></figure><figure class="shot shot--inset"><span class="shot__bar"><i></i><i></i><i></i></span><img src="shots/reasons.jpg" alt=""></figure></div>
+  </div>
+  <footer class="foot"><span>شاشات السير الذاتية والمكاتب الخارجية · للاعتماد</span><span class="num">19 / 24</span></footer>
+</section>
+<section class="slide">
+  <header class="top"><img class="top__logo" src="../../assets/web/assets/images/logoh.svg" alt="أسس الإنجاز"><span class="top__kick">الصلاحيات</span></header>
+  <div class="body">
+    <div class="txt"><h2>صلاحيات «السير والحجوزات»</h2><p class="lead">نفس صلاحيات CVHub، داخل أدوار أسس.</p><ul><li>عرض المتاحة فقط أو كل السير، وبيانات التواصل والملاحظات الداخلية والمكتب.</li><li>الإنشاء والتعديل والحذف، والإيقاف والأرشفة ووسم الوهمية والاستبدال.</li><li>فك الحجز: حجوزاته فقط أو كل الحجوزات.</li><li>مراجعة طلبات فك الربط، والعملاء والإشراف والدمج.</li></ul></div>
+    <div class="pics"><figure class="shot shot--main"><span class="shot__bar"><i></i><i></i><i></i></span><img src="shots/role-edit.jpg" alt=""></figure></div>
+  </div>
+  <footer class="foot"><span>شاشات السير الذاتية والمكاتب الخارجية · للاعتماد</span><span class="num">20 / 24</span></footer>
+</section>
+<section class="slide">
+  <header class="top"><img class="top__logo" src="../../assets/web/assets/images/logoh.svg" alt="أسس الإنجاز"><span class="top__kick">بوابة المكتب الخارجي</span></header>
+  <div class="body">
+    <div class="txt"><h2>بوابة المكتب الخارجي</h2><p class="lead">المكتب يدخل بحسابه ويرى سيره فقط.</p><ul><li>قائمة مختصرة: سير المكتب، إضافة سيرة، طلبات فك الربط، الإلغاءات، الحساب.</li><li>لا يرى أي بيانات عملاء ولا أي أرقام مالية لأسس.</li><li>يرى حالة كل سيرة، ويطلب فك الربط، ويرد على طلب التوضيح.</li></ul></div>
+    <div class="pics pics--two"><figure class="shot shot--main"><span class="shot__bar"><i></i><i></i><i></i></span><img src="shots/portal.jpg" alt=""></figure><figure class="shot shot--inset"><span class="shot__bar"><i></i><i></i><i></i></span><img src="shots/portal-create.jpg" alt=""></figure></div>
+  </div>
+  <footer class="foot"><span>شاشات السير الذاتية والمكاتب الخارجية · للاعتماد</span><span class="num">21 / 24</span></footer>
+</section>
+<section class="slide">
+  <header class="top"><img class="top__logo" src="../../assets/web/assets/images/logoh.svg" alt="أسس الإنجاز"><span class="top__kick">مرحلة انتقالية</span></header>
+  <div class="body">
+    <div class="txt"><h2>سجل الربط</h2><p class="lead">ما وصل من CVHub ولم يكتمل وحده، ليقرر فيه شخص.</p><ul><li>الحالات: بانتظار المراجعة، مربوط، متجاهَل، فشل الإرسال.</li><li>النوع: عاملة، عقد، عميل، مكتب، قائمة مرجعية، رسالة واردة أو صادرة.</li><li>السبب بالعربي: مطابقة ملتبسة، مرجع ناقص، تعارض هوية، عقد ملغى محليًا…</li><li>الإجراءات: ربط بسجل موجود، إنشاء، إعادة المحاولة، تجاهل. ولا يظهر أي رقم هوية.</li></ul></div>
+    <div class="pics"><figure class="shot shot--main"><span class="shot__bar"><i></i><i></i><i></i></span><img src="shots/integration.jpg" alt=""></figure></div>
+  </div>
+  <footer class="foot"><span>شاشات السير الذاتية والمكاتب الخارجية · للاعتماد</span><span class="num">22 / 24</span></footer>
+</section>
+<section class="slide">
+  <header class="top"><img class="top__logo" src="../../assets/web/assets/images/logoh.svg" alt="أسس الإنجاز"><span class="top__kick">للمرحلة التالية</span></header>
+  <div class="sum"><h2>ما لم يُنقل بعد، ولماذا</h2><ul class="list"><li><b>شاشة العمل داخل جلسة الإرسال</b><span>اختيار السير وإرسال الدفعات يحتاج توثيق واجهة CVHub أولًا. القائمة والتفاصيل جاهزة.</span></li><li><b>محرر قوالب السير</b><span>شكل القالب يحدده CVHub. نقلنا القائمة والمعاينة.</span></li><li><b>اختيار العاملة البديلة عند الاستبدال</b><span>يحتاج شاشة اختيار سيرة، تُصمَّم في المرحلة التالية.</span></li><li><b>عارض الصور ومشغّل الفيديو</b><span>تظهر الآن حالة كل ملف: موجود أو ناقص.</span></li><li><b>قفل إضافة المكاتب والقوائم بعد الربط</b><span>يُطبَّق بالصلاحيات عند التنفيذ، وتبقى الإضافة متاحة في المرحلة الانتقالية.</span></li><li><b>الدخول الموحد وأوامر المزامنة</b><span>تعمل في الخلفية بلا شاشات، و«سجل الربط» يغطي ما يحتاج قرارًا.</span></li></ul></div>
+  <footer class="foot"><span>شاشات السير الذاتية والمكاتب الخارجية · للاعتماد</span><span class="num">23 / 24</span></footer>
+</section>
+<section class="slide slide--end">
+  <header class="top"><img class="top__logo" src="../../assets/web/assets/images/logoh.svg" alt="أسس الإنجاز"><span class="top__kick">المطلوب</span></header>
+  <div class="sum"><h2>نحتاج اعتمادكم على</h2><ul class="checks"><li><span class="box"></span>الشكل العام والترتيب في القائمة الجانبية.</li><li><span class="box"></span>أسماء الحالات كما في CVHub، مع «باك اوت» بدل «منسحبة».</li><li><span class="box"></span>المدد الافتراضية: الحجز 48 ساعة، والإشراف 72 ساعة، وانتظار ربط مساند 7 أيام.</li><li><span class="box"></span>بوابة المكتب الخارجي بقائمة مختصرة ودون بيانات العملاء أو المالية.</li><li><span class="box"></span>تأجيل ما لم يُنقل إلى المرحلة التالية.</li></ul>
+  <p class="next">بعد الاعتماد نبدأ تنفيذ هذه الشاشات في نظام أسس الفعلي على مراحل، ونجرّبها على مكتب خارجي واحد قبل التعميم.</p></div>
+  <footer class="foot"><span>شاشات السير الذاتية والمكاتب الخارجية · للاعتماد</span><span class="num">24 / 24</span></footer>
+</section>
+</body>
+</html>
