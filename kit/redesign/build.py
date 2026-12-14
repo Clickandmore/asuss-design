@@ -8,6 +8,7 @@ Page content lives in kit/redesign/pages/<slug>.html.
     python3 kit/redesign/build.py
 """
 import html
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -35,18 +36,22 @@ DEPTS = [
             ('العملاء', 'records.html#clients', None, None),
             ('طلبات الإشراف', 'records.html#supervision/pending', None, ('alert', 3)),
             ('الطلبات', 'records.html#orders', None, 12),
+            ('طلبات الاسترجاع', 'records.html#orders/refund', None, None),
         ]),
         ('العقود حسب المرحلة', [
             ('العقود النشطة', 'records.html#recruitment', None, 42),
             ('جميع العقود', 'records.html#recruitment/all', None, 231),
             ('بانتظار الاعتماد', 'records.html#recruitment/approval', None, ('alert', 4)),
             ('بانتظار ربط مساند', 'records.html#recruitment/linkwait', None, 8),
+            ('بانتظار اختيار العاملة', 'records.html#recruitment/nomaid', None, None),
             ('مساند', 'records.html#recruitment/msaned', None, 9),
             ('التفويض', 'records.html#recruitment/tafwed', None, 7),
             ('التفييز', 'records.html#recruitment/taffez', None, 5),
             ('التذكرة', 'records.html#recruitment/tazker', None, 4),
             ('الوصول', 'records.html#recruitment/arrival', None, 3),
+            ('إعادة جدولة الرحلات', '#', None, None),
             ('تحت الضمان', 'records.html#recruitment/warranty', None, 89),
+            ('بلاغات الهروب', '#', None, None),
             ('المرتجعة والملغية', 'records.html#recruitment/backcancel', None, 17),
         ]),
         ('السير الذاتية', [
@@ -70,19 +75,26 @@ DEPTS = [
     ('rent', 'التأجير', 'fa-handshake', [
         ('عقود التأجير', [
             ('جميع عقود التأجير', 'records.html#rent', None, 22),
+            ('العقود المجمدة', 'records.html#rent/frozen', None, 2),
+            ('تمديد بانتظار السداد', 'records.html#rent/awaiting_payment', None, ('alert', 3)),
             ('طلبات الإيجار', '#', None, None),
             ('سير الإيجار', '#', None, None),
             ('رواتب العاملات', '#', None, None),
+            ('موارد بشرية التأجير', '#', None, None),
         ]),
         ('نقل الكفالة', [
             ('طلبات النقل', '#', None, None),
             ('فترة التجربة', '#', None, 5),
             ('تم النقل', '#', None, None),
+            ('الطلبات المجمدة', '#', None, None),
+            ('عقود الإجراءات', '#', None, None),
         ]),
         ('التأجير بالساعة', [
             ('لوحة الطلبات', '#', None, None),
             ('الزيارات', 'records.html#visits', None, ('alert', 26)),
             ('جدول الموظفين', 'hourly-schedule.html', 'hourly-schedule', None),
+            ('التجديدات', '#', None, None),
+            ('بلاغات تعذر التنفيذ', '#', None, None),
             ('الفرق والخدمات', '#', None, None),
         ]),
     ]),
@@ -90,14 +102,24 @@ DEPTS = [
         ('الإيواء', [
             ('داخل الإيواء', 'records.html#shelter/in', None, 14),
             ('غادرت الإيواء', 'records.html#shelter/out', None, None),
-            ('الترحيل والخطابات', 'records.html#shelter/deport', None, 3),
+            ('مرحلة الترحيل', 'records.html#shelter/deport', None, 3),
+            ('أرشيف الإيواء', '#', None, None),
             ('مقرات الإيواء', '#', None, None),
         ]),
         ('اللوجستيك والسفر', [
+            ('لوحة اللوجستيك', '#', None, None),
             ('طلبات الرحلات', '#', None, None),
+            ('مسودة الحجوزات', '#', None, None),
             ('حجوزات الطيران', '#', None, None),
+            ('اعتماد التذاكر', '#', None, None),
             ('توصيل العاملات', '#', None, None),
             ('الخدمات الطبية', '#', None, None),
+        ]),
+        ('النقل الداخلي', [
+            ('طلبات النقل الداخلي', '#', None, None),
+            ('سائقو النقل الداخلي', '#', None, None),
+            ('تسعير النقل', '#', None, None),
+            ('النقل الخاص بالشركة', '#', None, None),
         ]),
         ('سجلات', [
             ('تأشيرات الشركة', '#', None, None),
@@ -109,11 +131,12 @@ DEPTS = [
             ('الشكاوى', 'records.html#complaints', None, ('alert', 5)),
             ('شكاوى الخارجية', '#', None, None),
             ('تحويلات العملاء', '#', None, None),
-            ('طلبات الاسترجاع', '#', None, None),
+            ('طلبات إرجاع العقود', '#', None, None),
         ]),
         ('التواصل', [
             ('التقييمات', '#', None, None),
-            ('الرسائل', '#', None, None),
+            ('سجل الرسائل', '#', None, None),
+            ('تواصل معنا', '#', None, None),
         ]),
     ]),
     ('fin', 'المالية', 'fa-wallet', [
@@ -125,15 +148,24 @@ DEPTS = [
         ('الحسابات', [
             ('مالية العقود', '#', None, None),
             ('مالية التأجير', '#', None, None),
-            ('مالية النقل والخارجية', '#', None, None),
-            ('مدفوعات البوابات', '#', None, None),
+            ('مالية النقل', '#', None, None),
+            ('مالية الخارجية', '#', None, None),
+            ('مالية النقل الداخلي', '#', None, None),
+            ('مالية الترحيل', '#', None, None),
+            ('حوالات مساند', '#', None, None),
+            ('بوابات الدفع', '#', None, None),
             ('العهد والأصول', '#', None, None),
+        ]),
+        ('الفيز', [
+            ('سجل المصروفات', '#', None, None),
+            ('مطابقة الفيز', '#', None, None),
+            ('إدارة الفيز', '#', None, None),
         ]),
     ]),
     ('admin', 'الإدارة', 'fa-sliders', [
         ('فريق العمل', [
             ('الموظفون', 'records.html#employees', None, 39),
-            ('المستخدمون والصلاحيات', 'records.html#users', None, 24),
+            ('المستخدمون', 'records.html#users', None, 24),
             ('صلاحيات الأدوار', 'role-edit.html', 'role-edit', None),
             ('سجل النشاط', '#', None, None),
         ]),
@@ -208,7 +240,7 @@ def sidebar(active, dept=None, nav=None, depts=None):
                 cls = 'as-nav__link is-active' if is_cur else 'as-nav__link'
                 aria = ' aria-current="page"' if is_cur else ''
                 out.append(f'<li class="as-nav__item"><a class="{cls}" href="{href}"{aria}>'
-                           f'<span class="as-nav__text">{e(label)}</span>{count_html(count)}<kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>')
+                           f'<span class="as-nav__text">{e(label)}</span>{count_html(count)}</a></li>')
             out.append('</ul></div>')
         out.append('</section>')
         panes.append('\n'.join(out))
@@ -228,6 +260,7 @@ SHELL = '''<!DOCTYPE html>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="../assets/admin/custom/kit-overrides.css">
+{head}
 </head>
 <body class="as-app">
 <a class="as-sr" href="#as-content">تخطَّ إلى المحتوى</a>
@@ -281,18 +314,30 @@ SHELL = '''<!DOCTYPE html>
       <ol class="as-crumbs">{crumbs}</ol>
       <h1>{title}</h1>
     </div>
-    <label class="as-search as-topbar__search">
-      <span class="as-sr">بحث في السجلات</span>
-      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-      <input id="as-records-search" type="search" placeholder="{search_hint}" autocomplete="off">
-      <kbd aria-hidden="true">/</kbd>
-    </label>
+{search}
     <div class="as-topbar__actions">
       <div class="as-dd">
-        <button class="as-iconbtn" type="button" data-as-dd aria-expanded="false" aria-label="الإشعارات، 3 جديدة"><i class="fa-regular fa-bell"></i><span class="as-dot"></span></button>
-        <div class="as-dd__menu" style="min-width:300px">
-          <p class="as-dd__head">الإشعارات</p>
+        <button class="as-btn as-btn--secondary as-topbar__new" type="button" data-as-dd aria-expanded="false" aria-haspopup="true" aria-label="إضافة جديد"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>جديد</span></button>
+        <div class="as-dd__menu">
+          <p class="as-dd__head">إضافة جديد</p>
+{new_menu}
+        </div>
+      </div>
+      <span class="as-topbar__sep" aria-hidden="true"></span>
+{tasks}
+      <div class="as-dd">
+        <button class="as-iconbtn" type="button" data-as-dd aria-expanded="false" aria-haspopup="true" aria-label="الإشعارات، 3 جديدة" title="الإشعارات"><i class="fa-regular fa-bell" aria-hidden="true"></i><span class="as-iconbtn__n as-num">3</span></button>
+        <div class="as-dd__menu as-notes">
+          <p class="as-dd__head">الإشعارات<a class="as-lnk" href="#" data-route="/admin/messages">عرض الكل</a></p>
 {notes}
+        </div>
+      </div>
+      <a class="as-iconbtn as-topbar__lang" href="#" data-route="/lang/en" hreflang="en" lang="en" title="English" aria-label="Switch to English">EN</a>
+      <button class="as-iconbtn as-topbar__full" type="button" data-as-fullscreen aria-pressed="false" aria-label="ملء الشاشة" title="ملء الشاشة"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>
+      <div class="as-dd as-topbar__me">
+        <button type="button" data-as-dd aria-expanded="false" aria-haspopup="true" aria-label="حسابي" title="{me_name}"><span class="as-avatar">{me_initial}</span></button>
+        <div class="as-dd__menu">
+{me_menu}
         </div>
       </div>
     </div>
@@ -304,34 +349,76 @@ SHELL = '''<!DOCTYPE html>
 </div>
 </div>
 <script src="../assets/admin/custom/asuss-ui.js"></script>
-{scripts}
+{search_js}{scripts}
 <script src="../kit/kit.js"></script>
 </body>
 </html>
 '''
 
+# The search box of asuss itself (admin/layout/inc/quick_search.blade.php + quick-search.js/.css, copied unchanged):
+# pages + records as you type, «آخر ما فتحته» when empty, «/» or Ctrl K. kit/quick-search-mock.js answers its requests.
+QUICK_SEARCH = '''    <div class="as-topbar__search">
+      <div class="ck-qs" data-ck-quick-search data-pages-url="kit:pages" data-records-url="kit:records" data-sidebar="#kit-qs-pages" data-version="kit" data-scope="kit" data-locale="ar" data-min-chars="2"
+           data-i18n="%s">
+        <div class="ck-qs-box">
+          <i class="fa fa-search ck-qs-search-icon" aria-hidden="true"></i>
+          <input type="search" class="ck-qs-input" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ck-qs-panel" aria-label="بحث سريع"
+                 placeholder="ابحث عن صفحة، عميل، عقد، رقم جواز..." autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" maxlength="100">
+          <span class="ck-qs-spinner" hidden aria-hidden="true"></span>
+          <kbd class="ck-qs-kbd" aria-hidden="true">Ctrl K</kbd>
+          <button type="button" class="ck-qs-close" data-ck-qs-close aria-label="إغلاق"><i class="fa fa-times" aria-hidden="true"></i></button>
+        </div>
+        <div class="ck-qs-panel" id="ck-qs-panel" role="listbox" hidden></div>
+      </div>
+    </div>''' % e(json.dumps({   # resources/lang/ar/quick_search.php
+    'pages': 'الصفحات والوظائف', 'recent': 'آخر ما فتحته', 'searching': 'جارٍ البحث في البيانات...', 'no_results': 'لا توجد نتائج مطابقة',
+    'min_chars': 'اكتب حرفين على الأقل للبحث في البيانات', 'error': 'تعذّر البحث في البيانات، حاول مرة أخرى',
+    'hint_navigate': 'للتنقل', 'hint_open': 'للفتح', 'hint_new_tab': 'في تبويب جديد', 'hint_close': 'للإغلاق'}, ensure_ascii=False))
+
+# the agency portal keeps a plain box: it searches the open list only
+PLAIN_SEARCH = '''    <label class="as-search as-topbar__search">
+      <span class="as-sr">بحث في السجلات</span>
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input id="as-records-search" type="search" placeholder="%s" autocomplete="off">
+      <kbd aria-hidden="true">/</kbd>
+    </label>'''
+
 ADMIN_ID = {
     'me_initial': 'م', 'me_name': 'مشرف', 'me_role': 'مدير النظام',
-    'search_hint': 'ابحث برقم العقد أو الجوال أو الاسم',
+    'search': QUICK_SEARCH,
+    'head': '<link rel="stylesheet" href="../assets/admin/custom/quick-search.css">',
+    'search_js': '<script src="../kit/quick-search-mock.js"></script>\n<script src="../assets/admin/custom/quick-search.js"></script>\n',
+    'tasks': '      <a class="as-iconbtn as-topbar__tasks" href="records.html#tasks" aria-label="مهامي، 6 مفتوحة" title="مهامي"><i class="fa-solid fa-list-check" aria-hidden="true"></i><span class="as-iconbtn__n as-iconbtn__n--calm as-num">6</span></a>',
+    'new_menu': '''          <a href="recruitment-contract-create.html"><i class="fa-solid fa-file-signature"></i>عقد استقدام</a>
+          <a href="#" data-route="/admin/RentContract/create"><i class="fa-solid fa-handshake"></i>عقد تأجير</a>
+          <a href="#" data-route="/admin/orders/create"><i class="fa-solid fa-inbox"></i>طلب</a>
+          <a href="client-create.html"><i class="fa-solid fa-user-plus"></i>عميل</a>
+          <a href="maid-create.html"><i class="fa-solid fa-id-card"></i>سيرة ذاتية</a>
+          <div class="as-dd__sep"></div>
+          <a href="#" data-route="/admin/complaints/create"><i class="fa-solid fa-triangle-exclamation"></i>شكوى</a>
+          <a href="#" data-route="/admin/tasks/create"><i class="fa-solid fa-list-check"></i>مهمة</a>''',
     'me_menu': '''        <a href="#" data-route="/admin/profile"><i class="fa-regular fa-user"></i>ملفي الشخصي</a>
         <a href="settings.html"><i class="fa-solid fa-gear"></i>الإعدادات</a>
+        <a href="#" data-route="/"><i class="fa-solid fa-globe"></i>موقع الشركة</a>
         <a href="#" data-route="/lang/en"><i class="fa-solid fa-language"></i>English</a>
         <div class="as-dd__sep"></div>
         <a href="login.html"><i class="fa-solid fa-arrow-right-from-bracket fa-flip-horizontal"></i>تسجيل الخروج</a>''',
-    'notes': '''          <a href="records.html#recruitment/approval"><i class="fa-solid fa-file-signature"></i>4 عقود بانتظار اعتمادك</a>
-          <a href="records.html#unlink-requests/pending"><i class="fa-solid fa-link-slash"></i>4 طلبات فك ربط من المكاتب الخارجية</a>
-          <a href="records.html#complaints/pending"><i class="fa-solid fa-triangle-exclamation"></i>شكوى جديدة على عقد #241</a>''',
+    'notes': '''          <a href="records.html#recruitment/approval"><i class="fa-solid fa-file-signature" aria-hidden="true"></i><span class="as-note">4 عقود بانتظار اعتمادك<small>منذ 10 دقائق</small></span></a>
+          <a href="records.html#unlink-requests/pending"><i class="fa-solid fa-link-slash" aria-hidden="true"></i><span class="as-note">4 طلبات فك ربط من المكاتب الخارجية<small>منذ ساعة</small></span></a>
+          <a href="records.html#complaints/pending"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span class="as-note">شكوى جديدة على عقد #241<small>منذ ساعتين</small></span></a>''',
 }
 PORTAL_ID = {
     'me_initial': 'G', 'me_name': 'Golden Hands Agency', 'me_role': 'مستخدم البوابة',
-    'search_hint': 'ابحث باسم العاملة أو رقم المرجع أو الجواز',
+    'search': PLAIN_SEARCH % 'ابحث باسم العاملة أو رقم المرجع أو الجواز',
+    'head': '', 'search_js': '', 'tasks': '',
+    'new_menu': '          <a href="portal-maid-create.html"><i class="fa-solid fa-id-card"></i>سيرة ذاتية</a>',
     'me_menu': '''        <a href="portal-account.html"><i class="fa-regular fa-user"></i>الحساب</a>
         <a href="#" data-route="/lang/en"><i class="fa-solid fa-language"></i>English</a>
         <div class="as-dd__sep"></div>
         <a href="login.html"><i class="fa-solid fa-arrow-right-from-bracket fa-flip-horizontal"></i>تسجيل الخروج</a>''',
-    'notes': '''          <a href="portal.html#portal-unlink/clarify"><i class="fa-solid fa-circle-question"></i>طلب فك ربط يحتاج توضيحًا</a>
-          <a href="portal.html#portal-maids/incomplete"><i class="fa-solid fa-image"></i>5 سير بصور ناقصة</a>
-          <a href="portal.html#portal-cancellations"><i class="fa-solid fa-ban"></i>إيقاف سيرة بسبب انتهاء الجواز</a>''',
+    'notes': '''          <a href="portal.html#portal-unlink/clarify"><i class="fa-solid fa-circle-question" aria-hidden="true"></i><span class="as-note">طلب فك ربط يحتاج توضيحًا<small>منذ 20 دقيقة</small></span></a>
+          <a href="portal.html#portal-maids/incomplete"><i class="fa-solid fa-image" aria-hidden="true"></i><span class="as-note">5 سير بصور ناقصة<small>اليوم</small></span></a>
+          <a href="portal.html#portal-cancellations"><i class="fa-solid fa-ban" aria-hidden="true"></i><span class="as-note">إيقاف سيرة بسبب انتهاء الجواز<small>أمس</small></span></a>''',
 }
 
 SCREENS = {

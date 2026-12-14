@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="../assets/admin/custom/kit-overrides.css">
+
 </head>
 <body class="as-app">
 <a class="as-sr" href="#as-content">تخطَّ إلى المحتوى</a>
@@ -44,11 +45,11 @@
 <p class="as-pane__title"><i class="fa-solid fa-building-flag" aria-hidden="true"></i><span>بوابة المكتب</span></p>
 <div class="as-nav__group">
 <ul>
-<li class="as-nav__item"><a class="as-nav__link" href="portal.html#portal-maids"><span class="as-nav__text">سير المكتب</span><span class="as-nav__count as-num">64</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
-<li class="as-nav__item"><a class="as-nav__link" href="portal-maid-create.html"><span class="as-nav__text">إضافة سيرة</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
-<li class="as-nav__item"><a class="as-nav__link" href="portal.html#portal-unlink"><span class="as-nav__text">طلبات فك الربط</span><span class="as-nav__count as-num">2</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
-<li class="as-nav__item"><a class="as-nav__link" href="portal.html#portal-cancellations"><span class="as-nav__text">الإلغاءات</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
-<li class="as-nav__item"><a class="as-nav__link is-active" href="portal-account.html" aria-current="page"><span class="as-nav__text">الحساب</span><kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="portal.html#portal-maids"><span class="as-nav__text">سير المكتب</span><span class="as-nav__count as-num">64</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="portal-maid-create.html"><span class="as-nav__text">إضافة سيرة</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="portal.html#portal-unlink"><span class="as-nav__text">طلبات فك الربط</span><span class="as-nav__count as-num">2</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="portal.html#portal-cancellations"><span class="as-nav__text">الإلغاءات</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link is-active" href="portal-account.html" aria-current="page"><span class="as-nav__text">الحساب</span></a></li>
 </ul></div>
 </section>
       <div class="as-nav__empty"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><b></b><p>جرّب كلمة أخرى، مثل «رحلات» أو «طيران».</p><button class="as-lnk" type="button" data-as-nav-to-records><span></span><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button></div>
@@ -84,12 +85,32 @@
     </label>
     <div class="as-topbar__actions">
       <div class="as-dd">
-        <button class="as-iconbtn" type="button" data-as-dd aria-expanded="false" aria-label="الإشعارات، 3 جديدة"><i class="fa-regular fa-bell"></i><span class="as-dot"></span></button>
-        <div class="as-dd__menu" style="min-width:300px">
-          <p class="as-dd__head">الإشعارات</p>
-          <a href="portal.html#portal-unlink/clarify"><i class="fa-solid fa-circle-question"></i>طلب فك ربط يحتاج توضيحًا</a>
-          <a href="portal.html#portal-maids/incomplete"><i class="fa-solid fa-image"></i>5 سير بصور ناقصة</a>
-          <a href="portal.html#portal-cancellations"><i class="fa-solid fa-ban"></i>إيقاف سيرة بسبب انتهاء الجواز</a>
+        <button class="as-btn as-btn--secondary as-topbar__new" type="button" data-as-dd aria-expanded="false" aria-haspopup="true" aria-label="إضافة جديد"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>جديد</span></button>
+        <div class="as-dd__menu">
+          <p class="as-dd__head">إضافة جديد</p>
+          <a href="portal-maid-create.html"><i class="fa-solid fa-id-card"></i>سيرة ذاتية</a>
+        </div>
+      </div>
+      <span class="as-topbar__sep" aria-hidden="true"></span>
+
+      <div class="as-dd">
+        <button class="as-iconbtn" type="button" data-as-dd aria-expanded="false" aria-haspopup="true" aria-label="الإشعارات، 3 جديدة" title="الإشعارات"><i class="fa-regular fa-bell" aria-hidden="true"></i><span class="as-iconbtn__n as-num">3</span></button>
+        <div class="as-dd__menu as-notes">
+          <p class="as-dd__head">الإشعارات<a class="as-lnk" href="#" data-route="/admin/messages">عرض الكل</a></p>
+          <a href="portal.html#portal-unlink/clarify"><i class="fa-solid fa-circle-question" aria-hidden="true"></i><span class="as-note">طلب فك ربط يحتاج توضيحًا<small>منذ 20 دقيقة</small></span></a>
+          <a href="portal.html#portal-maids/incomplete"><i class="fa-solid fa-image" aria-hidden="true"></i><span class="as-note">5 سير بصور ناقصة<small>اليوم</small></span></a>
+          <a href="portal.html#portal-cancellations"><i class="fa-solid fa-ban" aria-hidden="true"></i><span class="as-note">إيقاف سيرة بسبب انتهاء الجواز<small>أمس</small></span></a>
+        </div>
+      </div>
+      <a class="as-iconbtn as-topbar__lang" href="#" data-route="/lang/en" hreflang="en" lang="en" title="English" aria-label="Switch to English">EN</a>
+      <button class="as-iconbtn as-topbar__full" type="button" data-as-fullscreen aria-pressed="false" aria-label="ملء الشاشة" title="ملء الشاشة"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>
+      <div class="as-dd as-topbar__me">
+        <button type="button" data-as-dd aria-expanded="false" aria-haspopup="true" aria-label="حسابي" title="Golden Hands Agency"><span class="as-avatar">G</span></button>
+        <div class="as-dd__menu">
+        <a href="portal-account.html"><i class="fa-regular fa-user"></i>الحساب</a>
+        <a href="#" data-route="/lang/en"><i class="fa-solid fa-language"></i>English</a>
+        <div class="as-dd__sep"></div>
+        <a href="login.html"><i class="fa-solid fa-arrow-right-from-bracket fa-flip-horizontal"></i>تسجيل الخروج</a>
         </div>
       </div>
     </div>

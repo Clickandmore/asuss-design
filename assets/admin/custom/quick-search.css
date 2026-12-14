@@ -1,0 +1,265 @@
+/* البحث السريع أعلى لوحة التحكم — يعمل في التصميمين الحالي والجديد وفي RTL/LTR */
+
+.ck-qs {
+    --ck-qs-ink: #16233f;
+    --ck-qs-body: #44516a;
+    --ck-qs-muted: #7b879c;
+    --ck-qs-line: #e3e8f0;
+    --ck-qs-soft: #f4f6fa;
+    --ck-qs-accent: var(--primary-color, #1f4fd1);
+    --ck-qs-active: #eef3ff;
+
+    position: relative;
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 200px;
+    max-width: 760px;
+}
+
+.ck-qs-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 38px;
+}
+
+.ck-qs-search-icon {
+    position: absolute;
+    inset-inline-start: 13px;
+    color: var(--ck-qs-muted);
+    font-size: 13px;
+    pointer-events: none;
+}
+
+.ck-qs-input {
+    width: 100%;
+    height: 38px;
+    padding-inline: 36px 64px;
+    border: 1px solid var(--ck-qs-line);
+    border-radius: 10px;
+    outline: 0;
+    color: var(--ck-qs-ink);
+    background: var(--ck-qs-soft);
+    font-size: 13px;
+    transition: border-color .15s, box-shadow .15s, background-color .15s;
+}
+
+.ck-qs-input::placeholder { color: var(--ck-qs-muted); }
+.ck-qs-input::-webkit-search-cancel-button { display: none; }
+
+.ck-qs-input:focus {
+    border-color: var(--ck-qs-accent);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(31, 79, 209, .12);
+}
+
+.ck-qs-kbd {
+    position: absolute;
+    inset-inline-end: 9px;
+    padding: 1px 6px;
+    border: 1px solid var(--ck-qs-line);
+    border-radius: 5px;
+    color: var(--ck-qs-muted);
+    background: #fff;
+    font-family: inherit;
+    font-size: 10px;
+    line-height: 1.6;
+    box-shadow: none;
+    pointer-events: none;
+}
+
+.ck-qs.is-open .ck-qs-kbd,
+.ck-qs-input:focus ~ .ck-qs-kbd { display: none; }
+
+.ck-qs-spinner {
+    position: absolute;
+    inset-inline-end: 12px;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--ck-qs-line);
+    border-top-color: var(--ck-qs-accent);
+    border-radius: 50%;
+    animation: ck-qs-spin .7s linear infinite;
+}
+
+.ck-qs-spinner[hidden] { display: none; }
+
+@keyframes ck-qs-spin { to { transform: rotate(360deg); } }
+
+.ck-qs-close { display: none; }
+
+/* القائمة المنسدلة */
+.ck-qs-panel {
+    position: absolute;
+    top: calc(100% + 6px);
+    inset-inline-start: 0;
+    z-index: 1060;
+    width: max(100%, min(560px, 92vw));
+    max-height: min(70vh, 560px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 6px;
+    border: 1px solid var(--ck-qs-line);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 18px 42px -18px rgba(16, 26, 46, .35);
+    text-align: start;
+}
+
+.ck-qs-panel[hidden] { display: none; }
+
+.ck-qs-group {
+    padding: 8px 10px 4px;
+    color: var(--ck-qs-muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .02em;
+}
+
+.ck-qs-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    color: var(--ck-qs-ink);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.ck-qs-item:hover,
+.ck-qs-item.is-active {
+    color: var(--ck-qs-ink);
+    background: var(--ck-qs-active);
+    text-decoration: none;
+}
+
+.ck-qs-icon {
+    flex: 0 0 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    color: var(--ck-qs-accent);
+    background: var(--ck-qs-soft);
+    font-size: 13px;
+}
+
+.ck-qs-item.is-active .ck-qs-icon { background: #fff; }
+
+.ck-qs-body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.ck-qs-title,
+.ck-qs-sub {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.ck-qs-title { font-size: 13px; font-weight: 600; }
+.ck-qs-sub { color: var(--ck-qs-muted); font-size: 11.5px; }
+
+.ck-qs-title mark {
+    padding: 0;
+    color: inherit;
+    background: rgba(255, 196, 0, .35);
+    border-radius: 2px;
+}
+
+.ck-qs-status {
+    padding: 14px 10px;
+    color: var(--ck-qs-muted);
+    font-size: 12.5px;
+    text-align: center;
+}
+
+.ck-qs-status.is-error { color: #c0392b; }
+
+.ck-qs-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    margin-top: 6px;
+    padding: 8px 10px 4px;
+    border-top: 1px solid var(--ck-qs-line);
+    color: var(--ck-qs-muted);
+    font-size: 11px;
+}
+
+.ck-qs-footer kbd {
+    padding: 0 5px;
+    border: 1px solid var(--ck-qs-line);
+    border-radius: 4px;
+    color: var(--ck-qs-body);
+    background: var(--ck-qs-soft);
+    font-family: inherit;
+    font-size: 10px;
+    box-shadow: none;
+}
+
+/* زر فتح البحث على الجوال */
+.ck-qs-trigger {
+    border: 0;
+    background: transparent;
+}
+
+@media (max-width: 1199.98px) {
+    .ck-qs { flex-basis: 300px; min-width: 180px; }
+    .ck-qs-kbd { display: none; }
+}
+
+/* الجوال: منتصف الهيدر مخفي، فيظهر البحث كشريط ثابت أعلى الشاشة عند فتحه */
+@media (max-width: 767.98px) {
+    body.ck-qs-mobile-open .page-header .header-left {
+        display: block !important;
+        position: fixed;
+        top: 0;
+        inset-inline: 0;
+        z-index: 1080;
+        padding: 10px 12px;
+        background: #fff;
+        box-shadow: 0 0 0 100vmax rgba(15, 23, 42, .4);
+    }
+
+    body.ck-qs-mobile-open .page-header .header-left > div { padding: 0 !important; }
+    body.ck-qs-mobile-open .page-header .cm-header-center > :not(.ck-qs) { display: none !important; }
+
+    body.ck-qs-mobile-open .ck-qs {
+        flex: 1 1 auto;
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+        margin: 0;
+    }
+
+    body.ck-qs-mobile-open .ck-qs-input { padding-inline-end: 44px; font-size: 16px; /* يمنع تكبير iOS */ }
+
+    body.ck-qs-mobile-open .ck-qs-close {
+        position: absolute;
+        inset-inline-end: 4px;
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        border: 0;
+        border-radius: 8px;
+        color: var(--ck-qs-muted);
+        background: transparent;
+    }
+
+    body.ck-qs-mobile-open .ck-qs-spinner { inset-inline-end: 42px; }
+
+    body.ck-qs-mobile-open .ck-qs-panel {
+        position: static;
+        width: 100%;
+        max-height: calc(100vh - 80px);
+        margin-top: 8px;
+        box-shadow: none;
+    }
+
+    .ck-qs-footer { display: none; }
+}

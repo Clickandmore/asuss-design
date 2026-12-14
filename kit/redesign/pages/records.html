@@ -153,7 +153,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var RENT_ST = [
     { id: 'sent', label: 'تم إرسال العقد', tone: 'info' }, { id: 'signed', label: 'تم توقيع العقد', tone: 'info' },
     { id: 'delivered', label: 'تم تسليم العاملة', tone: 'info' }, { id: 'active', label: 'نشط', tone: 'success' },
-    { id: 'trial', label: 'داخل إجراءات نقل الكفالة', tone: 'warning' },
+    { id: 'trial', label: 'داخل إجراءات نقل الكفالة', tone: 'warning' }, { id: 'frozen', label: 'مجمد', tone: 'neutral' },
     { id: 'ended', label: 'مكتمل', tone: 'neutral', more: true }, { id: 'transferred', label: 'تم النقل', tone: 'success', more: true },
     { id: 'cancelled', label: 'ملغي', tone: 'danger', more: true }, { id: 'failed', label: 'فشل', tone: 'danger', more: true }
   ];
@@ -364,6 +364,7 @@ document.addEventListener('DOMContentLoaded', function () {
         { key: 'pay', label: 'حالة الدفع', all: 'كل حالات الدفع', options: [['paid', 'تم الدفع'], ['partial', 'مدفوع جزئيًا'], ['unpaid', 'في انتظار الدفع'], ['later', 'الدفع لاحقًا'], ['transfer', 'بانتظار التحويل البنكي']] },
         { key: 'months', label: 'الباقة', all: 'كل الباقات', options: [['1', 'شهر'], ['3', '3 أشهر'], ['6', '6 أشهر'], ['12', 'سنة']] },
         { key: 'staff', label: 'المسوّق', all: 'كل المسوّقين', options: STAFF },
+        { key: 'ext', label: 'حالة التمديد', all: 'كل العقود', options: [['extended', 'عقود ممددة'], ['not_extended', 'غير ممددة'], ['awaiting_payment', 'تمديد بانتظار السداد']], more: true },
         { key: 'nat', label: 'جنسية العاملة', all: 'كل الجنسيات', options: NAT, more: true }
       ],
       flags: [{ key: 'ending', label: 'ينتهي خلال أسبوع', icon: 'fa-hourglass-end' }],
@@ -372,30 +373,36 @@ document.addEventListener('DOMContentLoaded', function () {
         { key: 'ref', label: 'العقد', fixed: true, primary: true, sort: 'id', render: function (r) { return R.two(r.ref, r.created, { num: true, subNum: true }); } },
         { key: 'client', label: 'العميل', render: function (r) { return R.person(r.client, r.phone, { subNum: true }); } },
         { key: 'maid', label: 'العاملة', render: function (r) { return R.two(r.maid, r.nat); } },
-        { key: 'pkg', label: 'الباقة', render: function (r) { return R.two(r.pkg, r.months === 12 ? 'سنة' : r.months === 1 ? 'شهر' : r.months + ' أشهر'); } },
+        { key: 'pkg', label: 'الباقة', hidden: true, render: function (r) { return R.two(r.pkg, r.months === 12 ? 'سنة' : r.months === 1 ? 'شهر' : r.months + ' أشهر'); } },
         { key: 'left', label: 'المدة المتبقية', sort: 'left', w: '170px', render: function (r) {
           if (r.status === 'ended' || r.status === 'transferred') return R.none('انتهى');
+          if (r.status === 'frozen') return R.none('متوقفة منذ ' + R.days(r.frozenDays));
           if (!r.used) return R.none('لم يبدأ');
           return R.bar(r.used, r.total, r.left <= 7 ? 'danger' : '', 'باقي ' + R.days(r.left));
         } },
         { key: 'pay', label: 'الدفع', render: function (r) { var p = PAY[r.pay]; return '<div class="as-two"><span>' + R.badge(p[0], p[1]) + '</span><span class="as-two__sub">' + R.money(r.paidAmount) + ' من ' + R.money(r.amount) + '</span></div>'; } },
-        { key: 'status', label: 'الحالة', render: function (r) { return sb(RENT_ST, r.status); } },
+        { key: 'status', label: 'الحالة', render: function (r) { return r.ext === 'awaiting_payment' ? '<div class="as-two"><span>' + sb(RENT_ST, r.status) + '</span><span class="as-two__sub">تمديد بانتظار السداد</span></div>' : sb(RENT_ST, r.status); } },
         { key: 'amount', label: 'القيمة', num: true, sort: 'amount', hidden: true, render: function (r) { return R.money(r.amount); } }
       ],
       drawerTitle: function (r) { return 'عقد <span class="as-num">' + esc(r.ref) + '</span> ' + sb(RENT_ST, r.status); },
       detail: function (r) {
-        var order = ['sent', 'signed', 'delivered', 'trial', 'active', 'ended'], i = order.indexOf(r.status === 'transferred' ? 'ended' : r.status);
-        return (r.left <= 7 && r.used && r.status !== 'ended' ? R.note('<i class="fa-solid fa-hourglass-end"></i> ينتهي العقد بعد ' + R.days(r.left) + '. تواصل مع العميل للتمديد.', 'warning') : '') +
-          R.section('سير العقد', R.steps(RENT_ST.map(function (s) { return { label: s.label }; }), i)) +
+        var order = ['sent', 'signed', 'delivered', 'active', 'trial', 'ended'], i = order.indexOf(r.status === 'transferred' ? 'ended' : r.status === 'frozen' ? 'active' : r.status);
+        return (r.status === 'frozen' ? R.note('<i class="fa-solid fa-snowflake"></i> العقد مجمد منذ ' + R.days(r.frozenDays) + '. السبب: ' + esc(r.frozenWhy) + '. العاملة رجعت للإيواء، وتُختار العاملة عند الاستئناف.', 'warning') : '') +
+          (r.ext === 'awaiting_payment' ? R.note('<i class="fa-solid fa-hourglass-half"></i> تمديد ' + R.days(30) + ' بانتظار السداد. يُطبَّق على العقد بعد الدفع.', 'warning') : '') + (r.left <= 7 && r.used && r.status !== 'ended' && r.status !== 'frozen' ? R.note('<i class="fa-solid fa-hourglass-end"></i> ينتهي العقد بعد ' + R.days(r.left) + '. تواصل مع العميل للتمديد.', 'warning') : '') +
+          R.section('سير العقد', R.steps(order.map(function (s) { return { label: statusOf(RENT_ST, s).label }; }), i)) +
           R.section('الأطراف', '<div class="as-dpair"><div class="as-dperson">' + R.avatar(r.client, 'lg') + R.two(r.client, r.phone, { subNum: true }) + '</div><div class="as-dperson">' + R.avatar(r.maid, 'lg') + R.two(r.maid, r.nat) + '</div></div>') +
           R.section('المدة', R.dl([['الباقة', r.pkg], ['المدة', R.days(r.total), true], ['المستخدم', R.days(r.used || 0), true], ['المتبقي', r.status === 'ended' ? 'انتهى' : R.days(r.left), true]])) +
           R.section('الدفع', '<div class="as-dmoney"><div><span>القيمة</span>' + R.money(r.amount) + '</div><div><span>المدفوع</span>' + R.money(r.paidAmount) + '</div><div><span>المتبقي</span>' + R.money(r.amount - r.paidAmount) + '</div></div>' + R.bar(r.paidAmount, r.amount, r.pay === 'paid' ? 'success' : ''));
       },
       actions: function (r) {
+        if (r.status === 'frozen') return [{ label: 'استئناف العقد', icon: 'fa-play' }, { label: 'طباعة', icon: 'fa-print' }];
         return r.status === 'ended' ? [{ label: 'تجديد العقد', icon: 'fa-rotate' }, { label: 'طباعة', icon: 'fa-print' }]
           : [{ label: 'تمديد العقد', icon: 'fa-calendar-plus' }, { label: 'تسجيل دفعة', icon: 'fa-money-bill' }, { label: 'طباعة', icon: 'fa-print' }];
       },
-      more: [{ label: 'إنهاء العقد', icon: 'fa-ban', danger: true, sep: true }]
+      more: function (r) {
+        return (r.status === 'active' ? [{ label: 'تجميد العقد', icon: 'fa-snowflake', reasons: ['طلب العميل', 'سفر العميل', 'مرض العاملة', 'سبب آخر'], reasonLabel: 'سبب التجميد', hint: 'تتوقف أيام العقد حتى الاستئناف، ويمكن إرجاع العاملة للإيواء.' }] : [])
+          .concat([{ label: 'إنهاء العقد', icon: 'fa-ban', danger: true, sep: true }]);
+      }
     },
     {
       id: 'visits', tab: 'الزيارات', title: 'الزيارات بالساعة', one: 'الزيارة', dept: 'التأجير', icon: 'fa-clock', total: 58,
@@ -469,9 +476,9 @@ document.addEventListener('DOMContentLoaded', function () {
         { key: 'client', label: 'العميل', render: function (r) { return R.two(r.client, r.phone, { subNum: true }); } },
         { key: 'shelter', label: 'المقر', render: function (r) { return esc(r.shelter); } },
         { key: 'days', label: 'مدة الإيواء', sort: 'days', render: function (r) { return R.two(R.days(r.days), 'منذ ' + r.since, { mainHtml: r.days > 30 && r.status !== 'out' ? '<span class="as-late">' + R.days(r.days) + '</span>' : '' }); } },
-        { key: 'src', label: 'الاستلام', render: function (r) { return esc(r.src); } },
+        { key: 'src', label: 'الاستلام', hidden: true, render: function (r) { return esc(r.src); } },
         { key: 'warranty', label: 'الضمان', render: function (r) { return r.warranty ? R.badge('باقي ' + R.days(r.warrantyLeft), 'success') : R.badge('منتهي', 'neutral'); } },
-        { key: 'wants', label: 'ترغب بالعمل', render: function (r) { return r.wants ? '<span class="as-yes"><i class="fa-solid fa-check"></i>نعم</span>' : '<span class="as-no"><i class="fa-solid fa-xmark"></i>لا</span>'; } },
+        { key: 'wants', label: 'ترغب بالعمل', hidden: true, render: function (r) { return r.wants ? '<span class="as-yes"><i class="fa-solid fa-check"></i>نعم</span>' : '<span class="as-no"><i class="fa-solid fa-xmark"></i>لا</span>'; } },
         { key: 'status', label: 'الحالة', render: function (r) { return r.status === 'deport' ? '<div class="as-two"><span>' + sb(SHELTER_ST, r.status) + '</span>' + R.bar(r.deport, 100, 'danger', '<span class="as-num">' + r.deport + '%</span>') + '</div>' : sb(SHELTER_ST, r.status); } }
       ],
       drawerTitle: function (r) { return esc(r.maid) + ' ' + sb(SHELTER_ST, r.status); },

@@ -1,7 +1,7 @@
 /*
  * أسس الإنجاز — admin shell behaviour + small SVG charts. No dependencies.
- * Sidebar: rail of departments, «فلترة القائمة» across every department, mobile drawer.
- * Top bar: the records search («/» focuses it; Enter searches the records).
+ * Sidebar: rail of departments, «فلترة القائمة» across every department, «المفضلة», sections that fold, mobile drawer.
+ * Top bar: the search («/» focuses it), full screen. With asuss's quick search on the page (quick-search.js) the search is its own.
  * Dropdowns: [data-as-dd] toggles its parent .as-dd.
  * Charts: AsUI.columns(el, opts) and AsUI.table(...) used by dashboard and reports.
  * Port to asuss as public/admin/custom/asuss-ui.js.
@@ -38,6 +38,10 @@
         var KEY = 'as-panel-collapsed';
         try { if (localStorage.getItem(KEY) === '1' && window.innerWidth >= 1024) body.classList.add('as-collapsed'); } catch (e) {}
 
+        function reveal(link) {   // bring the open page into view; measured on screen, since each row is its own offset parent
+            var a = link.getBoundingClientRect(), n = nav.getBoundingClientRect();
+            if (a.top < n.top || a.bottom > n.bottom - 24) nav.scrollTop += a.top - n.top - nav.clientHeight / 2;
+        }
         function showDept(dept) {
             document.querySelectorAll('.as-rail__btn[data-dept]').forEach(function (b) {
                 var on = b.dataset.dept === dept;
@@ -52,14 +56,20 @@
         // screens that switch content in place (records.html#…) mark their link here: first href found wins
         AsUI.setActiveNav = function (hrefs) {
             var link = null;
-            hrefs.some(function (h) { return (link = nav.querySelector('.as-nav__link[href="' + h + '"]')); });
+            hrefs.some(function (h) { return (link = nav.querySelector('.as-pane .as-nav__link[href="' + h + '"]')); });
             nav.querySelectorAll('.as-nav__link.is-active').forEach(function (a) { a.classList.remove('is-active'); a.removeAttribute('aria-current'); });
-            if (!link) return;
+            if (!link) {   // no link for the whole list (only for its statuses): open its department at least
+                var near = nav.querySelector('.as-pane .as-nav__link[href^="' + hrefs[hrefs.length - 1] + '/"]');
+                if (near) showDept(near.closest('.as-pane').dataset.dept);
+                return;
+            }
             link.classList.add('is-active');
             link.setAttribute('aria-current', 'page');
+            openGroup(link.closest('.as-nav__group'));
+            renderFavs();
             var pane = link.closest('.as-pane');
             if (pane && pane.hidden) showDept(pane.dataset.dept);
-            if (link.offsetTop > nav.scrollTop + nav.clientHeight - 60 || link.offsetTop < nav.scrollTop) nav.scrollTop = link.offsetTop - nav.clientHeight / 2;
+            reveal(link);
         };
         document.addEventListener('click', function (e) {
             var b = e.target.closest('.as-rail__btn[data-dept]');
@@ -77,9 +87,14 @@
             window.dispatchEvent(new Event('resize'));   // charts redraw at the new width
         }
 
+        // the Enter hint is added to the first match while filtering; kept in every link it ends up in the link's name
+        // (quick-search.js reads the page names from these links)
+        nav.querySelectorAll('.as-nav__ent').forEach(function (k) { k.remove(); });
+        var renderFavs = initFavs(nav), openGroup = initGroups(nav);
+
         // keep the active page in view
-        var active = nav.querySelector('.as-nav__link.is-active');
-        if (active && active.offsetTop > nav.clientHeight - 60) nav.scrollTop = active.offsetTop - nav.clientHeight / 2;
+        var active = nav.querySelector('.as-pane .as-nav__link.is-active');
+        if (active) reveal(active);
 
         // «فلترة القائمة»: searches every link of every department; results gather under their department
         var input = document.getElementById('as-nav-search');
@@ -87,15 +102,18 @@
         var empty = nav.querySelector('.as-nav__empty');
         var meta = sb.querySelector('.as-panel__meta');
         if (!input) return;
-        var items = [].slice.call(nav.querySelectorAll('.as-nav__item'));
+        var items = [].slice.call(nav.querySelectorAll('.as-pane .as-nav__item'));
         items.forEach(function (li) { var t = li.querySelector('.as-nav__text'); t.dataset.label = t.textContent; });
 
+        function unFirst() {
+            nav.querySelectorAll('.is-first').forEach(function (n) { n.classList.remove('is-first'); var k = n.querySelector('.as-nav__ent'); if (k) k.remove(); });
+        }
         function clear() {
             input.value = '';
             sb.classList.remove('is-filtering', 'is-empty');
             nav.classList.remove('is-filtering');
             nav.querySelectorAll('.is-hidden').forEach(function (n) { n.classList.remove('is-hidden'); });
-            nav.querySelectorAll('.is-first').forEach(function (n) { n.classList.remove('is-first'); });
+            unFirst();
             items.forEach(function (li) { var t = li.querySelector('.as-nav__text'); t.textContent = t.dataset.label; });
             if (meta) meta.textContent = '';
         }
@@ -104,7 +122,7 @@
             if (!q) { clear(); return; }
             sb.classList.add('is-filtering');
             nav.classList.add('is-filtering');
-            nav.querySelectorAll('.is-first').forEach(function (n) { n.classList.remove('is-first'); });
+            unFirst();
             var hits = 0, depts = 0, first = null;
             items.forEach(function (li) {
                 var t = li.querySelector('.as-nav__text'), label = t.dataset.label, f = fold(label), i = f.s.indexOf(q);
@@ -125,7 +143,7 @@
                 p.classList.toggle('is-hidden', !on);
                 if (on) depts++;
             });
-            if (first) first.classList.add('is-first');
+            if (first) { first.classList.add('is-first'); first.insertAdjacentHTML('beforeend', '<kbd class="as-nav__ent" aria-hidden="true">Enter ↵</kbd>'); }
             sb.classList.toggle('is-empty', !hits);
             if (meta) meta.textContent = hits ? counted(hits, 'رابط واحد', 'رابطان', 'روابط', 'رابطًا') + ' في ' + counted(depts, 'قسم واحد', 'قسمين', 'أقسام', 'قسمًا') : '';
             if (!hits && empty) {
@@ -149,6 +167,89 @@
                 searchRecords(term);
             }
         });
+    }
+
+    function store(key, val) {
+        try { if (val === undefined) return JSON.parse(localStorage.getItem(key)) || []; localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+        return [];
+    }
+
+    /* «المفضلة»: a star on every link keeps it at the top of the panel, whatever the open department.
+       Saved in the browser by address. A link the person no longer has in the menu is simply not shown. */
+    function initFavs(nav) {
+        var KEY = 'as-nav-favs', box = document.createElement('div');
+        box.className = 'as-favs';
+        nav.insertBefore(box, nav.firstChild);
+        function find(href) { return [].slice.call(nav.querySelectorAll('.as-pane .as-nav__link')).filter(function (a) { return a.getAttribute('href') === href; })[0]; }
+        function star(on, label) {
+            var t = (on ? 'إزالة من المفضلة: ' : 'إضافة للمفضلة: ') + label;
+            return '<button class="as-nav__star" type="button" aria-pressed="' + on + '" aria-label="' + esc(t) + '" title="' + (on ? 'إزالة من المفضلة' : 'إضافة للمفضلة') + '"><i class="fa-' + (on ? 'solid' : 'regular') + ' fa-star" aria-hidden="true"></i></button>';
+        }
+        function name(a) { var t = a.querySelector('.as-nav__text'); return t.dataset.label || t.textContent; }
+        function render() {
+            var favs = store(KEY);
+            nav.querySelectorAll('.as-pane .as-nav__item').forEach(function (li) {
+                var a = li.querySelector('.as-nav__link'), href = a.getAttribute('href'), b = li.querySelector('.as-nav__star');
+                if (!href || href === '#') return;
+                if (b) b.remove();
+                li.insertAdjacentHTML('beforeend', star(favs.indexOf(href) >= 0, name(a)));
+            });
+            var links = favs.map(find).filter(Boolean);
+            box.hidden = !links.length;
+            box.innerHTML = '<p class="as-favs__h"><i class="fa-solid fa-star" aria-hidden="true"></i>المفضلة</p><ul></ul>';
+            links.forEach(function (a) {
+                var li = document.createElement('li'), c = a.cloneNode(true);
+                li.className = 'as-nav__item';
+                c.classList.remove('is-first');
+                c.querySelector('.as-nav__text').textContent = name(a);
+                li.appendChild(c);
+                li.insertAdjacentHTML('beforeend', star(true, name(a)));
+                box.lastChild.appendChild(li);
+            });
+        }
+        nav.addEventListener('click', function (e) {
+            var b = e.target.closest('.as-nav__star');
+            if (!b) return;
+            var inBox = box.contains(b), href = b.closest('.as-nav__item').querySelector('.as-nav__link').getAttribute('href');
+            var favs = store(KEY), i = favs.indexOf(href);
+            if (i >= 0) favs.splice(i, 1); else favs.push(href);
+            store(KEY, favs);
+            render();
+            var a = find(href), again = a && a.closest('.as-nav__item').querySelector('.as-nav__star');   // the button was redrawn: keep the keyboard where it was
+            if (again && !inBox) again.focus();
+            AsUI.toast(i >= 0 ? 'أُزيلت الصفحة من المفضلة.' : 'أُضيفت الصفحة إلى المفضلة.');
+        });
+        render();
+        return render;
+    }
+
+    /* Sections fold from their heading; what is folded is remembered. The section of the open page always starts open. */
+    function initGroups(nav) {
+        var KEY = 'as-nav-folded';
+        function set(g, open) {
+            g.classList.toggle('is-folded', !open);
+            g.querySelector('.as-nav__label').setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        var folded = store(KEY);
+        nav.querySelectorAll('.as-pane .as-nav__group').forEach(function (g) {
+            var p = g.querySelector('.as-nav__label');
+            if (!p) return;
+            var b = document.createElement('button');
+            b.type = 'button'; b.className = p.className;
+            b.innerHTML = '<span>' + esc(p.textContent) + '</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i>';
+            p.replaceWith(b);
+            g.dataset.key = g.closest('.as-pane').dataset.dept + '/' + b.textContent;
+            set(g, folded.indexOf(g.dataset.key) < 0 || !!g.querySelector('.is-active'));
+        });
+        nav.addEventListener('click', function (e) {
+            var b = e.target.closest('button.as-nav__label');
+            if (!b) return;
+            var g = b.parentElement, open = g.classList.contains('is-folded'), list = store(KEY).filter(function (k) { return k !== g.dataset.key; });
+            set(g, open);
+            if (!open) list.push(g.dataset.key);
+            store(KEY, list);
+        });
+        return function (g) { if (g && g.classList.contains('is-folded')) set(g, true); };
     }
 
     /* Arabic-aware matching: hamza forms, ta marbuta, alef maqsura, tashkeel and tatweel are ignored.
@@ -200,6 +301,7 @@
         });
         document.addEventListener('keydown', function (e) {
             var tag = (e.target.tagName || '').toLowerCase();
+            if (document.querySelector('.ck-qs-input')) return;   // quick-search.js answers «/» and Ctrl K itself
             if (e.key !== '/' || e.ctrlKey || e.metaKey || tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable) return;
             var q = document.querySelector('[data-rec-q]') || top;
             if (!q || !q.offsetParent) q = top;
@@ -218,6 +320,22 @@
             if (e.target.closest('[data-as-close-nav]') || e.target.classList.contains('as-overlay')) document.body.classList.remove('as-open-nav');
         });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') document.body.classList.remove('as-open-nav'); });
+    }
+
+    /* ---------- full screen ---------- */
+    function initFullscreen() {
+        var b = document.querySelector('[data-as-fullscreen]');
+        if (!b) return;
+        if (!document.fullscreenEnabled) { b.hidden = true; return; }
+        b.addEventListener('click', function () {
+            if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen();
+        });
+        document.addEventListener('fullscreenchange', function () {
+            var on = !!document.fullscreenElement;
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            b.title = on ? 'إنهاء ملء الشاشة' : 'ملء الشاشة';
+            b.querySelector('i').className = 'fa-solid ' + (on ? 'fa-compress' : 'fa-expand');
+        });
     }
 
     /* ---------- dropdowns ---------- */
@@ -386,7 +504,7 @@
     };
 
     ready(function () {
-        initSidebar(); initRecordsSearch(); initDrawer(); initDropdowns(); initStubs(); initChartToggles();
+        initSidebar(); initRecordsSearch(); initDrawer(); initFullscreen(); initDropdowns(); initStubs(); initChartToggles();
         var y = document.querySelectorAll('[data-as-year]');
         y.forEach(function (n) { n.textContent = new Date().getFullYear(); });
     });

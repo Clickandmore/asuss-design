@@ -125,17 +125,20 @@
             });
         },
         rent: function (r) {
-            var st = deal(r, { sent: 3, signed: 2, delivered: 2, trial: 5, active: 7, ended: 2, transferred: 1 });
+            var waiting = 0;
+            var st = deal(r, { sent: 3, signed: 2, delivered: 2, trial: 4, active: 6, frozen: 2, ended: 2, transferred: 1 });
             return st.map(function (s, i) {
                 var n = 52 - i, nat = pick(r, NAT), months = pick(r, [1, 3, 6, 12]), age = int(r, 3, 200);
-                var total = months * 30, used = s === 'ended' ? total : s === 'active' || s === 'trial' ? int(r, 1, total - 1) : 0;
+                var total = months * 30, used = s === 'ended' ? total : s === 'active' || s === 'trial' || s === 'frozen' ? int(r, 1, total - 1) : 0;
                 var amount = months * pick(r, [2800, 3200, 3500]), pay = s === 'ended' || s === 'transferred' || r() < .5 ? 'paid' : pick(r, ['partial', 'partial', 'unpaid', 'later', 'transfer']);
                 var c = client(r), m = maid(r), staff = pick(r, STAFF);
+                var ext = s === 'active' && waiting < 3 ? (waiting++, 'awaiting_payment') : s === 'trial' && i % 2 ? 'extended' : 'not_extended';
                 return {
+                    ext: ext, frozenDays: s === 'frozen' ? 4 + i % 9 : 0, frozenWhy: i % 2 ? 'سفر العميل' : 'طلب العميل',
                     id: 'RC-2026-' + String(n).padStart(4, '0'), ref: 'RC-2026-' + String(n).padStart(4, '0'), status: s, created: iso(age), client: c, phone: phone(r),
                     maid: m, nat: nat[1], months: months, total: total, used: used, left: total - used, amount: amount, pay: pay,
                     paidAmount: pay === 'paid' ? amount : pay === 'partial' ? Math.round(amount * .5) : 0, pkg: 'باقة ' + nat[1],
-                    _d: iso(age), _f: { nat: nat[0], pay: pay, months: String(months), staff: staff[0] }, _flags: { ending: (s === 'active' || s === 'trial') && total - used <= 7 },
+                    _d: iso(age), _f: { nat: nat[0], pay: pay, months: String(months), staff: staff[0], ext: ext }, _flags: { ending: (s === 'active' || s === 'trial') && total - used <= 7 },
                     _q: [n, c, m, nat[1]].join(' '), _s: { id: n, created: -age, left: s === 'ended' ? 9999 : total - used, amount: amount }
                 };
             });
