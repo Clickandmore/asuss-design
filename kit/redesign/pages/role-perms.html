@@ -1,0 +1,123 @@
+<!-- صلاحيات دور: كل صلاحيات asuss في صفحة واحدة (نفس أقسام ومجموعات شاشة الصلاحيات القديمة وترتيبها).
+     في asuss: الأقسام والمجموعات والأسماء من PermissionsController@setPerms كما هي، والحفظ perms[] + role_id على نفس المسار. -->
+<div class="as-pagehead">
+  <div>
+    <a class="as-back" href="roles.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>الأدوار والصلاحيات</a>
+    <h2>صلاحيات: خدمة عملاء</h2>
+    <p>حدّد ما يستطيع أصحاب هذا الدور فعله. التغيير يسري على التصميمين فورًا.</p>
+  </div>
+</div>
+
+<form class="as-perm" data-perm-form novalidate>
+  <aside class="as-card as-perm__roles" aria-label="الأدوار">
+    <header class="as-card__head"><div><h3>الأدوار</h3><p>اختر دورًا آخر لتعديل صلاحياته.</p></div></header>
+    <nav class="as-perm__rlist">
+      <a href="role-perms.html"><span>مدير النظام</span><span class="as-num">412</span></a>
+      <a href="role-perms.html" aria-current="page"><span>خدمة عملاء<small>الدور الحالي</small></span><span class="as-num">63</span></a>
+      <a href="role-perms.html"><span>مشرف خدمة العملاء</span><span class="as-num">97</span></a>
+      <a href="role-perms.html"><span>موظف تأجير</span><span class="as-num">48</span></a>
+      <a href="role-perms.html"><span>محاسب</span><span class="as-num">71</span></a>
+      <a href="role-perms.html"><span>اطلاع على التقارير</span><span class="as-num">12</span></a>
+    </nav>
+  </aside>
+
+  <div class="as-perm__main">
+    <section class="as-card as-perm__head">
+      <div class="as-perm__bar">
+        <label class="as-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" placeholder="ابحث باسم الصلاحية أو الوصف أو الكود" aria-label="بحث في الصلاحيات" data-perm-q></label>
+        <div class="as-perm__tools">
+          <button type="button" class="as-btn as-btn--ghost as-btn--sm" data-perm-open><i class="fa-regular fa-folder-open"></i>فتح الكل</button>
+          <button type="button" class="as-btn as-btn--ghost as-btn--sm" data-perm-close><i class="fa-regular fa-folder"></i>طي الكل</button>
+          <button type="button" class="as-btn as-btn--secondary as-btn--sm" data-perm-all><i class="fa-regular fa-square-check"></i>تحديد الكل</button>
+          <button type="button" class="as-btn as-btn--secondary as-btn--sm" data-perm-none><i class="fa-regular fa-square"></i>إلغاء الكل</button>
+        </div>
+      </div>
+      <div class="as-perm__stats">
+        <div><span>المحدد حاليًا</span><strong class="as-num" data-perm-n>0</strong></div>
+        <div><span>إجمالي الصلاحيات</span><strong class="as-num" data-perm-total>0</strong></div>
+        <div><span>الأقسام / المجموعات</span><strong class="as-num">3 / 6</strong></div>
+        <div class="as-perm__pbar"><div class="as-pbar as-pbar--success"><span class="as-pbar__track"><span data-perm-pbar style="width:0"></span></span></div></div>
+      </div>
+      <nav class="as-perm__jump" aria-label="الأقسام">
+        <a href="#ps-clients">إدارة العملاء</a><a href="#ps-orders">الطلبات</a><a href="#ps-users">إدارة المستخدمين</a>
+      </nav>
+    </section>
+
+    <p class="as-rempty as-perm-empty" data-perm-empty hidden>لا توجد صلاحيات مطابقة للبحث الحالي.</p>
+
+    <details class="as-card as-perm__sec" id="ps-clients" open>
+      <summary><span><strong>إدارة العملاء</strong><small>2 مجموعات · 7 صلاحيات</small></span><span class="as-badge as-badge--info" data-sec-n>0 محددة</span></summary>
+      <div class="as-perm__grp" data-grp>
+        <div class="as-perm__ghead"><div><strong>العملاء</strong><small><span data-grp-n>0</span>/5</small></div><button type="button" class="as-btn as-btn--ghost as-btn--sm" data-grp-toggle>اختيار المجموعة</button></div>
+        <div class="as-perm__grid">
+          <label class="as-perm__item" title="عرض قائمة العملاء"><input type="checkbox" class="as-cb" name="perms[]" value="clients_view" checked><span><strong>العملاء</strong><small>عرض</small></span></label>
+          <label class="as-perm__item" title="إضافة عميل"><input type="checkbox" class="as-cb" name="perms[]" value="clients_create" checked><span><strong>العملاء</strong><small>إضافة</small></span></label>
+          <label class="as-perm__item" title="تعديل بيانات عميل"><input type="checkbox" class="as-cb" name="perms[]" value="clients_edit" checked><span><strong>العملاء</strong><small>تعديل</small></span></label>
+          <label class="as-perm__item" title="حذف عميل"><input type="checkbox" class="as-cb" name="perms[]" value="clients_delete"><span><strong>العملاء</strong><small>حذف</small></span></label>
+          <label class="as-perm__item" title="حظر عميل"><input type="checkbox" class="as-cb" name="perms[]" value="clients_block"><span><strong>حظر العملاء</strong><small>إدارة</small></span></label>
+        </div>
+      </div>
+      <div class="as-perm__grp" data-grp>
+        <div class="as-perm__ghead"><div><strong>تصدير العملاء</strong><small><span data-grp-n>0</span>/2</small></div><button type="button" class="as-btn as-btn--ghost as-btn--sm" data-grp-toggle>اختيار المجموعة</button></div>
+        <div class="as-perm__grid">
+          <label class="as-perm__item"><input type="checkbox" class="as-cb" name="perms[]" value="clients_export_excel"><span><strong>العملاء</strong><small>تصدير Excel</small></span></label>
+          <label class="as-perm__item"><input type="checkbox" class="as-cb" name="perms[]" value="clients_export_pdf"><span><strong>العملاء</strong><small>تصدير PDF</small></span></label>
+        </div>
+      </div>
+    </details>
+
+    <details class="as-card as-perm__sec" id="ps-orders" open>
+      <summary><span><strong>الطلبات</strong><small>2 مجموعات · 6 صلاحيات</small></span><span class="as-badge as-badge--info" data-sec-n>0 محددة</span></summary>
+      <div class="as-perm__grp" data-grp>
+        <div class="as-perm__ghead"><div><strong>طلبات الاستقدام</strong><small><span data-grp-n>0</span>/4</small></div><button type="button" class="as-btn as-btn--ghost as-btn--sm" data-grp-toggle>اختيار المجموعة</button></div>
+        <div class="as-perm__grid">
+          <label class="as-perm__item"><input type="checkbox" class="as-cb" name="perms[]" value="orders_view" checked><span><strong>الطلبات</strong><small>عرض</small></span></label>
+          <label class="as-perm__item"><input type="checkbox" class="as-cb" name="perms[]" value="orders_edit" checked><span><strong>الطلبات</strong><small>تعديل</small></span></label>
+          <label class="as-perm__item"><input type="checkbox" class="as-cb" name="perms[]" value="orders_assign"><span><strong>تحويل الطلب لموظف</strong><small>إدارة</small></span></label>
+          <label class="as-perm__item"><input type="checkbox" class="as-cb" name="perms[]" value="orders_delete"><span><strong>الطلبات</strong><small>حذف</small></span></label>
+        </div>
+      </div>
+      <div class="as-perm__grp" data-grp>
+        <div class="as-perm__ghead"><div><strong>الطلبات غير المكتملة</strong><small><span data-grp-n>0</span>/2</small></div><button type="button" class="as-btn as-btn--ghost as-btn--sm" data-grp-toggle>اختيار المجموعة</button></div>
+        <div class="as-perm__grid">
+          <label class="as-perm__item"><input type="checkbox" class="as-cb" name="perms[]" value="return_requests_view" checked><span><strong>الاسترجاع</strong><small>عرض</small></span></label>
+          <label class="as-perm__item"><input type="checkbox" class="as-cb" name="perms[]" value="return_requests_manage"><span><strong>الاسترجاع</strong><small>إدارة</small></span></label>
+        </div>
+      </div>
+    </details>
+
+    <details class="as-card as-perm__sec" id="ps-users">
+      <summary><span><strong>إدارة المستخدمين</strong><small>2 مجموعات · 7 صلاحيات</small></span><span class="as-badge as-badge--info" data-sec-n>0 محددة</span></summary>
+      <div class="as-perm__grp" data-grp>
+        <div class="as-perm__ghead"><div><strong>المستخدمون</strong><small><span data-grp-n>0</span>/5</small></div><button type="button" class="as-btn as-btn--ghost as-btn--sm" data-grp-toggle>اختيار المجموعة</button></div>
+        <div class="as-perm__grid">
+          <label class="as-perm__item"><input type="checkbox" class="as-cb" name="perms[]" value="admins_view"><span><strong>المستخدمون</strong><small>عرض</small></span></label>
+          <label class="as-perm__item"><input type="checkbox" class="as-cb" name="perms[]" value="admins_create"><span><strong>المستخدمون</strong><small>إضافة</small></span></label>
+          <label class="as-perm__item"><input type="checkbox" class="as-cb" name="perms[]" value="admins_edit"><span><strong>المستخدمون</strong><small>تعديل</small></span></label>
+          <label class="as-perm__item"><input type="checkbox" class="as-cb" name="perms[]" value="admins_reset_password"><span><strong>تغيير كلمة المرور</strong><small>إدارة</small></span></label>
+          <label class="as-perm__item"><input type="checkbox" class="as-cb" name="perms[]" value="admins_impersonate"><span><strong>الدخول بحساب موظف</strong><small>إدارة</small></span></label>
+        </div>
+      </div>
+      <div class="as-perm__grp" data-grp>
+        <div class="as-perm__ghead"><div><strong>الأدوار</strong><small><span data-grp-n>0</span>/2</small></div><button type="button" class="as-btn as-btn--ghost as-btn--sm" data-grp-toggle>اختيار المجموعة</button></div>
+        <div class="as-perm__grid">
+          <label class="as-perm__item"><input type="checkbox" class="as-cb" name="perms[]" value="roles_view"><span><strong>الأدوار</strong><small>عرض</small></span></label>
+          <label class="as-perm__item"><input type="checkbox" class="as-cb" name="perms[]" value="permissions_assign"><span><strong>تعيين الصلاحيات</strong><small>إدارة</small></span></label>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div class="as-formbar">
+    <span class="as-formbar__state" aria-live="polite"><span class="as-num" data-perm-n2>0</span> صلاحية محددة</span>
+    <div class="as-formbar__acts">
+      <a class="as-btn as-btn--ghost" href="roles.html">رجوع</a>
+      <button class="as-btn as-btn--primary" type="submit"><i class="fa-solid fa-check"></i>حفظ الصلاحيات</button>
+    </div>
+  </div>
+</form>
+<!-- scripts -->
+<script src="../assets/admin/custom/asuss-perms.js"></script>
+<script>
+  document.querySelector('[data-perm-form]').addEventListener('submit', function (e) { e.preventDefault(); AsUI.toast('تم الحفظ بنجاح'); });
+</script>

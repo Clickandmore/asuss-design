@@ -1,0 +1,172 @@
+<!-- نموذج (DESIGN.md → «نموذج»): مستخدم جديد أو تعديله. نفس حقول نموذج asuss القديم (admins) وأسمائها.
+     في التعديل فقط: تبويبا «كلمة المرور» و«إعدادات التعميد»، كل واحد نموذج مستقل يحفظ وحده، ويظهر لمن يملك صلاحيته. -->
+<div class="as-pagehead">
+  <div>
+    <a class="as-back" href="records.html#users"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>المستخدمون</a>
+    <h2>تعديل مستخدم</h2>
+    <p>نوع المستخدم يحدد الأدوار المتاحة له. الأدوار الإضافية تجمع صلاحياتها مع الدور الأساسي.</p>
+  </div>
+</div>
+
+<div class="as-tabs as-rtabs" role="tablist" aria-label="أقسام المستخدم" data-as-tabs>
+  <button type="button" role="tab" id="tab-data" aria-controls="p-data" aria-selected="true">البيانات والأدوار</button>
+  <button type="button" role="tab" id="tab-pass" aria-controls="sec-pass" aria-selected="false">كلمة المرور</button>
+  <button type="button" role="tab" id="tab-claims" aria-controls="sec-claims" aria-selected="false">إعدادات التعميد</button>
+</div>
+
+<div class="as-rpanel" role="tabpanel" id="p-data" aria-labelledby="tab-data">
+<form class="as-form" data-as-form data-done="records.html#users" data-saved="تم الحفظ بنجاح." action="#" method="post" novalidate>
+  <div class="as-form__main">
+    <section class="as-fsec" id="sec-acc" aria-labelledby="sec-acc-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">1</span>
+        <div><h3 id="sec-acc-t">الحساب</h3><p>الاسم وبيانات التواصل والدخول.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid">
+          <div class="as-f">
+            <label class="as-f__label" for="u-name">الاسم <span class="as-req" aria-hidden="true">*</span></label>
+            <input class="as-input" id="u-name" name="name" required value="نورة القحطاني">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="u-email">البريد الإلكتروني <span class="as-req" aria-hidden="true">*</span></label>
+            <input class="as-input" id="u-email" name="email" type="email" dir="ltr" required value="user210@example.com">
+            <p class="as-f__hint">يُستخدم للدخول، ولا يتكرر.</p>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="u-phone">الجوال <span class="as-req" aria-hidden="true">*</span></label>
+            <input class="as-input" id="u-phone" name="phone" dir="ltr" inputmode="tel" required value="0551234567">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="u-wa">واتساب</label>
+            <input class="as-input" id="u-wa" name="whatsapp" dir="ltr" inputmode="tel">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="u-sort">الترتيب</label>
+            <input class="as-input" id="u-sort" name="sort" type="number" dir="ltr" value="999">
+            <p class="as-f__hint">ترتيب ظهوره في القوائم والموقع الخارجي.</p>
+          </div>
+          <div class="as-f">
+            <span class="as-f__label">الجنس <span class="as-req" aria-hidden="true">*</span></span>
+            <div class="as-choices as-choices--sm" role="radiogroup" aria-label="الجنس">
+              <label class="as-choice"><input type="radio" name="sex_type" value="0" required><span class="as-choice__txt"><strong>ذكر</strong></span></label>
+              <label class="as-choice"><input type="radio" name="sex_type" value="1" checked><span class="as-choice__txt"><strong>أنثى</strong></span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="as-fsec" id="sec-role" aria-labelledby="sec-role-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">2</span>
+        <div><h3 id="sec-role-t">النوع والأدوار</h3><p>ما يراه المستخدم ويفعله يأتي من أدواره.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid">
+          <div class="as-f">
+            <label class="as-f__label" for="u-type">نوع المستخدم <span class="as-req" aria-hidden="true">*</span></label>
+            <select class="as-select" id="u-type" name="admin_type" required>
+              <option value="">اختر</option><option value="super_admin">الإدارة</option><option value="customer_service" selected>خدمة العملاء</option><option value="rental">التأجير</option><option value="accountant">المحاسبة</option>
+            </select>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="u-role">الدور الأساسي <span class="as-req" aria-hidden="true">*</span></label>
+            <select class="as-select" id="u-role" name="role_id" required>
+              <option value="">اختر</option><option value="5" selected>خدمة عملاء</option><option value="6">مشرف خدمة العملاء</option>
+            </select>
+            <p class="as-f__hint">تظهر أدوار النوع المختار فقط. تُدار من <a class="as-lnk" href="roles.html">الأدوار والصلاحيات</a>.</p>
+          </div>
+          <div class="as-f as-f--full" data-show-if="admin_type=customer_service|rental">
+            <span class="as-f__label">القسم <span class="as-req" aria-hidden="true">*</span></span>
+            <div class="as-chipset">
+              <label class="as-chipopt"><input type="checkbox" data-u-all>الكل</label>
+              <label class="as-chipopt"><input type="checkbox" name="departments[]" value="recruitment" checked>استقدام</label>
+              <label class="as-chipopt"><input type="checkbox" name="departments[]" value="rent">إيجار</label>
+              <label class="as-chipopt"><input type="checkbox" name="departments[]" value="transfer">نقل خدمات</label>
+            </div>
+            <p class="as-f__hint">يحدد أين يظهر الموظف في الموقع الخارجي عند إنشاء طلب.</p>
+          </div>
+          <div class="as-f as-f--full">
+            <span class="as-f__label">أدوار إضافية للصلاحيات</span>
+            <div class="as-chipset">
+              <label class="as-chipopt"><input type="checkbox" name="additional_role_ids[]" value="11" checked>اطلاع على التقارير</label>
+              <label class="as-chipopt"><input type="checkbox" name="additional_role_ids[]" value="8">محاسب</label>
+              <label class="as-chipopt"><input type="checkbox" name="additional_role_ids[]" value="7">موظف تأجير</label>
+              <label class="as-chipopt"><input type="checkbox" name="additional_role_ids[]" value="6">مشرف خدمة العملاء</label>
+            </div>
+            <p class="as-f__hint">تجمع صلاحياتها مع الدور الأساسي دون تغيير نوع الموظف أو ظهوره على الموقع الخارجي.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="as-form__aside">
+    <nav class="as-card as-formnav" data-form-nav aria-label="أقسام النموذج">
+      <div class="as-formnav__state"><span>اكتمال البيانات المطلوبة</span><span class="as-num" data-form-pct>0%</span></div>
+      <div class="as-formnav__bar"><div class="as-pbar as-pbar--success"><span class="as-pbar__track"><span style="width:0"></span></span></div></div>
+      <ol></ol>
+    </nav>
+    <div class="as-card as-sum">
+      <h4>ملخص</h4>
+      <dl>
+        <div><dt>الاسم</dt><dd data-bind="name" data-empty="لم يُكتب بعد"></dd></div>
+        <div><dt>النوع</dt><dd data-bind="admin_type" data-empty="—"></dd></div>
+        <div><dt>الدور</dt><dd data-bind="role_id" data-empty="—"></dd></div>
+      </dl>
+    </div>
+  </aside>
+
+  <div class="as-formbar">
+    <span class="as-formbar__state" data-form-state aria-live="polite"></span>
+    <div class="as-formbar__acts">
+      <a class="as-btn as-btn--ghost" href="records.html#users" data-cancel>إلغاء</a>
+      <button class="as-btn as-btn--primary" type="submit"><i class="fa-solid fa-check"></i>حفظ</button>
+    </div>
+  </div>
+</form>
+</div>
+
+<div class="as-rpanel" role="tabpanel" id="sec-pass" aria-labelledby="tab-pass" hidden>
+  <form class="as-card as-usr-card" data-demo-save="تم تحديث كلمة المرور بنجاح" novalidate>
+    <header class="as-card__head"><div><h3>تغيير كلمة المرور</h3><p>8 خانات على الأقل.</p></div></header>
+    <div class="as-card__body">
+      <div class="as-fgrid">
+        <div class="as-f"><label class="as-f__label" for="p-new">كلمة المرور الجديدة <span class="as-req" aria-hidden="true">*</span></label><input class="as-input" id="p-new" type="password" name="password" minlength="8" autocomplete="new-password" required></div>
+        <div class="as-f"><label class="as-f__label" for="p-conf">تأكيد كلمة المرور <span class="as-req" aria-hidden="true">*</span></label><input class="as-input" id="p-conf" type="password" name="password_confirmation" autocomplete="new-password" required></div>
+      </div>
+      <p class="as-dnote as-dnote--warning"><i class="fa-solid fa-triangle-exclamation"></i> <span>تُنهى جلسة هذا الحساب على أي جهاز، ويحتاج للدخول بكلمة المرور الجديدة.</span></p>
+    </div>
+    <div class="as-card__foot as-rask__acts"><button type="submit" class="as-btn as-btn--primary">تحديث كلمة المرور</button></div>
+  </form>
+</div>
+
+<div class="as-rpanel" role="tabpanel" id="sec-claims" aria-labelledby="tab-claims" hidden>
+  <form class="as-card as-usr-card" data-demo-save="تم تحديث إعدادات التعميد المالي" novalidate>
+    <header class="as-card__head"><div><h3>إعدادات التعميد</h3><p>ما يستطيع فعله في طلبات التعميد المالي لكل نوع.</p></div></header>
+    <div class="as-rscroll">
+      <table class="as-table as-pmx">
+        <thead><tr><th>النوع</th><th>عرض</th><th>منشئ الطلب</th><th>مالك/معتمد</th><th>منفذ/محاسب</th><th>إدارة</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">عهد</th><td><input type="checkbox" class="as-cb" name="permissions[custody][]" value="can_view" aria-label="عهد: عرض" checked></td><td><input type="checkbox" class="as-cb" name="permissions[custody][]" value="can_create" aria-label="عهد: منشئ الطلب" checked></td><td><input type="checkbox" class="as-cb" name="permissions[custody][]" value="can_approve" aria-label="عهد: مالك/معتمد"></td><td><input type="checkbox" class="as-cb" name="permissions[custody][]" value="can_pay" aria-label="عهد: منفذ/محاسب"></td><td><input type="checkbox" class="as-cb" name="permissions[custody][]" value="can_manage" aria-label="عهد: إدارة"></td></tr>
+          <tr><th scope="row">مصروفات</th><td><input type="checkbox" class="as-cb" name="permissions[expense][]" value="can_view" aria-label="مصروفات: عرض" checked></td><td><input type="checkbox" class="as-cb" name="permissions[expense][]" value="can_create" aria-label="مصروفات: منشئ الطلب"></td><td><input type="checkbox" class="as-cb" name="permissions[expense][]" value="can_approve" aria-label="مصروفات: مالك/معتمد"></td><td><input type="checkbox" class="as-cb" name="permissions[expense][]" value="can_pay" aria-label="مصروفات: منفذ/محاسب"></td><td><input type="checkbox" class="as-cb" name="permissions[expense][]" value="can_manage" aria-label="مصروفات: إدارة"></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="as-card__foot as-rask__acts"><button type="submit" class="as-btn as-btn--primary">حفظ إعدادات التعميد</button></div>
+  </form>
+</div>
+<!-- scripts -->
+<script src="../assets/admin/custom/asuss-forms.js"></script>
+<script>
+  (function () {
+    var all = document.querySelector('[data-u-all]'), opts = document.querySelectorAll('input[name="departments[]"]');
+    function sync() { all.checked = Array.prototype.every.call(opts, function (o) { return o.checked; }); all.closest('.as-chipopt').classList.toggle('is-on', all.checked); }
+    all.addEventListener('change', function () { opts.forEach(function (o) { o.checked = all.checked; o.dispatchEvent(new Event('change', { bubbles: true })); }); sync(); });
+    opts.forEach(function (o) { o.addEventListener('change', sync); }); sync();
+    document.querySelectorAll('[data-demo-save]').forEach(function (f) {
+      f.addEventListener('submit', function (e) { e.preventDefault(); if (window.AsUI && AsUI.toast) AsUI.toast(f.dataset.demoSave); });
+    });
+  })();
+</script>

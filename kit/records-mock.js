@@ -344,35 +344,41 @@
             });
         },
         employees: function (r) {
-            var st = deal(r, { active: 33, leave: 4, ended: 2 });
-            var JOBS = [['rec', 'الاستقدام', 'موظفة استقدام'], ['rec', 'الاستقدام', 'مسوّق'], ['rent', 'التأجير', 'منسقة تأجير'], ['ops', 'التشغيل', 'مشرفة إيواء'], ['ops', 'التشغيل', 'سائق'], ['care', 'خدمة العملاء', 'موظفة خدمة عملاء'], ['fin', 'المالية', 'محاسب'], ['admin', 'الإدارة', 'موارد بشرية']];
-            return st.map(function (s, i) {
-                var n = 1039 - i, j = pick(r, JOBS), name = client(r), joined = int(r, 30, 1600);
-                var branch = pick(r, ['الرياض — الرئيسي', 'الرياض — الملقا', 'جدة']), hasUser = j[2] !== 'سائق' && r() < .85;
-                return {
-                    id: 'E-' + n, ref: 'E-' + n, status: s, name: name, job: j[2], dept: j[1], branch: branch, phone: phone(r),
-                    nat: r() < .8 ? 'سعودي' : pick(r, ['مصري', 'سوداني', 'فلبيني', 'هندي']), joined: iso(joined), joinedAgo: joined,
-                    leaveBack: s === 'leave' ? iso(-int(r, 2, 20)) : '', hasUser: hasUser,
-                    _f: { dept: j[0], branch: branch }, _flags: { nouser: !hasUser },
-                    _q: [n, name, j[2], j[1]].join(' '), _s: { id: n, name: name, joined: -joined }
-                };
-            });
+            // asuss «employees»: name, employee number, phone, nationality, job, department, notes; assets from العهد
+            var JOBS = [['موظفة استقدام', 'الاستقدام'], ['مسوّق', 'الاستقدام'], ['منسقة تأجير', 'التأجير'], ['مشرفة إيواء', 'التشغيل'], ['سائق', 'التشغيل'], ['موظفة خدمة عملاء', 'خدمة العملاء'], ['محاسب', 'المالية'], ['موارد بشرية', 'الإدارة']];
+            var out = [];
+            for (var i = 0; i < 39; i++) {
+                var n = 1039 - i, j = pick(r, JOBS), name = client(r), upd = int(r, 0, 300), noNum = r() < .1;
+                out.push({
+                    id: 'E-' + n, ref: noNum ? '' : 'E-' + n, name: name, job: r() < .08 ? '' : j[0], dept: j[1], phone: r() < .1 ? '' : phone(r),
+                    nat: r() < .8 ? 'سعودي' : pick(r, ['مصري', 'سوداني', 'فلبيني', 'هندي']), assets: r() < .3 ? int(r, 1, 3) : 0,
+                    notes: r() < .2 ? 'ينقل لفرع جدة بداية الشهر القادم.' : '', updated: iso(upd),
+                    _f: {}, _flags: {}, _q: [n, name, j[0], j[1]].join(' '), _s: { id: n, name: name, updated: -upd }
+                });
+            }
+            return out;
         },
         users: function (r) {
-            var st = deal(r, { active: 21, disabled: 3 });
-            var ROLES = [['admin', 'مدير النظام'], ['manager', 'مدير فرع'], ['staff', 'موظف'], ['staff', 'موظف'], ['staff', 'موظف'], ['finance', 'المالية'], ['viewer', 'اطلاع فقط']];
-            return st.map(function (s, i) {
-                var n = 224 - i, name = i === 0 ? 'مشرف' : client(r), role = i === 0 ? ROLES[0] : pick(r, ROLES), seen = s === 'disabled' ? int(r, 40, 200) : int(r, 0, 9);
-                var fa = role[0] === 'admin' || r() < .6;
-                var limit = role[0] === 'admin' ? 0 : role[0] === 'manager' ? 20000 : role[0] === 'finance' ? 50000 : role[0] === 'staff' && r() < .3 ? 2000 : -1;
-                return {
-                    id: 'U-' + n, ref: 'U-' + n, status: s, name: name, email: 'user' + n + '@example.com', role: role[1],
-                    dept: pick(r, ['الاستقدام', 'التأجير', 'التشغيل', 'خدمة العملاء', 'المالية', 'الإدارة']), phone: phone(r),
-                    seen: seen, twofa: fa, limit: limit,
-                    _f: { role: role[0] }, _flags: { nofa: !fa },
-                    _q: [n, name, role[1]].join(' '), _s: { id: n, name: name, seen: seen }
-                };
-            });
+            var TYPES = { super_admin: 'الإدارة', customer_service: 'خدمة العملاء', rental: 'التأجير', accountant: 'المحاسبة', hospital: 'مستشفى', flight: 'شركة طيران' };
+            var ROLES = [['1', 'مدير النظام', 'super_admin'], ['5', 'خدمة عملاء', 'customer_service'], ['5', 'خدمة عملاء', 'customer_service'], ['6', 'مشرف خدمة العملاء', 'customer_service'], ['7', 'موظف تأجير', 'rental'], ['8', 'محاسب', 'accountant'], ['9', 'مستشفى', 'hospital'], ['10', 'حجز الطيران', 'flight']];
+            var DEPTS = ['استقدام', 'إيجار', 'نقل خدمات'];
+            var out = [];
+            for (var i = 0; i < 24; i++) {
+                var n = 224 - i, name = i === 0 ? 'مشرف' : client(r), role = i === 0 ? ROLES[0] : pick(r, ROLES), norole = i === 7 || i === 16;
+                var type = role[2], cat = type === 'hospital' ? 'hospital' : type === 'flight' ? 'flight' : 'staff';
+                var depts = type === 'customer_service' || type === 'rental' ? (r() < .4 ? [] : DEPTS.filter(function () { return r() < .5; }).slice(0, 2)) : null;
+                if (depts && depts.length === 0 && r() < .5) depts = [DEPTS[0]];
+                var claims = type === 'accountant' ? [['عهد', 'عرض، منفذ/محاسب'], ['مصروفات', 'عرض، منفذ/محاسب']] : type === 'super_admin' ? [['عهد', 'عرض، مالك/معتمد'], ['مصروفات', 'عرض، مالك/معتمد، إدارة']] : r() < .2 ? [['عهد', 'عرض، منشئ الطلب']] : [];
+                var suspended = i === 11 || i === 19 ? '2026-12-1' + (i % 9) + ' 10:30' : '';
+                var st = suspended ? 'suspended' : norole ? 'norole' : cat;
+                out.push({
+                    id: 'U-' + n, status: st, name: name, email: 'user' + n + '@example.com', phone: phone(r), whatsapp: r() < .6 ? phone(r) : '',
+                    type: type, typeName: TYPES[type], role: norole ? '' : role[1], extra: !norole && type === 'customer_service' && r() < .3 ? ['اطلاع على التقارير'] : [],
+                    depts: depts, sex: r() < .45 ? 1 : 0, cat: cat === 'hospital' ? 'مستشفى' : cat === 'flight' ? 'شركة طيران' : 'موظف', claims: claims, suspended: suspended,
+                    _f: { type: type, role: norole ? '' : role[0] }, _flags: {}, _q: [n, name, role[1], 'user' + n].join(' '), _s: { id: n, name: name, sort: i }
+                });
+            }
+            return out;
         },
         reservations: function (r) {
             // CVHub reservations: 48 h by default («مدة الحجز» in settings); 5 end within 6 h, 2 ran out and wait for release

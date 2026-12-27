@@ -145,14 +145,14 @@
     "employees": {
       "route": "/admin/employees",
       "title": "الموظفون",
-      "view": "resources/views/admin/ingaz/employees/index.blade.php",
+      "view": "resources/views/admin/ingaz/employees/index.blade.php → resources/views/admin/ingaz/employees/index.v2.blade.php",
       "group": "الإدارة",
       "sample_rows": false
     },
     "admins": {
       "route": "/dashboard/admins",
       "title": "المستخدمون والصلاحيات",
-      "view": "resources/views/admin/auth/admin/index.blade.php",
+      "view": "resources/views/admin/auth/admin/index.blade.php → resources/views/admin/auth/admin/index.v2.blade.php",
       "group": "الإدارة",
       "sample_rows": false
     },
@@ -391,6 +391,38 @@
       "title": "تعميم للموظف (القراءة والرد)",
       "view": "resources/views/admin/ingaz/circulars/my/show.blade.php",
       "group": "التعاميم",
+      "sample_rows": false,
+      "redesign": true
+    },
+    "employee-create": {
+      "route": "/admin/employees/create",
+      "title": "إضافة موظف / تعديله",
+      "view": "resources/views/admin/ingaz/employees/create.v2.blade.php + edit.v2.blade.php",
+      "group": "الإدارة",
+      "sample_rows": false,
+      "redesign": true
+    },
+    "user-create": {
+      "route": "/dashboard/admins/create",
+      "title": "إضافة مستخدم / تعديله (كلمة المرور والتعميد)",
+      "view": "resources/views/admin/auth/admin/create.v2.blade.php + edit.v2.blade.php",
+      "group": "الإدارة",
+      "sample_rows": false,
+      "redesign": true
+    },
+    "roles": {
+      "route": "/dash/roles",
+      "title": "الأدوار والصلاحيات",
+      "view": "resources/views/admin/permissions/roles/index.v2.blade.php",
+      "group": "الإدارة",
+      "sample_rows": false,
+      "redesign": true
+    },
+    "role-perms": {
+      "route": "/dash/perms/{id}",
+      "title": "صلاحيات دور",
+      "view": "resources/views/admin/permissions/perm_control/control.v2.blade.php",
+      "group": "الإدارة",
       "sample_rows": false,
       "redesign": true
     }

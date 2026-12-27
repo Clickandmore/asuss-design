@@ -168,7 +168,7 @@ DEPTS = [
         ('فريق العمل', [
             ('الموظفون', 'records.html#employees', None, 39),
             ('المستخدمون', 'records.html#users', None, 24),
-            ('صلاحيات الأدوار', 'role-edit.html', 'role-edit', None),
+            ('الأدوار والصلاحيات', 'roles.html', 'roles', None),
             ('سجل النشاط', '#', None, None),
         ]),
         ('الإعدادات', [
@@ -442,7 +442,11 @@ SCREENS = {
     'my-circular': {'title': 'تعميم CIR-00118', 'crumbs': ['الرئيسية', 'تعاميمي', 'CIR-00118'], 'dept': 'home', 'nav': 'records.html#my-circulars'},
     'circular-terms': {'title': 'تصنيفات التعاميم', 'crumbs': ['الرئيسية', 'تصنيفات التعاميم'], 'dept': 'home'},
     'settings': {'title': 'إعدادات النظام', 'crumbs': ['الإدارة', 'إعدادات النظام'], 'dept': 'admin'},
-    'role-edit': {'title': 'صلاحيات الأدوار', 'crumbs': ['الإدارة', 'المستخدمون والصلاحيات', 'صلاحيات الأدوار'], 'dept': 'admin'},
+    'employee-create': {'title': 'إضافة موظف', 'crumbs': ['الإدارة', 'الموظفون', 'إضافة موظف'], 'dept': 'admin', 'nav': 'records.html#employees'},
+    'user-create': {'title': 'تعديل مستخدم', 'crumbs': ['الإدارة', 'المستخدمون', 'تعديل مستخدم'], 'dept': 'admin', 'nav': 'records.html#users'},
+    'roles': {'title': 'الأدوار والصلاحيات', 'crumbs': ['الإدارة', 'الأدوار والصلاحيات'], 'dept': 'admin'},
+    'role-perms': {'title': 'صلاحيات: خدمة عملاء', 'crumbs': ['الإدارة', 'الأدوار والصلاحيات', 'خدمة عملاء'], 'dept': 'admin', 'nav': 'roles.html'},
+    'role-edit': {'title': 'صلاحيات السير والحجوزات', 'crumbs': ['الإدارة', 'الأدوار والصلاحيات', 'السير والحجوزات'], 'dept': 'admin', 'nav': 'roles.html'},
     # بوابة المكتب الخارجي (portal: True → short menu, agency account)
     'portal': {'title': 'سير المكتب', 'crumbs': ['بوابة المكتب', 'سير المكتب'], 'dept': 'portal', 'portal': True},
     'portal-maid-create': {'title': 'سيرة ذاتية جديدة', 'crumbs': ['بوابة المكتب', 'سير المكتب', 'سيرة ذاتية جديدة'], 'dept': 'portal', 'portal': True},

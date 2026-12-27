@@ -223,19 +223,9 @@ document.addEventListener('DOMContentLoaded', function () {
   var VPAY = { paid: ['مدفوعة', 'success'], partial: ['مدفوعة جزئيًا', 'warning'], unpaid: ['غير مدفوعة', 'danger'], refund: ['مستردة', 'neutral'] };
   function hours(n) { return n === 1 ? 'ساعة' : n === 2 ? 'ساعتان' : n <= 10 ? n + ' ساعات' : n + ' ساعة'; }
   /* ---------- الموظفون والمستخدمون ---------- */
-  var EMP_ST = [{ id: 'active', label: 'على رأس العمل', tone: 'success' }, { id: 'leave', label: 'في إجازة', tone: 'warning' }, { id: 'ended', label: 'انتهت خدمته', tone: 'neutral' }];
-  // «السير والحجوزات» (CVHub permissions) by role; in asuss: the role's permissions
-  function cvPerm(r) {
-    var full = r.role === 'مدير النظام', mgr = r.role === 'مدير فرع', staff = r.role === 'موظف', view = r.role === 'اطلاع فقط';
-    var yes = function (b) { return b ? 'نعم' : 'لا'; };
-    return {
-      level: full || mgr ? 'كاملة' : staff ? 'محدودة' : view ? 'عرض فقط' : 'لا يصل',
-      rows: [['عرض السير', full || mgr ? 'كل السير' : staff || view ? 'المتاحة فقط' : 'لا'], ['بيانات التواصل والملاحظات الداخلية', yes(full || mgr)], ['المكتب الخارجي', yes(!r.role.match(/المالية/))],
-        ['إنشاء وتعديل', yes(full || mgr || staff)], ['حذف وأرشفة وإيقاف', yes(full || mgr)], ['وسم وهمية', yes(full)], ['فك الحجز', full || mgr ? 'كل الحجوزات' : staff ? 'حجوزاته فقط' : 'لا'],
-        ['طلبات فك الربط', yes(full || mgr)], ['الإشراف ودمج العملاء', full ? 'الإشراف والدمج' : mgr ? 'الإشراف' : staff ? 'طلب الإشراف' : 'لا']]
-    };
-  }
-  var USER_ST = [{ id: 'active', label: 'مفعّل', tone: 'success' }, { id: 'disabled', label: 'معطّل', tone: 'neutral' }];
+  // asuss: employee_types (نوع المستخدم) and admin-guard roles (each role belongs to one type)
+  var USER_TYPES = [['super_admin', 'الإدارة'], ['customer_service', 'خدمة العملاء'], ['rental', 'التأجير'], ['accountant', 'المحاسبة'], ['hospital', 'مستشفى'], ['flight', 'شركة طيران']];
+  var USER_ROLES = [['1', 'مدير النظام', 'super_admin'], ['5', 'خدمة عملاء', 'customer_service'], ['6', 'مشرف خدمة العملاء', 'customer_service'], ['7', 'موظف تأجير', 'rental'], ['8', 'محاسب', 'accountant'], ['9', 'مستشفى', 'hospital'], ['10', 'حجز الطيران', 'flight'], ['11', 'اطلاع على التقارير', 'super_admin']];
   /* ---------- CVHub: الحجوزات، فك الربط، الإلغاءات، التنزيلات، الإشراف، سجل الربط ---------- */
   var RES_ST = [{ id: 'active', label: 'حجز قائم', tone: 'info' }, { id: 'converted', label: 'تحوّل إلى عقد', tone: 'success' }, { id: 'expired', label: 'انتهت مدته', tone: 'neutral' }, { id: 'cancelled', label: 'أُلغي', tone: 'neutral' }];
   var UNLINK_ST = [{ id: 'pending', label: 'معلّق', tone: 'warning' }, { id: 'clarify', label: 'يحتاج توضيح', tone: 'warning' }, { id: 'accepted', label: 'مقبول', tone: 'success' }, { id: 'rejected', label: 'مرفوض', tone: 'neutral' }];
@@ -830,64 +820,66 @@ document.addEventListener('DOMContentLoaded', function () {
     },
     {
       id: 'employees', tab: 'الموظفون', title: 'الموظفون', one: 'الموظف', dept: 'الإدارة', icon: 'fa-id-badge', total: 39,
-      desc: 'فريق العمل في كل الفروع: الوظيفة والإدارة والحالة. حساب الدخول للوحة في «المستخدمون».',
-      searchHint: 'الاسم، الرقم الوظيفي أو الوظيفة',
-      create: { label: 'موظف جديد', route: '/admin/employees/create' },
-      statuses: EMP_ST, sort: ['name', 'asc'],
-      filters: [
-        { key: 'dept', label: 'الإدارة', all: 'كل الإدارات', options: DEPT_OPT },
-        { key: 'branch', label: 'الفرع', all: 'كل الفروع', options: [['الرياض — الرئيسي', 'الرياض — الرئيسي'], ['الرياض — الملقا', 'الرياض — الملقا'], ['جدة', 'جدة']] }
-      ],
-      flags: [{ key: 'nouser', label: 'بدون حساب دخول', icon: 'fa-user-slash' }],
-      bulk: [{ label: 'تصدير المحدد', icon: 'fa-file-excel' }],
+      desc: 'سجل الموظفين المستخدم في أرشيف الخصميات والعهد. حساب الدخول للوحة في «المستخدمون».',
+      searchHint: 'اسم الموظف، رقم الموظف، الجوال، الجنسية، الوظيفة',
+      create: { label: 'إضافة موظف', route: '/admin/employees/create', href: 'employee-create.html' },
+      statuses: [], sort: ['updated', 'desc'],
+      filters: [],
       columns: [
-        { key: 'name', label: 'الموظف', fixed: true, primary: true, sort: 'name', render: function (r) { return R.person(r.name, r.ref, { subNum: true }); } },
-        { key: 'job', label: 'الوظيفة', render: function (r) { return R.two(r.job, r.dept); } },
-        { key: 'branch', label: 'الفرع', render: function (r) { return esc(r.branch); } },
-        { key: 'phone', label: 'الجوال', render: function (r) { return '<span class="as-num">' + esc(r.phone) + '</span>'; } },
-        { key: 'nat', label: 'الجنسية', render: function (r) { return esc(r.nat); } },
-        { key: 'joined', label: 'التعيين', sort: 'joined', render: function (r) { return R.date(r.joined); } },
-        { key: 'status', label: 'الحالة', render: function (r) { return r.status === 'leave' ? R.two('', '', { mainHtml: sb(EMP_ST, r.status), subHtml: 'يعود ' + r.leaveBack }) : sb(EMP_ST, r.status); } }
+        { key: 'name', label: 'الموظف', fixed: true, primary: true, sort: 'name', render: function (r) { return R.person(r.name, r.ref || '—', { subNum: true }); } },
+        { key: 'job', label: 'الوظيفة', render: function (r) { return r.job ? R.two(r.job, r.dept) : R.none(); } },
+        { key: 'phone', label: 'الجوال', render: function (r) { return r.phone ? '<span class="as-num">' + esc(r.phone) + '</span>' : R.none(); } },
+        { key: 'nat', label: 'الجنسية', render: function (r) { return r.nat ? esc(r.nat) : R.none(); } },
+        { key: 'assets', label: 'العهد', num: true, render: function (r) { return r.assets ? R.badge(r.assets + ' عهدة', 'warning') : R.none('لا يوجد'); } },
+        { key: 'updated', label: 'آخر تحديث', sort: 'updated', render: function (r) { return R.date(r.updated); } }
       ],
-      drawerTitle: function (r) { return esc(r.name) + ' ' + sb(EMP_ST, r.status); },
+      drawerTitle: function (r) { return esc(r.name); },
       detail: function (r) {
-        return '<div class="as-dperson as-dperson--hero">' + R.avatar(r.name, 'xl') + R.two(r.name, r.job + ' · ' + r.dept) + '</div>' +
-          R.section('الوظيفة', R.dl([['الرقم الوظيفي', '<span class="as-num">' + esc(r.ref) + '</span>', true], ['الإدارة', r.dept], ['الفرع', r.branch], ['تاريخ التعيين', R.date(r.joined), true]])) +
-          R.section('التواصل', R.dl([['الجوال', '<span class="as-num">' + esc(r.phone) + '</span>', true], ['الجنسية', r.nat]])) +
-          R.section('حساب الدخول', r.hasUser ? R.dl([['الحساب', '<span class="as-ok"><i class="fa-solid fa-check"></i> لديه حساب</span>', true]]) : R.note('<i class="fa-solid fa-user-slash"></i> لا يملك حساب دخول للوحة.', 'neutral'));
+        return '<div class="as-dperson as-dperson--hero">' + R.avatar(r.name, 'xl') + R.two(r.name, (r.job || '') + (r.dept ? ' · ' + r.dept : '')) + '</div>' +
+          R.section('الموظف', R.dl([['رقم الموظف', r.ref ? '<span class="as-num">' + esc(r.ref) + '</span>' : '—', true], ['الوظيفة', r.job || '—'], ['القسم', r.dept || '—'], ['الجوال', r.phone ? '<span class="as-num">' + esc(r.phone) + '</span>' : '—', true], ['الجنسية', r.nat || '—']])) +
+          (r.assets ? R.note('<i class="fa-solid fa-laptop"></i> عليه ' + r.assets + ' عهدة حالية: لا يُحذف قبل إرجاعها أو اعتماد استثناء إخلاء الطرف.', 'warning') : '') +
+          (r.notes ? R.section('ملاحظات', '<p class="as-dsec__p">' + esc(r.notes) + '</p>') : '');
       },
-      actions: function (r) { return [{ label: 'تعديل', icon: 'fa-pen' }].concat(r.hasUser ? [] : [{ label: 'إنشاء حساب دخول', icon: 'fa-user-plus' }]); }
+      actions: function (r) { return [{ label: 'تعديل', icon: 'fa-pen', href: 'employee-create.html' }, { label: 'العهد', icon: 'fa-laptop' }, { label: 'أرشيف الخصميات', icon: 'fa-folder-open' }]; },
+      more: [{ label: 'حذف', icon: 'fa-trash-can', danger: true }]
     },
     {
-      id: 'users', tab: 'المستخدمون', title: 'المستخدمون والصلاحيات', one: 'المستخدم', dept: 'الإدارة', icon: 'fa-user-shield', total: 24,
-      desc: 'من يدخل لوحة التحكم، ودوره، وحد التعميد المالي الذي يعتمده.',
-      searchHint: 'الاسم أو البريد أو الدور',
-      create: { label: 'مستخدم جديد', route: '/admin/admins/create' },
-      statuses: USER_ST, sort: ['seen', 'asc'],
-      filters: [{ key: 'role', label: 'الدور', all: 'كل الأدوار', options: [['admin', 'مدير النظام'], ['manager', 'مدير فرع'], ['staff', 'موظف'], ['finance', 'المالية'], ['viewer', 'اطلاع فقط']] }],
-      flags: [{ key: 'nofa', label: 'بدون تحقق بخطوتين', icon: 'fa-shield-halved' }],
-      bulk: [{ label: 'تعطيل', icon: 'fa-user-lock' }, { label: 'إعادة تعيين كلمة المرور', icon: 'fa-key' }],
-      columns: [
-        { key: 'name', label: 'المستخدم', fixed: true, primary: true, sort: 'name', render: function (r) { return R.person(r.name, r.email); } },
-        { key: 'role', label: 'الدور', render: function (r) { return R.tag(r.role, r.role === 'مدير النظام' ? 'fa-crown' : 'fa-user-shield'); } },
-        { key: 'dept', label: 'الإدارة', render: function (r) { return esc(r.dept); } },
-        { key: 'limit', label: 'حد التعميد', num: true, render: function (r) { return r.limit === 0 ? 'بلا حد' : r.limit < 0 ? R.none('لا يعتمد') : R.money(r.limit); } },
-        { key: 'twofa', label: 'التحقق بخطوتين', render: function (r) { return r.twofa ? '<span class="as-yes"><i class="fa-solid fa-shield-halved"></i> مفعّل</span>' : '<span class="as-no">غير مفعّل</span>'; } },
-        { key: 'seen', label: 'آخر دخول', sort: 'seen', render: function (r) { return esc(R.ago(r.seen)); } },
-        { key: 'status', label: 'الحالة', render: function (r) { return sb(USER_ST, r.status); } },
-        { key: 'phone', label: 'الجوال', hidden: true, render: function (r) { return '<span class="as-num">' + esc(r.phone) + '</span>'; } },
-        { key: 'cvperm', label: 'السير والحجوزات', hidden: true, render: function (r) { return esc(cvPerm(r).level); } }
+      id: 'users', tab: 'المستخدمون', title: 'المستخدمون', one: 'المستخدم', dept: 'الإدارة', icon: 'fa-user-shield', total: 24,
+      desc: 'من يدخل لوحة التحكم: نوعه، ودوره الأساسي وأدواره الإضافية، وأقسامه، وإعدادات التعميد.',
+      searchHint: 'الاسم أو الجوال أو البريد',
+      create: { label: 'إضافة مستخدم', route: '/dashboard/admins/create', href: 'user-create.html' },
+      statuses: [{ id: 'staff', label: 'موظفون', tone: 'info' }, { id: 'hospital', label: 'مستشفيات', tone: 'info' }, { id: 'flight', label: 'شركات طيران', tone: 'info' }, { id: 'norole', label: 'بدون دور', tone: 'warning', more: true }, { id: 'suspended', label: 'موقوفون', tone: 'danger', more: true }],
+      sort: ['sort', 'asc'],
+      filters: [
+        { key: 'type', label: 'نوع المستخدم', all: 'كل أنواع المستخدمين', options: USER_TYPES },
+        { key: 'role', label: 'الدور', all: 'كل الأدوار', options: USER_ROLES.map(function (x) { return [x[0], x[1]]; }) }
       ],
-      drawerTitle: function (r) { return esc(r.name) + ' ' + sb(USER_ST, r.status); },
+      columns: [
+        { key: 'name', label: 'المستخدم', fixed: true, primary: true, sort: 'name', render: function (r) { return R.person(r.name, r.whatsapp || r.email) + (r.suspended ? ' ' + R.badge('موقوف', 'danger') : ''); } },
+        { key: 'type', label: 'نوع المستخدم', render: function (r) { return R.tag(r.typeName); } },
+        { key: 'role', label: 'الدور', render: function (r) { return r.role ? R.two(r.role, r.extra.length ? '+ ' + r.extra.join('، ') : '') : R.badge('بدون دور', 'warning'); } },
+        { key: 'depts', label: 'الأقسام', render: function (r) { return r.depts === null ? R.none() : r.depts.length ? esc(r.depts.join('، ')) : R.tag('الكل'); } },
+        { key: 'phone', label: 'الجوال', render: function (r) { return '<span class="as-num">' + esc(r.phone) + '</span>'; } },
+        { key: 'email', label: 'البريد', hidden: true, render: function (r) { return '<span class="as-num">' + esc(r.email) + '</span>'; } },
+        { key: 'sex', label: 'الجنس', hidden: true, render: function (r) { return r.sex ? 'أنثى' : 'ذكر'; } },
+        { key: 'claims', label: 'إعدادات التعميد', render: function (r) { return r.claims.length ? esc(r.claims.map(function (c) { return c[0]; }).join('، ')) : R.none('لا يوجد'); } }
+      ],
+      drawerTitle: function (r) { return esc(r.name) + ' ' + R.badge(r.cat, 'info'); },
       detail: function (r) {
         return '<div class="as-dperson as-dperson--hero">' + R.avatar(r.name, 'xl') + R.two(r.name, r.email) + '</div>' +
-          (r.twofa ? '' : R.note('<i class="fa-solid fa-shield-halved"></i> التحقق بخطوتين غير مفعّل لهذا الحساب.', 'warning')) +
-          R.section('الصلاحيات', R.dl([['الدور', r.role], ['الإدارة', r.dept], ['حد التعميد', r.limit === 0 ? 'بلا حد' : r.limit < 0 ? 'لا يعتمد تعميدات' : R.money(r.limit), r.limit > 0]])) +
-          R.section('السير والحجوزات', R.dl(cvPerm(r).rows)) +
-          R.section('الدخول', R.dl([['آخر دخول', R.ago(r.seen)], ['الجوال', '<span class="as-num">' + esc(r.phone) + '</span>', true]]));
+          (r.suspended ? R.note('<i class="fa-solid fa-user-lock"></i> الحساب موقوف منذ ' + esc(r.suspended) + ': لا يدخل بأي تصميم حتى يُعاد تفعيله.', 'danger') : '') +
+          (r.role ? '' : R.note('<i class="fa-solid fa-user-slash"></i> بلا دور أساسي: لا يرى إلا ما يُفتح لكل الموظفين.', 'warning')) +
+          R.section('الصلاحيات', R.dl([['نوع المستخدم', r.typeName], ['الدور الأساسي', r.role || '—'], ['أدوار إضافية', r.extra.length ? r.extra.join('، ') : '—'], ['الأقسام', r.depts === null ? '—' : r.depts.length ? r.depts.join('، ') : 'الكل']])) +
+          R.section('إعدادات التعميد', r.claims.length ? R.dl(r.claims) : '<p class="as-dsec__p">لا توجد إعدادات تعميد لهذا المستخدم.</p>') +
+          R.section('التواصل', R.dl([['الجوال', '<span class="as-num">' + esc(r.phone) + '</span>', true], ['واتساب', r.whatsapp ? '<span class="as-num">' + esc(r.whatsapp) + '</span>' : '—', !!r.whatsapp], ['البريد', '<span class="as-num">' + esc(r.email) + '</span>', true], ['الجنس', r.sex ? 'أنثى' : 'ذكر']]));
       },
-      actions: function (r) { return [{ label: 'تعديل الصلاحيات', icon: 'fa-user-shield', href: 'role-edit.html' }, { label: r.status === 'active' ? 'تعطيل' : 'تفعيل', icon: r.status === 'active' ? 'fa-user-lock' : 'fa-user-check' }]; },
-      more: [{ label: 'إعادة تعيين كلمة المرور', icon: 'fa-key' }]
+      actions: function (r) { return [{ label: 'تعديل', icon: 'fa-pen', href: 'user-create.html' }, { label: 'صلاحيات الدور', icon: 'fa-user-shield', href: 'role-perms.html' }]; },
+      // إيقاف الحساب: ميزة التصميم الجديد (صلاحية admins_suspend)؛ الموقوف لا يدخل بأي تصميم. «الدخول بحسابه» لا يظهر لحساب موقوف.
+      more: function (r) {
+        return [{ label: 'تغيير كلمة المرور', icon: 'fa-key', href: 'user-create.html#sec-pass' }, { label: 'إعدادات التعميد', icon: 'fa-sliders', href: 'user-create.html#sec-claims' }]
+          .concat(r.suspended ? [] : [{ label: 'الدخول بحسابه', icon: 'fa-user-secret' }])
+          .concat([r.suspended ? { label: 'إعادة تفعيل الحساب', icon: 'fa-user-check' } : { label: 'إيقاف الحساب', icon: 'fa-user-slash', danger: true }, { label: 'حذف', icon: 'fa-trash-can', danger: true }]);
+      }
     },
 
     /* ================= CVHub: السير الذاتية ================= */

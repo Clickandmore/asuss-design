@@ -18,7 +18,7 @@
 | تقرير «المكاتب الخارجية» / مؤشرات الرئيسية | `reports.html` / `dashboard.html` | `reports/index.blade.php` / `dashboard-new.blade.php` |
 | إعدادات «السير الذاتية والمكاتب» | `settings.html` (القديمة: `settings-legacy.html`) | `ingaz/settings/index.blade.php` + `settings/partials/cvhub.blade.php` |
 | القوائم المرجعية، قوالب السير، أسباب الإلغاء والإيقاف | `records.html#lookups` `#templates` `#reasons` | + `LookupsController` `CvTemplatesController` `ReasonsController` |
-| صلاحيات «السير والحجوزات» | `role-edit.html` + لوحة المستخدم في `#users` | `auth/roles/edit.blade.php` |
+| صلاحيات «السير والحجوزات» | `role-edit.html` (مقترح CVHub؛ صلاحيات أسس كلها في `role-perms.html`) | `auth/roles/edit.blade.php` |
 | بوابة المكتب الخارجي | `portal.html` `portal-maid-create.html` `portal-account.html` | `resources/views/agency/...` بحارس `agency` منفصل |
 | سجل الربط (مرحلة انتقالية) | `records.html#integration` | + `CvHubLinksController` (من `cvhub_record_links` و`cvhub_inbox/outbox`) |
 
