@@ -55,6 +55,14 @@
       "sample_rows": false,
       "redesign": true
     },
+    "recruitment-contract": {
+      "route": "/admin/contractsDetails/{id}",
+      "title": "عقد استقدام (صفحة السجل)",
+      "view": "resources/views/admin/ingaz/RecruitmentContract/details.blade.php  (RecruitmentContractController@details؛ وRecruitmentContract.show لغير ajax)",
+      "group": "العقود",
+      "sample_rows": false,
+      "redesign": true
+    },
     "rent-contracts": {
       "route": "/admin/RentContract",
       "title": "عقود الإيجار",

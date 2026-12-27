@@ -429,6 +429,8 @@ SCREENS = {
     'records': {'title': 'عقود الاستقدام', 'crumbs': ['الاستقدام', 'عقود الاستقدام'], 'dept': 'rec'},
     # add / edit forms (DESIGN.md → «نموذج الإضافة والتعديل»)
     'recruitment-contract-create': {'title': 'عقد استقدام جديد', 'crumbs': ['الاستقدام', 'عقود الاستقدام', 'عقد استقدام جديد'], 'dept': 'rec', 'nav': 'records.html#recruitment'},
+    # one record with many sections (DESIGN.md → «صفحة السجل»)
+    'recruitment-contract': {'title': 'عقد استقدام #1048', 'crumbs': ['الاستقدام', 'عقود الاستقدام', 'عقد #1048'], 'dept': 'rec', 'nav': 'records.html#recruitment'},
     'maid-create': {'title': 'سيرة ذاتية جديدة', 'crumbs': ['الاستقدام', 'السير الذاتية', 'سيرة ذاتية جديدة'], 'dept': 'rec'},
     'client-create': {'title': 'عميل جديد', 'crumbs': ['الاستقدام', 'العملاء', 'عميل جديد'], 'dept': 'rec', 'nav': 'records.html#clients'},
     'agency-create': {'title': 'مكتب خارجي جديد', 'crumbs': ['الاستقدام', 'المكاتب الخارجية', 'مكتب خارجي جديد'], 'dept': 'rec'},

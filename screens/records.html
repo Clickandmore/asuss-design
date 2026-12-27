@@ -693,11 +693,11 @@ document.addEventListener('DOMContentLoaded', function () {
       actions: function (r) {
         var n = nextStage(r.status), out = [];
         if (r.status === 'agencycancel') return [{ label: 'تأكيد الإلغاء', icon: 'fa-ban', reasons: ['قبول فك الربط من المكتب', 'العاملة لن تسافر', 'طلب العميل'] }, { label: 'إبقاء العقد ومراجعته مع المكتب', icon: 'fa-rotate-left' }];
-        if (r.status === 'linkfail') return [{ label: 'إعادة محاولة الاستيراد', icon: 'fa-rotate' }, { label: 'الملف الكامل', icon: 'fa-up-right-from-square' }];
+        if (r.status === 'linkfail') return [{ label: 'إعادة محاولة الاستيراد', icon: 'fa-rotate' }, { label: 'الملف الكامل', icon: 'fa-up-right-from-square', href: 'recruitment-contract.html' }];
         if (r.status === 'linkwait') out.push({ label: 'فتح في CVHub', icon: 'fa-arrow-up-right-from-square' });
         if (r.approval) out.push({ label: 'اعتماد العقد', icon: 'fa-stamp' });
         else if (n) out.push({ label: 'نقل إلى ' + n.label, icon: 'fa-arrow-left' });
-        out.push({ label: 'طباعة العقد', icon: 'fa-print' }, { label: 'الملف الكامل', icon: 'fa-up-right-from-square' });
+        out.push({ label: 'طباعة العقد', icon: 'fa-print' }, { label: 'الملف الكامل', icon: 'fa-up-right-from-square', href: 'recruitment-contract.html' });
         return out;
       },
       more: [{ label: 'تعديل', icon: 'fa-pen' }, { label: 'إلغاء العقد', icon: 'fa-ban', danger: true, sep: true }]

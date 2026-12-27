@@ -357,6 +357,52 @@
         });
     }
 
+    /* ---------- tabs inside a page ([data-as-tabs] › [role=tab][aria-controls]): the open tab follows #<panel id> ---------- */
+    function initTabs() {
+        document.querySelectorAll('[data-as-tabs]').forEach(function (bar) {
+            var tabs = [].slice.call(bar.querySelectorAll('[role="tab"][aria-controls]'));
+            function show(tab, push) {
+                tabs.forEach(function (t) {
+                    var on = t === tab, panel = document.getElementById(t.getAttribute('aria-controls'));
+                    t.setAttribute('aria-selected', on ? 'true' : 'false');
+                    t.tabIndex = on ? 0 : -1;
+                    if (panel) panel.hidden = !on;
+                });
+                if (push) history.replaceState(null, '', '#' + tab.getAttribute('aria-controls'));
+            }
+            bar.addEventListener('click', function (e) { var t = e.target.closest('[role="tab"]'); if (t && tabs.indexOf(t) >= 0) show(t, true); });
+            bar.addEventListener('keydown', function (e) {
+                var i = tabs.indexOf(document.activeElement), rtl = document.documentElement.dir === 'rtl';
+                if (i < 0 || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+                var step = (e.key === 'ArrowLeft') === rtl ? 1 : -1, t = tabs[(i + step + tabs.length) % tabs.length];
+                t.focus(); show(t, true); e.preventDefault();
+            });
+            var fromHash = tabs.filter(function (t) { return '#' + t.getAttribute('aria-controls') === location.hash; })[0];
+            show(fromHash || tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0], false);
+        });
+    }
+
+    /* ---------- an action that needs input: [data-ask-open="x"] opens the short form [data-ask="x"] under the page head ---------- */
+    function initAsk() {
+        document.addEventListener('click', function (e) {
+            var open = e.target.closest('[data-ask-open]'), close = e.target.closest('[data-ask-close]');
+            if (close) { var f0 = close.closest('[data-ask]'); if (f0) f0.hidden = true; return; }
+            if (!open) return;
+            var form = document.querySelector('[data-ask="' + open.dataset.askOpen + '"]');
+            if (!form) return;
+            document.querySelectorAll('[data-ask]').forEach(function (f) { if (f !== form) f.hidden = true; });
+            form.hidden = false;
+            form.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            var first = form.querySelector('input:not([type=hidden]):not([type=checkbox]):not([type=radio]), select, textarea') || form.querySelector('[type=submit]');
+            if (first) first.focus({ preventScroll: true });
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key !== 'Escape') return;
+            var f = document.activeElement && document.activeElement.closest && document.activeElement.closest('[data-ask]');
+            if (f) f.hidden = true;
+        });
+    }
+
     /* ---------- links to screens the kit does not have ---------- */
     function initStubs() {
         document.addEventListener('click', function (e) {
@@ -504,7 +550,7 @@
     };
 
     ready(function () {
-        initSidebar(); initRecordsSearch(); initDrawer(); initFullscreen(); initDropdowns(); initStubs(); initChartToggles();
+        initSidebar(); initRecordsSearch(); initDrawer(); initFullscreen(); initDropdowns(); initTabs(); initAsk(); initStubs(); initChartToggles();
         var y = document.querySelectorAll('[data-as-year]');
         y.forEach(function (n) { n.textContent = new Date().getFullYear(); });
     });
