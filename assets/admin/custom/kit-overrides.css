@@ -595,8 +595,8 @@ a.as-kpi:hover { border-color: var(--as-border); box-shadow: var(--as-shadow-car
 }
 .as-rectab i { font-size: 14px; color: #6b7280; }
 .as-rectab:hover { color: var(--as-ink) !important; background: rgba(255, 255, 255, .55); }
-.as-rectab.is-active { color: var(--as-ink) !important; background: var(--as-surface); box-shadow: 0 1px 2px rgba(16, 24, 40, .08), 0 1px 6px rgba(16, 24, 40, .05); }
-.as-rectab.is-active i { color: var(--as-blue); }
+.as-rectab.is-active, .as-rectab[aria-selected="true"] { color: var(--as-ink) !important; background: var(--as-surface); box-shadow: 0 1px 2px rgba(16, 24, 40, .08), 0 1px 6px rgba(16, 24, 40, .05); }
+.as-rectab.is-active i, .as-rectab[aria-selected="true"] i { color: var(--as-blue); }
 .as-rectab__n { font-size: 13px; font-weight: 600; color: #6b7280; }
 .as-rectab.is-active .as-rectab__n { color: var(--as-brand); }
 .as-rectab__alert {
@@ -2065,3 +2065,32 @@ a.as-kpi:hover { border-color: var(--as-border); box-shadow: var(--as-shadow-sm)
 .as-rtable tr.is-on > td, .as-table tr.is-on > td { background: var(--as-tint); }
 .as-perm__main > *, .as-perm__grp { min-width: 0; }
 .as-grid--split.as-roles { grid-template-columns: minmax(0, 1fr) 340px; } @media (max-width: 1100px) { .as-grid--split.as-roles { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- الإعدادات (UPD-1249): صورة حالية + رفع، روابط، بطاقة إحالة، تبويبات النصوص ---------- */
+.as-setimg { display: flex; align-items: stretch; gap: 12px; }
+.as-setimg__cur { flex: none; display: grid; place-items: center; gap: 4px; width: 96px; min-height: 96px; padding: 8px; font-size: 12px; color: var(--as-muted); background: #f9fafb; border: 1px solid var(--as-line); border-radius: var(--as-radius-lg); text-align: center; }
+.as-setimg__cur img { max-width: 100%; max-height: 72px; object-fit: contain; }
+.as-setimg .as-drop { flex: 1; min-width: 0; }
+.as-setlinks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.as-setcard { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: #f9fafb; border: 1px solid var(--as-line); border-radius: var(--as-radius-lg); }
+.as-setcard > div { flex: 1; min-width: 0; }
+.as-setcard p { margin: 2px 0 0; font-size: 14px; color: var(--as-muted); }
+.as-setcard__icon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; color: var(--as-brand); background: var(--as-tint); border-radius: 10px; }
+.as-settabs { margin-bottom: 16px; }
+@media (max-width: 640px) { .as-setcard { flex-wrap: wrap; } .as-setimg { flex-direction: column; } .as-setimg__cur { width: 100%; } }
+.as-fsec .ck-editor__editable { min-height: 180px; max-height: 420px; overflow-y: auto; }
+.as-fsec .ck.ck-editor { width: 100%; min-width: 0; }
+
+/* قالب السيرة الذاتية (UPD-1249): ألوان القالب، مفاتيح الحقول، المعاينة؛ وأزرار سجل الربط */
+.as-cvtheme { display: flex; flex-wrap: wrap; gap: 8px; }
+.as-cvtheme__opt { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--as-line); border-radius: var(--as-radius-lg); background: var(--as-surface); cursor: pointer; font-weight: 600; }
+.as-cvtheme__opt input { position: absolute; opacity: 0; pointer-events: none; }
+.as-cvtheme__opt:has(input:checked) { border-color: var(--as-brand); box-shadow: 0 0 0 2px var(--as-brand-ring); }
+.as-cvtheme__opt:has(input:focus-visible) { outline: 2px solid var(--as-brand); outline-offset: 2px; }
+.as-cvtheme__sw { width: 30px; height: 18px; border-radius: 6px; }
+.as-cvtoggles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.as-cvtoggles .as-switch { align-items: center; padding: 10px 14px; }
+.as-cvprev__img { display: block; width: 100%; aspect-ratio: 900 / 660; object-fit: contain; background: var(--as-page); border: 1px solid var(--as-line); border-radius: var(--as-radius-lg); margin-bottom: 8px; }
+.as-cvhubacts { display: inline-flex; flex-wrap: nowrap; gap: 6px; justify-content: flex-end; white-space: nowrap; }
+.as-rtable td.as-cvhubtxt { white-space: normal; min-width: 180px; max-width: 300px; }
+@media (max-width: 720px) { .as-cvtoggles { grid-template-columns: 1fr; } }

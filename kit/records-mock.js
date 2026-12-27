@@ -492,44 +492,31 @@
             });
         },
         lookups: function (r) {
+            // asuss: الجنسيات (تظهر في الموقع)، المهن، الباقات (المدة)، الديانات والمهارات (ظاهر)، الدول (مفعّلة)
             var L = {
-                nat: ['الفلبين|Philippines|PH', 'كينيا|Kenya|KE', 'أوغندا|Uganda|UG', 'إثيوبيا|Ethiopia|ET', 'بنغلاديش|Bangladesh|BD', 'سريلانكا|Sri Lanka|LK', 'إندونيسيا|Indonesia|ID', 'الهند|India|IN', 'تنزانيا|Tanzania|TZ'],
-                country: ['السعودية|Saudi Arabia|SA', 'الكويت|Kuwait|KW', 'الإمارات|UAE|AE', 'قطر|Qatar|QA', 'الأردن|Jordan|JO', 'لبنان|Lebanon|LB', 'عُمان|Oman|OM', 'البحرين|Bahrain|BH'],
-                city: ['الرياض|Riyadh|RUH', 'جدة|Jeddah|JED', 'الدمام|Dammam|DMM', 'الخبر|Khobar|', 'مكة المكرمة|Makkah|', 'المدينة المنورة|Madinah|', 'Nairobi|Nairobi|', 'Manila|Manila|'],
-                region: ['الرياض|Riyadh Region|01', 'مكة المكرمة|Makkah Region|02', 'الشرقية|Eastern Region|05', 'المدينة المنورة|Madinah Region|03'],
-                religion: ['مسلمة|Muslim|', 'مسيحية|Christian|', 'أخرى|Other|', 'Islam|Islam|'],
-                marital: ['عزباء|Single|', 'متزوجة|Married|', 'مطلقة|Divorced|', 'أرملة|Widowed|'],
-                skill: ['التنظيف|Cleaning|', 'الطبخ|Cooking|', 'رعاية الأطفال|Baby care|', 'رعاية كبار السن|Elderly care|', 'الكي|Ironing|', 'الغسيل|Laundry|', 'العناية بالحيوانات|Pet care|', 'Babysitting|Babysitting|'],
-                lang: ['العربية|Arabic|ar', 'الإنجليزية|English|en', 'التاغالوغ|Tagalog|tl', 'السواحلية|Swahili|sw', 'الأمهرية|Amharic|am', 'البنغالية|Bengali|bn'],
-                reason: ['انتهت مدة الحجز|Reservation expired|', 'العميل تراجع عن الطلب|Client withdrew|', 'انتهاء صلاحية الجواز|Passport expired|', 'العاملة رفضت السفر|Worker refused travel|', 'رسبت في الفحص الطبي|Failed medical|', 'سيرة مكررة|Duplicate CV|']
+                nat: ['الفلبين|Philippines|PH', 'كينيا|Kenya|KE', 'أوغندا|Uganda|UG', 'إثيوبيا|Ethiopia|ET', 'بنغلاديش|Bangladesh|BD', 'سريلانكا|Sri Lanka|LK', 'الهند|India|IN', 'بوروندي|Burundi|BI'],
+                job: ['عاملة منزلية|Housemaid|', 'سائق خاص|Private driver|', 'مربية|Nanny|'],
+                pkg: ['باقة شهر|One month|30 يوم', 'باقة 3 أشهر|3 months|90 يوم', 'باقة 6 أشهر|6 months|180 يوم', 'باقة سنة|One year|365 يوم'],
+                religion: ['مسلمة|Muslim|', 'مسيحية|Christian|', 'أخرى|Other|'],
+                skill: ['التنظيف|Cleaning|', 'الطبخ|Cooking|', 'رعاية الأطفال|Baby care|', 'رعاية كبار السن|Elderly care|', 'الكي|Ironing|'],
+                country: ['كينيا|Kenya|KE', 'إثيوبيا|Ethiopia|ET', 'الفلبين|Philippines|PH', 'لبنان|Lebanon|LB', 'أوغندا|Uganda|UG']
             };
-            var NAME = { nat: 'الجنسيات', country: 'الدول', city: 'المدن', region: 'المناطق', religion: 'الديانات', marital: 'الحالات الاجتماعية', skill: 'المهارات', lang: 'اللغات', reason: 'الأسباب' };
+            var NAME = { nat: 'الجنسيات', job: 'المهن', pkg: 'الباقات', religion: 'الديانات', skill: 'المهارات', country: 'الدول' };
+            var ON = { nat: ['يظهر في الموقع', 'مخفي من الموقع'], religion: ['ظاهر', 'مخفي'], skill: ['ظاهر', 'مخفي'], country: ['مفعّلة', 'معطّلة'] };
             var out = [], n = 0;
             Object.keys(L).forEach(function (k) {
                 L[k].forEach(function (x) {
-                    var p = x.split('|'), dup = p[0] === 'Islam' || p[0] === 'Babysitting', fresh = p[0] === 'تنزانيا';
-                    var src = dup || fresh || r() < .7 ? 'cvhub' : 'asuss', used = dup ? int(r, 1, 6) : fresh ? 0 : int(r, 0, 900);
-                    var off = p[0] === 'Manila' || p[0] === 'البحرين';
+                    var p = x.split('|'), on = ON[k] ? !(p[0] === 'بوروندي' || p[0] === 'أخرى' || p[0] === 'أوغندا' && k === 'country') : null;
+                    var used = k === 'nat' || k === 'religion' ? int(r, 0, 900) : null;
                     out.push({
-                        id: 'LK-' + (++n), ref: '#' + n, status: off ? 'disabled' : 'active', list: NAME[k], listKey: k, ar: p[0], en: p[1], code: p[2], used: used, src: src,
-                        dup: dup, dupOf: p[0] === 'Islam' ? 'مسلمة' : p[0] === 'Babysitting' ? 'رعاية الأطفال' : '', pricing: fresh,
-                        _f: { list: k, src: src }, _flags: { dup: dup, unused: used === 0 },
-                        _q: [p[0], p[1], p[2], NAME[k]].join(' '), _s: { name: p[0], used: used, id: n }
+                        id: 'LK-' + (++n), ref: '#' + n, status: k, list: NAME[k], ar: p[0], en: p[1], code: p[2], used: used,
+                        on: on, stateLabel: on === null ? '' : ON[k][on ? 0 : 1],
+                        _f: { state: on === null ? '' : on ? 'on' : 'off' }, _flags: {},
+                        _q: [p[0], p[1], p[2], NAME[k]].join(' '), _s: { name: p[0], used: used || 0, id: n }
                     });
                 });
             });
             return out;
-        },
-        templates: function (r) {
-            var T = [['القالب الأساسي', 'كل الجنسيات', 'active', true], ['قالب الفلبين', 'الفلبين', 'active', false], ['قالب أفريقيا', 'كينيا، أوغندا، إثيوبيا', 'active', false], ['قالب آسيا', 'بنغلاديش، سريلانكا، إندونيسيا، الهند', 'draft', false], ['القالب القديم 2025', 'كل الجنسيات', 'disabled', false]];
-            return T.map(function (t, i) {
-                var used = t[2] === 'active' ? int(r, 60, 320) : t[2] === 'draft' ? 0 : int(r, 10, 40), ago = int(r, 2, 200);
-                return {
-                    id: 'T-' + (i + 1), ref: 'T-' + (i + 1), status: t[2], name: t[0], nats: t[1], def: t[3], used: used, updated: iso(ago), updatedAgo: ago,
-                    layout: pick(r, ['صفحة واحدة عمودية', 'صفحة واحدة عمودية', 'صفحتان']), fields: int(r, 14, 22), lang: pick(r, ['عربي وإنجليزي', 'إنجليزي']),
-                    _f: {}, _flags: {}, _q: [t[0], t[1]].join(' '), _s: { name: t[0], used: used }
-                };
-            });
         },
         reasons: function (r) {
             var ACTS = ['release', 'suspend', 'unavailable', 'stalled', 'backout', 'archive'], all = {};
@@ -545,32 +532,27 @@
             });
         },
         integration: function (r) {
-            // «سجل الربط»: one row per CVHub record link or message; never payloads or identity numbers
-            var st = deal(r, { pending: 17, linked: 412, ignored: 36, failed: 5 });
-            var TYPES = [['worker', 'عاملة'], ['worker', 'عاملة'], ['worker', 'عاملة'], ['contract', 'عقد'], ['contract', 'عقد'], ['client', 'عميل'], ['agency', 'مكتب'], ['lookup', 'قائمة مرجعية'], ['inbox', 'رسالة واردة'], ['outbox', 'رسالة صادرة']];
+            // «سجل الربط» كما في أسس: الحالات المنتظرة فقط (CvHubReviewList)، بلا محتوى الرسائل ولا أرقام الهوية
+            var st = deal(r, { contract: 14, worker: 6, client: 3, agency: 1, lookup: 2, booking: 2, outbox: 2, merge: 1 });
+            var TYPE = { contract: 'ربط مساند', worker: 'سيرة', client: 'عميل', agency: 'مكتب خارجي', lookup: 'قائمة مرجعية', booking: 'حجز', outbox: 'تبليغ لم يُرسل إلى CVHub', merge: 'دمج قوائم' };
             var WHY = {
-                worker: [['ambiguous', 'مطابقة ملتبسة'], ['status', 'حالة عاملة غير معروفة'], ['media', 'فشل تنزيل الوسائط'], ['missing', 'مرجع ناقص']],
-                contract: [['local_cancel', 'عقد ملغى محليًا'], ['source_cancel', 'عقد ملغى من المصدر'], ['link_failed', 'فشل ربط مساند في المصدر'], ['identity', 'تعارض هوية']],
-                client: [['identity', 'تعارض هوية'], ['ambiguous', 'مطابقة ملتبسة']],
-                agency: [['missing', 'مرجع ناقص'], ['ambiguous', 'مطابقة ملتبسة']],
-                lookup: [['missing', 'مرجع ناقص'], ['ambiguous', 'مطابقة ملتبسة'], ['merge', 'تعارض عند الدمج']],
-                inbox: [['missing', 'مرجع ناقص'], ['media', 'فشل تنزيل الوسائط']],
-                outbox: [['reason', 'سبب الإلغاء غير محدد'], ['rejected', 'رفضه CVHub'], ['contract_changed', 'تغيّر العقد في المصدر']]
+                contract: [['أُلغي ربط مساند في CVHub', 'راجع عقد أسس، ولو ملغي فعلاً ألغه من شاشة العقود.'], ['رقم مساند مختلف بين النظامين', 'صحح الرقم في النظام الخاطئ ثم أعد المحاولة.'], ['العاملة غير موجودة في أسس', 'راجع سيرة العاملة.'], ['عقد أسس عليه عاملة مختلفة', 'قد تكون سيرة مكررة بجواز مختلف. صحح العاملة أو فكها من العقد ثم أعد المحاولة.']],
+                worker: [['رقم الجواز مسجل لعاملة أخرى', 'راجع رقم الجواز في النظامين.'], ['رقم الجواز على أكثر من سيرة', 'ادمج السير المكررة.'], ['حالة عاملة غير معروفة من CVHub', 'اطلب من الدعم مراجعتها.']],
+                client: [['هوية العميل وجواله لشخصين مختلفين', 'صحح بيانات العميل ثم أعد المحاولة.'], ['أكثر من حساب للعميل', 'أعد المحاولة، فيُختار الحساب الأكمل بيانات.']],
+                agency: [['قيمة من CVHub غير مربوطة بأسس', 'اطلب من الدعم ربط القيمة.']],
+                lookup: [['قيمة من CVHub غير مربوطة بأسس', 'اطلب من الدعم ربط القيمة.']],
+                booking: [['العاملة على عقد آخر نشط في أسس', 'راجع العقد القائم قبل التعاقد.']],
+                outbox: [['إلغاء لم يُرسل: سبب الإلغاء غير محدد', 'اطلب من الدعم تحديد السبب.']],
+                merge: [['دمج في قوائم CVHub', 'لم يُنفذ في أسس. التنفيذ ينقل كل السجلات المرتبطة، ولا يمكن التراجع عنه.']]
             };
-            var EVENTS = ['worker.updated', 'worker.reserved', 'worker.released', 'worker.hidden', 'contract.linked', 'contract.cancelled', 'agency.updated', 'lookup.merged'];
-            return st.map(function (s, i) {
-                var n = 9400 - i, t = pick(r, TYPES), ago = s === 'pending' || s === 'failed' ? int(r, 0, 9) : int(r, 1, 30), ag = agency(r);
-                if (s === 'failed') t = pick(r, [['outbox', 'رسالة صادرة'], ['inbox', 'رسالة واردة']]);
-                var why = s === 'pending' || s === 'failed' ? pick(r, WHY[t[0]]) : ['', ''];
-                var label = t[0] === 'worker' ? 'سيرة ' + ag[1] + '-' + digits(r, 4) : t[0] === 'contract' ? 'عقد CVHub ' + 'C-' + digits(r, 4) : t[0] === 'client' ? 'عميل عقد C-' + digits(r, 4)
-                    : t[0] === 'agency' ? 'مكتب ' + ag[2] : t[0] === 'lookup' ? pick(r, ['مهارة: Babysitting', 'ديانة: Islam', 'مدينة: Mombasa', 'جنسية: Tanzania', 'لغة: Swahili']) : t[0] === 'inbox' ? pick(r, EVENTS) : pick(r, ['إلغاء عقد', 'إرجاع عاملة', 'وصول عاملة']);
-                var local = s === 'linked' ? (t[0] === 'worker' ? 'سيرة #' + int(r, 3000, 4203) : t[0] === 'contract' ? 'عقد #' + int(r, 150, 360) : t[0] === 'client' ? 'عميل #' + int(r, 400, 3804) : t[0] === 'agency' ? ag[2] : '—') : '';
+            return st.map(function (k, i) {
+                var w = pick(r, WHY[k]), ago = int(r, 0, 20), ag = agency(r), hasMaid = k !== 'agency' && k !== 'lookup' && k !== 'merge' && r() < .7;
+                var ref = k === 'merge' ? pick(r, ['مهارة: Babysitting ← Child care', 'جنسية: Tanzania ← Tanzanian']) : k === 'contract' ? String(int(r, 200, 760)) : 'C-' + digits(r, 4);
                 return {
-                    id: 'L-' + n, ref: 'L-' + n, status: s, type: t[1], typeKey: t[0], label: label, local: local, why: why[1], tries: s === 'failed' ? 8 : s === 'pending' ? int(r, 1, 3) : 1,
-                    at: iso(ago), age: ago, reqId: s === 'failed' ? 'req_' + digits(r, 6) : '',
-                    _tone: s === 'failed' ? 'late' : '',
-                    _d: iso(ago), _f: { type: t[0], why: why[0] }, _flags: {},
-                    _q: [n, label, t[1], why[1]].join(' '), _s: { id: n, age: ago }
+                    id: 'L-' + (9400 - i), ref: ref, status: k, type: TYPE[k], typeKey: k, title: w[0], todo: w[1],
+                    maid: hasMaid ? pick(r, ['MARY WANJIKU', 'BESHADU KEDIR', 'SITI AMINAH', 'ROSE NAKATO', 'FATUMA ALI']) : '', contract: k === 'contract' && r() < .5 ? int(r, 150, 560) : null,
+                    musaned: k === 'contract' && r() < .4 ? '44' + digits(r, 6) : '', retry: ['contract', 'booking', 'outbox'].indexOf(k) >= 0,
+                    at: iso(ago), age: ago, _d: iso(ago), _f: {}, _flags: {}, _q: [ref, TYPE[k], w[0]].join(' '), _s: { id: i, age: ago }
                 };
             });
         },

@@ -275,9 +275,12 @@
             tabEdge();
             el.title.textContent = e.title;
             el.desc.textContent = e.desc;
-            el.newBtn.querySelector('span').textContent = e.create.label;
-            el.newBtn.setAttribute('href', e.create.href || '#');
-            if (e.create.route) el.newBtn.dataset.route = e.create.route; else delete el.newBtn.dataset.route;
+            el.newBtn.hidden = !e.create; // a list with nothing to add (سجل الربط) has no «جديد»
+            if (e.create) {
+                el.newBtn.querySelector('span').textContent = e.create.label;
+                el.newBtn.setAttribute('href', e.create.href || '#');
+                if (e.create.route) el.newBtn.dataset.route = e.create.route; else delete el.newBtn.dataset.route;
+            }
             el.q.value = '';
             el.q.placeholder = e.searchHint;
             // topbar + tab title follow the entity

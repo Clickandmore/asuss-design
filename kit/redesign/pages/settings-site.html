@@ -1,0 +1,305 @@
+<!-- إعدادات النظام في أسس (settings.index): نفس حقول الشاشة القديمة وأسمائها، الحفظ PUT settings.update. -->
+<div class="as-pagehead">
+  <div>
+    <h2>إعدادات النظام</h2>
+    <p>بيانات الموقع والتطبيق: الاسم والظهور في البحث، التواصل، الشعارات، والنصوص والصفحات القانونية.</p>
+  </div>
+  <div class="as-pagehead__actions">
+    <a class="as-btn as-btn--secondary" href="#"><i class="fa-solid fa-language"></i>الترجمة والنصوص</a>
+    <a class="as-btn as-btn--secondary" href="#"><i class="fa-solid fa-tags"></i>إدارة العروض</a>
+  </div>
+</div>
+
+<nav class="as-rectabs" aria-label="أقسام الإعدادات">
+  <a class="as-rectab" href="settings-site.html" aria-selected="true"><i class="fa-solid fa-globe" aria-hidden="true"></i><span>بيانات الموقع</span></a>
+  <a class="as-rectab" href="settings-extra.html" aria-selected="false"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span>إعدادات إضافية</span></a>
+  <a class="as-rectab" href="settings.html" aria-selected="false"><i class="fa-solid fa-id-card" aria-hidden="true"></i><span>السير الذاتية والمكاتب</span></a>
+</nav>
+
+<form class="as-form" data-as-form data-done="settings-site.html" data-saved="تم حفظ الإعدادات." action="#" method="post" enctype="multipart/form-data" novalidate>
+  <div class="as-form__main">
+    <section class="as-fsec" id="sec-site" aria-labelledby="sec-site-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">1</span>
+        <div><h3 id="sec-site-t">الموقع والظهور في البحث</h3><p>الاسم والعنوان، وما يظهر في نتائج محركات البحث عند غياب بيانات الصفحة.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid">
+          <div class="as-f">
+            <label class="as-f__label" for="s-website_name-ar">اسم الموقع بالعربية</label>
+            <input class="as-input" id="s-website_name-ar" name="website_name:ar" type="text" value="أسس الإنجاز">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-website_name-en">اسم الموقع بالإنجليزية</label>
+            <input class="as-input" id="s-website_name-en" name="website_name:en" type="text" value="Asas Al-Injaz" dir="ltr">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-location-ar">العنوان بالعربية</label>
+            <input class="as-input" id="s-location-ar" name="location:ar" type="text" value="الرياض">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-location-en">العنوان بالإنجليزية</label>
+            <input class="as-input" id="s-location-en" name="location:en" type="text" value="Riyadh" dir="ltr">
+          </div>
+        </div>
+        <div class="as-fgrid">
+          <div class="as-f">
+            <label class="as-f__label" for="s-default_meta_title-ar">عنوان البحث الافتراضي بالعربية</label>
+            <input class="as-input" id="s-default_meta_title-ar" name="default_meta_title:ar" type="text" value="">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-default_meta_title-en">عنوان البحث الافتراضي بالإنجليزية</label>
+            <input class="as-input" id="s-default_meta_title-en" name="default_meta_title:en" type="text" value="" dir="ltr">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-default_meta_keywords-ar">الكلمات المفتاحية بالعربية</label>
+            <input class="as-input" id="s-default_meta_keywords-ar" name="default_meta_keywords:ar" type="text" value="">
+            <p class="as-f__hint">افصل بينها بفاصلة.</p>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-default_meta_keywords-en">الكلمات المفتاحية بالإنجليزية</label>
+            <input class="as-input" id="s-default_meta_keywords-en" name="default_meta_keywords:en" type="text" value="" dir="ltr">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-default_meta_description-ar">وصف البحث الافتراضي بالعربية</label>
+            <textarea class="as-textarea" id="s-default_meta_description-ar" name="default_meta_description:ar" rows="2"></textarea>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-default_meta_description-en">وصف البحث الافتراضي بالإنجليزية</label>
+            <textarea class="as-textarea" id="s-default_meta_description-en" name="default_meta_description:en" rows="2" dir="ltr"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="as-fsec" id="sec-contact" aria-labelledby="sec-contact-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">2</span>
+        <div><h3 id="sec-contact-t">التواصل</h3><p>يظهر في الموقع والتطبيق وفي رسائل العملاء.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid as-fgrid--3">
+          <div class="as-f">
+            <label class="as-f__label" for="s-email">البريد الإلكتروني</label>
+            <input class="as-input" id="s-email" name="email" type="email" value="info@example.com" dir="ltr">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-phone">رقم الهاتف</label>
+            <input class="as-input" id="s-phone" name="phone" type="tel" value="0550000000" dir="ltr">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-phone2">رقم هاتف آخر</label>
+            <input class="as-input" id="s-phone2" name="other_phone" type="tel" value="" dir="ltr">
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="as-fsec" id="sec-social" aria-labelledby="sec-social-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">3</span>
+        <div><h3 id="sec-social-t">التواصل الاجتماعي والخريطة</h3><p>روابط كاملة تبدأ بـ https://. المتروك فارغًا لا يظهر في الموقع.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid as-fgrid--3">
+          <div class="as-f">
+            <label class="as-f__label" for="s-twitter">تويتر (X)</label>
+            <input class="as-input" id="s-twitter" name="twitter" type="url" value="" dir="ltr" placeholder="https://">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-facebook">فيسبوك</label>
+            <input class="as-input" id="s-facebook" name="facebook" type="url" value="" dir="ltr" placeholder="https://">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-instagram">إنستغرام</label>
+            <input class="as-input" id="s-instagram" name="instagram" type="url" value="" dir="ltr" placeholder="https://">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-snapchat">سناب شات</label>
+            <input class="as-input" id="s-snapchat" name="snapchat" type="url" value="" dir="ltr" placeholder="https://">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-linkedin">لينكدإن</label>
+            <input class="as-input" id="s-linkedin" name="linkedin" type="url" value="" dir="ltr" placeholder="https://">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-youtube">يوتيوب</label>
+            <input class="as-input" id="s-youtube" name="youtube" type="url" value="" dir="ltr" placeholder="https://">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-whatsapp">واتساب</label>
+            <input class="as-input" id="s-whatsapp" name="whatsapp" type="url" value="" dir="ltr" placeholder="https://">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-map_link">رابط الخريطة</label>
+            <input class="as-input" id="s-map_link" name="map_link" type="url" value="" dir="ltr" placeholder="https://">
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="as-fsec" id="sec-img" aria-labelledby="sec-img-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">4</span>
+        <div><h3 id="sec-img-t">الشعارات والصور</h3><p>اترك الحقل كما هو للإبقاء على الصورة الحالية.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid">
+          <div class="as-f">
+            <span class="as-f__label">شعار أعلى الموقع</span>
+            <div class="as-setimg"><span class="as-setimg__cur"><i class="fa-solid fa-image" aria-hidden="true"></i>الحالي</span><label class="as-drop as-drop--photo"><input type="file" name="logo_header" accept="image/*"><span class="as-drop__icon"><i class="fa-solid fa-image"></i></span><span class="as-drop__txt"><strong>اختر صورة جديدة</strong><span>PNG أو SVG بخلفية شفافة</span></span></label></div>
+          </div>
+          <div class="as-f">
+            <span class="as-f__label">شعار أسفل الموقع</span>
+            <div class="as-setimg"><span class="as-setimg__cur"><i class="fa-solid fa-image" aria-hidden="true"></i>الحالي</span><label class="as-drop as-drop--photo"><input type="file" name="logo_footer" accept="image/*"><span class="as-drop__icon"><i class="fa-solid fa-image"></i></span><span class="as-drop__txt"><strong>اختر صورة جديدة</strong><span>PNG أو SVG بخلفية شفافة</span></span></label></div>
+          </div>
+          <div class="as-f">
+            <span class="as-f__label">أيقونة المتصفح</span>
+            <div class="as-setimg"><span class="as-setimg__cur"><i class="fa-solid fa-image" aria-hidden="true"></i>الحالي</span><label class="as-drop as-drop--photo"><input type="file" name="favicon" accept="image/*"><span class="as-drop__icon"><i class="fa-solid fa-image"></i></span><span class="as-drop__txt"><strong>اختر صورة جديدة</strong><span>مربعة، 64×64 على الأقل</span></span></label></div>
+          </div>
+          <div class="as-f">
+            <span class="as-f__label">صورة المقطع الثاني</span>
+            <div class="as-setimg"><span class="as-setimg__cur"><i class="fa-solid fa-image" aria-hidden="true"></i>الحالي</span><label class="as-drop as-drop--photo"><input type="file" name="about_image" accept="image/*"><span class="as-drop__icon"><i class="fa-solid fa-image"></i></span><span class="as-drop__txt"><strong>اختر صورة جديدة</strong><span>تظهر بجانب «من نحن» في الرئيسية</span></span></label></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="as-fsec" id="sec-texts" aria-labelledby="sec-texts-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">5</span>
+        <div><h3 id="sec-texts-t">نصوص الموقع</h3><p>نصوص قصيرة في الرئيسية وأسفل الصفحات.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid">
+          <div class="as-f">
+            <label class="as-f__label" for="s-about_us_sub_title-ar">نص صورة المقطع الثاني بالعربية</label>
+            <input class="as-input" id="s-about_us_sub_title-ar" name="about_us_sub_title:ar" type="text" value="">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-about_us_sub_title-en">نص صورة المقطع الثاني بالإنجليزية</label>
+            <input class="as-input" id="s-about_us_sub_title-en" name="about_us_sub_title:en" type="text" value="" dir="ltr">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-copyright-ar">نص حقوق النشر بالعربية</label>
+            <input class="as-input" id="s-copyright-ar" name="copyright:ar" type="text" value="">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-copyright-en">نص حقوق النشر بالإنجليزية</label>
+            <input class="as-input" id="s-copyright-en" name="copyright:en" type="text" value="" dir="ltr">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-footer_text-ar">نص أسفل الموقع بالعربية</label>
+            <textarea class="as-textarea" id="s-footer_text-ar" name="footer_text:ar" rows="3"></textarea>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-footer_text-en">نص أسفل الموقع بالإنجليزية</label>
+            <textarea class="as-textarea" id="s-footer_text-en" name="footer_text:en" rows="3" dir="ltr"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="as-fsec" id="sec-docs" aria-labelledby="sec-docs-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">6</span>
+        <div><h3 id="sec-docs-t">الصفحات والشروط</h3><p>نصوص طويلة بتنسيق: تظهر في الموقع والتطبيق وفي العقود.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-tabs as-settabs" role="tablist" aria-label="النصوص" data-as-tabs>
+          <button type="button" role="tab" id="dt-privacy" aria-controls="dp-privacy" aria-selected="true">سياسة الخصوصية</button>
+          <button type="button" role="tab" id="dt-terms_conditions" aria-controls="dp-terms_conditions" aria-selected="false">الشروط والأحكام</button>
+          <button type="button" role="tab" id="dt-about_us_app" aria-controls="dp-about_us_app" aria-selected="false">عن التطبيق</button>
+          <button type="button" role="tab" id="dt-rights_users" aria-controls="dp-rights_users" aria-selected="false">حقوق وواجبات صاحب العمل</button>
+          <button type="button" role="tab" id="dt-rights_maids" aria-controls="dp-rights_maids" aria-selected="false">حقوق وواجبات العمالة</button>
+          <button type="button" role="tab" id="dt-return_conditions" aria-controls="dp-return_conditions" aria-selected="false">شروط الاسترجاع</button>
+        </div>
+        <div role="tabpanel" id="dp-privacy" aria-labelledby="dt-privacy">
+        <div class="as-fgrid">
+          <div class="as-f">
+            <label class="as-f__label" for="s-privacy-ar">سياسة الخصوصية بالعربية</label>
+            <textarea class="as-textarea" id="s-privacy-ar" name="privacy:ar" rows="8" data-rich></textarea>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-privacy-en">سياسة الخصوصية بالإنجليزية</label>
+            <textarea class="as-textarea" id="s-privacy-en" name="privacy:en" rows="8" data-rich dir="ltr"></textarea>
+          </div>
+        </div>
+        </div>
+        <div role="tabpanel" id="dp-terms_conditions" aria-labelledby="dt-terms_conditions" hidden>
+        <div class="as-fgrid">
+          <div class="as-f">
+            <label class="as-f__label" for="s-terms_conditions-ar">الشروط والأحكام بالعربية</label>
+            <textarea class="as-textarea" id="s-terms_conditions-ar" name="terms_conditions:ar" rows="8" data-rich></textarea>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-terms_conditions-en">الشروط والأحكام بالإنجليزية</label>
+            <textarea class="as-textarea" id="s-terms_conditions-en" name="terms_conditions:en" rows="8" data-rich dir="ltr"></textarea>
+          </div>
+        </div>
+        </div>
+        <div role="tabpanel" id="dp-about_us_app" aria-labelledby="dt-about_us_app" hidden>
+        <div class="as-fgrid">
+          <div class="as-f">
+            <label class="as-f__label" for="s-about_us_app-ar">عن التطبيق بالعربية</label>
+            <textarea class="as-textarea" id="s-about_us_app-ar" name="about_us_app:ar" rows="8" data-rich></textarea>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-about_us_app-en">عن التطبيق بالإنجليزية</label>
+            <textarea class="as-textarea" id="s-about_us_app-en" name="about_us_app:en" rows="8" data-rich dir="ltr"></textarea>
+          </div>
+        </div>
+        </div>
+        <div role="tabpanel" id="dp-rights_users" aria-labelledby="dt-rights_users" hidden>
+        <div class="as-fgrid">
+          <div class="as-f">
+            <label class="as-f__label" for="s-rights_users-ar">حقوق وواجبات صاحب العمل بالعربية</label>
+            <textarea class="as-textarea" id="s-rights_users-ar" name="rights_users:ar" rows="8" data-rich></textarea>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-rights_users-en">حقوق وواجبات صاحب العمل بالإنجليزية</label>
+            <textarea class="as-textarea" id="s-rights_users-en" name="rights_users:en" rows="8" data-rich dir="ltr"></textarea>
+          </div>
+        </div>
+        </div>
+        <div role="tabpanel" id="dp-rights_maids" aria-labelledby="dt-rights_maids" hidden>
+        <div class="as-fgrid">
+          <div class="as-f">
+            <label class="as-f__label" for="s-rights_maids-ar">حقوق وواجبات العمالة بالعربية</label>
+            <textarea class="as-textarea" id="s-rights_maids-ar" name="rights_maids:ar" rows="8" data-rich></textarea>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-rights_maids-en">حقوق وواجبات العمالة بالإنجليزية</label>
+            <textarea class="as-textarea" id="s-rights_maids-en" name="rights_maids:en" rows="8" data-rich dir="ltr"></textarea>
+          </div>
+        </div>
+        </div>
+        <div role="tabpanel" id="dp-return_conditions" aria-labelledby="dt-return_conditions" hidden>
+        <div class="as-fgrid">
+          <div class="as-f">
+            <label class="as-f__label" for="s-return_conditions-ar">شروط الاسترجاع بالعربية</label>
+            <textarea class="as-textarea" id="s-return_conditions-ar" name="return_conditions:ar" rows="8" data-rich></textarea>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-return_conditions-en">شروط الاسترجاع بالإنجليزية</label>
+            <textarea class="as-textarea" id="s-return_conditions-en" name="return_conditions:en" rows="8" data-rich dir="ltr"></textarea>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="as-form__aside">
+    <nav class="as-card as-formnav" data-form-nav aria-label="أقسام النموذج">
+      <div class="as-formnav__state"><span>اكتمال البيانات المطلوبة</span><span class="as-num" data-form-pct>0%</span></div>
+      <div class="as-formnav__bar"><div class="as-pbar as-pbar--success"><span class="as-pbar__track"><span style="width:0"></span></span></div></div>
+      <ol></ol>
+    </nav>
+    <p class="as-card as-help"><strong>يُحفظ في نفس المكان</strong>هذه هي إعدادات الشاشة القديمة نفسها: ما تحفظه هنا يظهر في التصميم القديم وفي الموقع فورًا.</p>
+  </aside>
+
+  <div class="as-formbar">
+    <span class="as-formbar__state" data-form-state aria-live="polite"></span>
+    <div class="as-formbar__acts">
+      <button class="as-btn as-btn--primary" type="submit"><i class="fa-solid fa-check"></i>حفظ الإعدادات</button>
+    </div>
+  </div>
+</form>
+<!-- scripts -->
+<script src="../assets/admin/custom/asuss-forms.js"></script>

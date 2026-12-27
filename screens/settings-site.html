@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إعدادات النظام | أسس الإنجاز للاستقدام</title>
+<link rel="icon" href="../assets/admin/assets/img/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../assets/admin/custom/kit-overrides.css">
+<link rel="stylesheet" href="../assets/admin/custom/quick-search.css">
+</head>
+<body class="as-app">
+<a class="as-sr" href="#as-content">تخطَّ إلى المحتوى</a>
+<div class="as-layout">
+
+<aside class="as-sidebar" aria-label="القائمة الرئيسية">
+  <div class="as-rail">
+    <a class="as-rail__logo" href="dashboard.html" aria-label="أسس الإنجاز — لوحة المعلومات"><img src="../assets/web/assets/images/logo-mark-white.svg" alt=""></a>
+    <ul class="as-rail__list">
+<li><button class="as-rail__btn" type="button" data-dept="home" aria-pressed="false" title="الرئيسية"><i class="fa-solid fa-house" aria-hidden="true"></i><span>الرئيسية</span><span class="as-rail__dot as-num">2</span></button></li>
+<li><button class="as-rail__btn" type="button" data-dept="rec" aria-pressed="false" title="الاستقدام"><i class="fa-solid fa-file-signature" aria-hidden="true"></i><span>الاستقدام</span><span class="as-rail__dot as-num">13</span></button></li>
+<li><button class="as-rail__btn" type="button" data-dept="rent" aria-pressed="false" title="التأجير"><i class="fa-solid fa-handshake" aria-hidden="true"></i><span>التأجير</span><span class="as-rail__dot as-num">29</span></button></li>
+<li><button class="as-rail__btn" type="button" data-dept="ops" aria-pressed="false" title="التشغيل"><i class="fa-solid fa-truck-fast" aria-hidden="true"></i><span>التشغيل</span></button></li>
+<li><button class="as-rail__btn" type="button" data-dept="care" aria-pressed="false" title="العملاء"><i class="fa-solid fa-headset" aria-hidden="true"></i><span>العملاء</span><span class="as-rail__dot as-num">5</span></button></li>
+<li><button class="as-rail__btn" type="button" data-dept="fin" aria-pressed="false" title="المالية"><i class="fa-solid fa-wallet" aria-hidden="true"></i><span>المالية</span><span class="as-rail__dot as-num">9</span></button></li>
+<li><button class="as-rail__btn is-active" type="button" data-dept="admin" aria-pressed="true" title="الإدارة"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span>الإدارة</span><span class="as-rail__dot as-num">31</span></button></li>
+    </ul>
+    <div class="as-rail__foot">
+      <button class="as-rail__btn as-rail__toggle" type="button" data-as-toggle-panel aria-label="إخفاء أو إظهار القائمة" title="إخفاء أو إظهار القائمة"><i class="fa-solid fa-table-columns" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div class="as-panel">
+    <div class="as-panel__head">
+      <p class="as-panel__title">الإدارة</p>
+      <button class="as-iconbtn as-sidebar__close" type="button" data-as-close-nav aria-label="إغلاق القائمة"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="as-sidebar__search">
+      <label class="as-flt">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <span class="as-sr">فلترة القائمة</span>
+        <input id="as-nav-search" type="search" placeholder="فلترة القائمة" autocomplete="off">
+        <button class="as-flt__x" type="button" data-as-nav-clear aria-label="مسح"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      </label>
+      <p class="as-panel__meta" aria-live="polite"></p>
+    </div>
+    <nav class="as-nav" data-current="admin">
+<section class="as-pane" data-dept="home" hidden aria-label="الرئيسية">
+<p class="as-pane__title"><i class="fa-solid fa-house" aria-hidden="true"></i><span>الرئيسية</span></p>
+<div class="as-nav__group">
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="dashboard.html"><span class="as-nav__text">لوحة المعلومات</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="reports.html"><span class="as-nav__text">التقارير</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#tasks"><span class="as-nav__text">المهام</span><span class="as-nav__count as-num">6</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#circulars"><span class="as-nav__text">التعاميم</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#my-circulars"><span class="as-nav__text">تعاميمي</span><span class="as-nav__count as-nav__count--alert as-num">2</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="circular-terms.html"><span class="as-nav__text">تصنيفات التعاميم</span></a></li>
+</ul></div>
+<div class="as-nav__group">
+<p class="as-nav__label">اختصارات</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="recruitment-contract-create.html"><span class="as-nav__text">عقد استقدام جديد</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="client-create.html"><span class="as-nav__text">عميل جديد</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="maid-create.html"><span class="as-nav__text">سيرة ذاتية جديدة</span></a></li>
+</ul></div>
+</section>
+<section class="as-pane" data-dept="rec" hidden aria-label="الاستقدام">
+<p class="as-pane__title"><i class="fa-solid fa-file-signature" aria-hidden="true"></i><span>الاستقدام</span></p>
+<div class="as-nav__group">
+<p class="as-nav__label">العملاء والطلبات</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#clients"><span class="as-nav__text">العملاء</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#supervision/pending"><span class="as-nav__text">طلبات الإشراف</span><span class="as-nav__count as-nav__count--alert as-num">3</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#orders"><span class="as-nav__text">الطلبات</span><span class="as-nav__count as-num">12</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#orders/refund"><span class="as-nav__text">طلبات الاسترجاع</span></a></li>
+</ul></div>
+<div class="as-nav__group">
+<p class="as-nav__label">العقود حسب المرحلة</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#recruitment"><span class="as-nav__text">العقود النشطة</span><span class="as-nav__count as-num">42</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#recruitment/all"><span class="as-nav__text">جميع العقود</span><span class="as-nav__count as-num">231</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#recruitment/approval"><span class="as-nav__text">بانتظار الاعتماد</span><span class="as-nav__count as-nav__count--alert as-num">4</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#recruitment/linkwait"><span class="as-nav__text">بانتظار ربط مساند</span><span class="as-nav__count as-num">8</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#recruitment/nomaid"><span class="as-nav__text">بانتظار اختيار العاملة</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#recruitment/msaned"><span class="as-nav__text">مساند</span><span class="as-nav__count as-num">9</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#recruitment/tafwed"><span class="as-nav__text">التفويض</span><span class="as-nav__count as-num">7</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#recruitment/taffez"><span class="as-nav__text">التفييز</span><span class="as-nav__count as-num">5</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#recruitment/tazker"><span class="as-nav__text">التذكرة</span><span class="as-nav__count as-num">4</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#recruitment/arrival"><span class="as-nav__text">الوصول</span><span class="as-nav__count as-num">3</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">إعادة جدولة الرحلات</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#recruitment/warranty"><span class="as-nav__text">تحت الضمان</span><span class="as-nav__count as-num">89</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">بلاغات الهروب</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#recruitment/backcancel"><span class="as-nav__text">المرتجعة والملغية</span><span class="as-nav__count as-num">17</span></a></li>
+</ul></div>
+<div class="as-nav__group">
+<p class="as-nav__label">السير الذاتية</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#maids"><span class="as-nav__text">جميع السير</span><span class="as-nav__count as-num">820</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="maid-create.html"><span class="as-nav__text">إضافة سيرة</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#maids/reserved"><span class="as-nav__text">المحجوزة</span><span class="as-nav__count as-num">23</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#maids/backout"><span class="as-nav__text">باك اوت</span><span class="as-nav__count as-num">24</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#reservations"><span class="as-nav__text">الحجوزات</span><span class="as-nav__count as-num">23</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#send-sessions"><span class="as-nav__text">جلسات الإرسال</span><span class="as-nav__count as-num">6</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#unlink-requests/pending"><span class="as-nav__text">طلبات فك الربط</span><span class="as-nav__count as-nav__count--alert as-num">4</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#cancellations"><span class="as-nav__text">الإلغاءات والإيقافات</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#downloads"><span class="as-nav__text">التنزيلات</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">المعينات</span></a></li>
+</ul></div>
+<div class="as-nav__group">
+<p class="as-nav__label">المكاتب الخارجية</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#agencies"><span class="as-nav__text">المكاتب الخارجية</span><span class="as-nav__count as-num">42</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="agency-create.html"><span class="as-nav__text">مكتب خارجي جديد</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#agencies/pricing"><span class="as-nav__text">يحتاج تسعير</span><span class="as-nav__count as-nav__count--alert as-num">2</span></a></li>
+</ul></div>
+</section>
+<section class="as-pane" data-dept="rent" hidden aria-label="التأجير">
+<p class="as-pane__title"><i class="fa-solid fa-handshake" aria-hidden="true"></i><span>التأجير</span></p>
+<div class="as-nav__group">
+<p class="as-nav__label">عقود التأجير</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#rent"><span class="as-nav__text">جميع عقود التأجير</span><span class="as-nav__count as-num">22</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#rent/frozen"><span class="as-nav__text">العقود المجمدة</span><span class="as-nav__count as-num">2</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#rent/awaiting_payment"><span class="as-nav__text">تمديد بانتظار السداد</span><span class="as-nav__count as-nav__count--alert as-num">3</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">طلبات الإيجار</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">سير الإيجار</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">رواتب العاملات</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">موارد بشرية التأجير</span></a></li>
+</ul></div>
+<div class="as-nav__group">
+<p class="as-nav__label">نقل الكفالة</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">طلبات النقل</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">فترة التجربة</span><span class="as-nav__count as-num">5</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">تم النقل</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">الطلبات المجمدة</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">عقود الإجراءات</span></a></li>
+</ul></div>
+<div class="as-nav__group">
+<p class="as-nav__label">التأجير بالساعة</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">لوحة الطلبات</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#visits"><span class="as-nav__text">الزيارات</span><span class="as-nav__count as-nav__count--alert as-num">26</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="hourly-schedule.html"><span class="as-nav__text">جدول الموظفين</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">التجديدات</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">بلاغات تعذر التنفيذ</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">الفرق والخدمات</span></a></li>
+</ul></div>
+</section>
+<section class="as-pane" data-dept="ops" hidden aria-label="التشغيل">
+<p class="as-pane__title"><i class="fa-solid fa-truck-fast" aria-hidden="true"></i><span>التشغيل</span></p>
+<div class="as-nav__group">
+<p class="as-nav__label">الإيواء</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#shelter/in"><span class="as-nav__text">داخل الإيواء</span><span class="as-nav__count as-num">14</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#shelter/out"><span class="as-nav__text">غادرت الإيواء</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#shelter/deport"><span class="as-nav__text">مرحلة الترحيل</span><span class="as-nav__count as-num">3</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">أرشيف الإيواء</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">مقرات الإيواء</span></a></li>
+</ul></div>
+<div class="as-nav__group">
+<p class="as-nav__label">اللوجستيك والسفر</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">لوحة اللوجستيك</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">طلبات الرحلات</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">مسودة الحجوزات</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">حجوزات الطيران</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">اعتماد التذاكر</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">توصيل العاملات</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">الخدمات الطبية</span></a></li>
+</ul></div>
+<div class="as-nav__group">
+<p class="as-nav__label">النقل الداخلي</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">طلبات النقل الداخلي</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">سائقو النقل الداخلي</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">تسعير النقل</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">النقل الخاص بالشركة</span></a></li>
+</ul></div>
+<div class="as-nav__group">
+<p class="as-nav__label">سجلات</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">تأشيرات الشركة</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">الأرشيف الإلكتروني</span></a></li>
+</ul></div>
+</section>
+<section class="as-pane" data-dept="care" hidden aria-label="العملاء">
+<p class="as-pane__title"><i class="fa-solid fa-headset" aria-hidden="true"></i><span>العملاء</span></p>
+<div class="as-nav__group">
+<p class="as-nav__label">خدمة ما بعد البيع</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#complaints"><span class="as-nav__text">الشكاوى</span><span class="as-nav__count as-nav__count--alert as-num">5</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">شكاوى الخارجية</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">تحويلات العملاء</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">طلبات إرجاع العقود</span></a></li>
+</ul></div>
+<div class="as-nav__group">
+<p class="as-nav__label">التواصل</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">التقييمات</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">سجل الرسائل</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">تواصل معنا</span></a></li>
+</ul></div>
+</section>
+<section class="as-pane" data-dept="fin" hidden aria-label="المالية">
+<p class="as-pane__title"><i class="fa-solid fa-wallet" aria-hidden="true"></i><span>المالية</span></p>
+<div class="as-nav__group">
+<p class="as-nav__label">التعميدات</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#claims"><span class="as-nav__text">كل التعميدات</span><span class="as-nav__count as-num">60</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#claims/pending"><span class="as-nav__text">بانتظار الاعتماد</span><span class="as-nav__count as-nav__count--alert as-num">9</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#claims/gov"><span class="as-nav__text">الرسوم الحكومية</span></a></li>
+</ul></div>
+<div class="as-nav__group">
+<p class="as-nav__label">الحسابات</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">مالية العقود</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">مالية التأجير</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">مالية النقل</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">مالية الخارجية</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">مالية النقل الداخلي</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">مالية الترحيل</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">حوالات مساند</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">بوابات الدفع</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">العهد والأصول</span></a></li>
+</ul></div>
+<div class="as-nav__group">
+<p class="as-nav__label">الفيز</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">سجل المصروفات</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">مطابقة الفيز</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">إدارة الفيز</span></a></li>
+</ul></div>
+</section>
+<section class="as-pane" data-dept="admin" aria-label="الإدارة">
+<p class="as-pane__title"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span>الإدارة</span></p>
+<div class="as-nav__group">
+<p class="as-nav__label">فريق العمل</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#employees"><span class="as-nav__text">الموظفون</span><span class="as-nav__count as-num">39</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#users"><span class="as-nav__text">المستخدمون</span><span class="as-nav__count as-num">24</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="roles.html"><span class="as-nav__text">الأدوار والصلاحيات</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">سجل النشاط</span></a></li>
+</ul></div>
+<div class="as-nav__group">
+<p class="as-nav__label">الإعدادات</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link is-active" href="settings-site.html" aria-current="page"><span class="as-nav__text">إعدادات النظام</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="settings-legacy.html"><span class="as-nav__text">محتوى الموقع</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">الترجمة والنصوص</span></a></li>
+</ul></div>
+<div class="as-nav__group">
+<p class="as-nav__label">البيانات الأساسية</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#lookups"><span class="as-nav__text">القوائم المرجعية</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="cv-template.html"><span class="as-nav__text">قالب السيرة الذاتية</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#reasons"><span class="as-nav__text">أسباب الإلغاء والإيقاف</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#integration"><span class="as-nav__text">سجل الربط</span><span class="as-nav__count as-nav__count--alert as-num">31</span></a></li>
+</ul></div>
+</section>
+      <div class="as-nav__empty"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><b></b><p>جرّب كلمة أخرى، مثل «رحلات» أو «طيران».</p><button class="as-lnk" type="button" data-as-nav-to-records><span></span><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button></div>
+    </nav>
+    <div class="as-panel__hint"><span><kbd>Enter</kbd>يفتح الأول</span><span><kbd>Esc</kbd>يمسح</span></div>
+    <div class="as-me as-dd">
+      <span class="as-avatar">م</span>
+      <div class="as-me__who"><b>مشرف</b><small>مدير النظام</small></div>
+      <button class="as-iconbtn" type="button" data-as-dd aria-expanded="false" aria-haspopup="true" aria-label="حسابي"><i class="fa-solid fa-ellipsis"></i></button>
+      <div class="as-dd__menu">
+        <a href="#" data-route="/admin/profile"><i class="fa-regular fa-user"></i>ملفي الشخصي</a>
+        <a href="settings.html"><i class="fa-solid fa-gear"></i>الإعدادات</a>
+        <a href="#" data-route="/"><i class="fa-solid fa-globe"></i>موقع الشركة</a>
+        <a href="#" data-route="/lang/en"><i class="fa-solid fa-language"></i>English</a>
+        <div class="as-dd__sep"></div>
+        <a href="login.html"><i class="fa-solid fa-arrow-right-from-bracket fa-flip-horizontal"></i>تسجيل الخروج</a>
+      </div>
+    </div>
+  </div>
+</aside>
+<div class="as-overlay" aria-hidden="true"></div>
+
+<div class="as-main">
+  <header class="as-topbar">
+    <button class="as-iconbtn as-topbar__menu" type="button" data-as-open-nav aria-label="فتح القائمة"><i class="fa-solid fa-bars"></i></button>
+    <div class="as-topbar__title">
+      <ol class="as-crumbs"><li>الإدارة</li><li>إعدادات النظام</li></ol>
+      <h1>إعدادات النظام</h1>
+    </div>
+    <div class="as-topbar__search">
+      <div class="ck-qs" data-ck-quick-search data-pages-url="kit:pages" data-records-url="kit:records" data-sidebar="#kit-qs-pages" data-version="kit" data-scope="kit" data-locale="ar" data-min-chars="2"
+           data-i18n="{&quot;pages&quot;: &quot;الصفحات والوظائف&quot;, &quot;recent&quot;: &quot;آخر ما فتحته&quot;, &quot;searching&quot;: &quot;جارٍ البحث في البيانات...&quot;, &quot;no_results&quot;: &quot;لا توجد نتائج مطابقة&quot;, &quot;min_chars&quot;: &quot;اكتب حرفين على الأقل للبحث في البيانات&quot;, &quot;error&quot;: &quot;تعذّر البحث في البيانات، حاول مرة أخرى&quot;, &quot;hint_navigate&quot;: &quot;للتنقل&quot;, &quot;hint_open&quot;: &quot;للفتح&quot;, &quot;hint_new_tab&quot;: &quot;في تبويب جديد&quot;, &quot;hint_close&quot;: &quot;للإغلاق&quot;}">
+        <div class="ck-qs-box">
+          <i class="fa fa-search ck-qs-search-icon" aria-hidden="true"></i>
+          <input type="search" class="ck-qs-input" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ck-qs-panel" aria-label="بحث سريع"
+                 placeholder="ابحث عن صفحة، عميل، عقد، رقم جواز..." autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" maxlength="100">
+          <span class="ck-qs-spinner" hidden aria-hidden="true"></span>
+          <kbd class="ck-qs-kbd" aria-hidden="true">Ctrl K</kbd>
+          <button type="button" class="ck-qs-close" data-ck-qs-close aria-label="إغلاق"><i class="fa fa-times" aria-hidden="true"></i></button>
+        </div>
+        <div class="ck-qs-panel" id="ck-qs-panel" role="listbox" hidden></div>
+      </div>
+    </div>
+    <div class="as-topbar__actions">
+      <div class="as-dd">
+        <button class="as-btn as-btn--secondary as-topbar__new" type="button" data-as-dd aria-expanded="false" aria-haspopup="true" aria-label="إضافة جديد"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>جديد</span></button>
+        <div class="as-dd__menu">
+          <p class="as-dd__head">إضافة جديد</p>
+          <a href="recruitment-contract-create.html"><i class="fa-solid fa-file-signature"></i>عقد استقدام</a>
+          <a href="#" data-route="/admin/RentContract/create"><i class="fa-solid fa-handshake"></i>عقد تأجير</a>
+          <a href="#" data-route="/admin/orders/create"><i class="fa-solid fa-inbox"></i>طلب</a>
+          <a href="client-create.html"><i class="fa-solid fa-user-plus"></i>عميل</a>
+          <a href="maid-create.html"><i class="fa-solid fa-id-card"></i>سيرة ذاتية</a>
+          <div class="as-dd__sep"></div>
+          <a href="#" data-route="/admin/complaints/create"><i class="fa-solid fa-triangle-exclamation"></i>شكوى</a>
+          <a href="#" data-route="/admin/tasks/create"><i class="fa-solid fa-list-check"></i>مهمة</a>
+        </div>
+      </div>
+      <span class="as-topbar__sep" aria-hidden="true"></span>
+      <a class="as-iconbtn as-topbar__tasks" href="records.html#tasks" aria-label="مهامي، 6 مفتوحة" title="مهامي"><i class="fa-solid fa-list-check" aria-hidden="true"></i><span class="as-iconbtn__n as-iconbtn__n--calm as-num">6</span></a>
+      <div class="as-dd">
+        <button class="as-iconbtn" type="button" data-as-dd aria-expanded="false" aria-haspopup="true" aria-label="الإشعارات، 3 جديدة" title="الإشعارات"><i class="fa-regular fa-bell" aria-hidden="true"></i><span class="as-iconbtn__n as-num">3</span></button>
+        <div class="as-dd__menu as-notes">
+          <p class="as-dd__head">الإشعارات<a class="as-lnk" href="#" data-route="/admin/messages">عرض الكل</a></p>
+          <a href="records.html#recruitment/approval"><i class="fa-solid fa-file-signature" aria-hidden="true"></i><span class="as-note">4 عقود بانتظار اعتمادك<small>منذ 10 دقائق</small></span></a>
+          <a href="records.html#unlink-requests/pending"><i class="fa-solid fa-link-slash" aria-hidden="true"></i><span class="as-note">4 طلبات فك ربط من المكاتب الخارجية<small>منذ ساعة</small></span></a>
+          <a href="records.html#complaints/pending"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span class="as-note">شكوى جديدة على عقد #241<small>منذ ساعتين</small></span></a>
+        </div>
+      </div>
+      <a class="as-iconbtn as-topbar__lang" href="#" data-route="/lang/en" hreflang="en" lang="en" title="English" aria-label="Switch to English">EN</a>
+      <button class="as-iconbtn as-topbar__full" type="button" data-as-fullscreen aria-pressed="false" aria-label="ملء الشاشة" title="ملء الشاشة"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>
+      <div class="as-dd as-topbar__me">
+        <button type="button" data-as-dd aria-expanded="false" aria-haspopup="true" aria-label="حسابي" title="مشرف"><span class="as-avatar">م</span></button>
+        <div class="as-dd__menu">
+        <a href="#" data-route="/admin/profile"><i class="fa-regular fa-user"></i>ملفي الشخصي</a>
+        <a href="settings.html"><i class="fa-solid fa-gear"></i>الإعدادات</a>
+        <a href="#" data-route="/"><i class="fa-solid fa-globe"></i>موقع الشركة</a>
+        <a href="#" data-route="/lang/en"><i class="fa-solid fa-language"></i>English</a>
+        <div class="as-dd__sep"></div>
+        <a href="login.html"><i class="fa-solid fa-arrow-right-from-bracket fa-flip-horizontal"></i>تسجيل الخروج</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="as-content" id="as-content">
+<!-- إعدادات النظام في أسس (settings.index): نفس حقول الشاشة القديمة وأسمائها، الحفظ PUT settings.update. -->
+<div class="as-pagehead">
+  <div>
+    <h2>إعدادات النظام</h2>
+    <p>بيانات الموقع والتطبيق: الاسم والظهور في البحث، التواصل، الشعارات، والنصوص والصفحات القانونية.</p>
+  </div>
+  <div class="as-pagehead__actions">
+    <a class="as-btn as-btn--secondary" href="#"><i class="fa-solid fa-language"></i>الترجمة والنصوص</a>
+    <a class="as-btn as-btn--secondary" href="#"><i class="fa-solid fa-tags"></i>إدارة العروض</a>
+  </div>
+</div>
+
+<nav class="as-rectabs" aria-label="أقسام الإعدادات">
+  <a class="as-rectab" href="settings-site.html" aria-selected="true"><i class="fa-solid fa-globe" aria-hidden="true"></i><span>بيانات الموقع</span></a>
+  <a class="as-rectab" href="settings-extra.html" aria-selected="false"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span>إعدادات إضافية</span></a>
+  <a class="as-rectab" href="settings.html" aria-selected="false"><i class="fa-solid fa-id-card" aria-hidden="true"></i><span>السير الذاتية والمكاتب</span></a>
+</nav>
+
+<form class="as-form" data-as-form data-done="settings-site.html" data-saved="تم حفظ الإعدادات." action="#" method="post" enctype="multipart/form-data" novalidate>
+  <div class="as-form__main">
+    <section class="as-fsec" id="sec-site" aria-labelledby="sec-site-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">1</span>
+        <div><h3 id="sec-site-t">الموقع والظهور في البحث</h3><p>الاسم والعنوان، وما يظهر في نتائج محركات البحث عند غياب بيانات الصفحة.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid">
+          <div class="as-f">
+            <label class="as-f__label" for="s-website_name-ar">اسم الموقع بالعربية</label>
+            <input class="as-input" id="s-website_name-ar" name="website_name:ar" type="text" value="أسس الإنجاز">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-website_name-en">اسم الموقع بالإنجليزية</label>
+            <input class="as-input" id="s-website_name-en" name="website_name:en" type="text" value="Asas Al-Injaz" dir="ltr">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-location-ar">العنوان بالعربية</label>
+            <input class="as-input" id="s-location-ar" name="location:ar" type="text" value="الرياض">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-location-en">العنوان بالإنجليزية</label>
+            <input class="as-input" id="s-location-en" name="location:en" type="text" value="Riyadh" dir="ltr">
+          </div>
+        </div>
+        <div class="as-fgrid">
+          <div class="as-f">
+            <label class="as-f__label" for="s-default_meta_title-ar">عنوان البحث الافتراضي بالعربية</label>
+            <input class="as-input" id="s-default_meta_title-ar" name="default_meta_title:ar" type="text" value="">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-default_meta_title-en">عنوان البحث الافتراضي بالإنجليزية</label>
+            <input class="as-input" id="s-default_meta_title-en" name="default_meta_title:en" type="text" value="" dir="ltr">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-default_meta_keywords-ar">الكلمات المفتاحية بالعربية</label>
+            <input class="as-input" id="s-default_meta_keywords-ar" name="default_meta_keywords:ar" type="text" value="">
+            <p class="as-f__hint">افصل بينها بفاصلة.</p>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-default_meta_keywords-en">الكلمات المفتاحية بالإنجليزية</label>
+            <input class="as-input" id="s-default_meta_keywords-en" name="default_meta_keywords:en" type="text" value="" dir="ltr">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-default_meta_description-ar">وصف البحث الافتراضي بالعربية</label>
+            <textarea class="as-textarea" id="s-default_meta_description-ar" name="default_meta_description:ar" rows="2"></textarea>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-default_meta_description-en">وصف البحث الافتراضي بالإنجليزية</label>
+            <textarea class="as-textarea" id="s-default_meta_description-en" name="default_meta_description:en" rows="2" dir="ltr"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="as-fsec" id="sec-contact" aria-labelledby="sec-contact-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">2</span>
+        <div><h3 id="sec-contact-t">التواصل</h3><p>يظهر في الموقع والتطبيق وفي رسائل العملاء.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid as-fgrid--3">
+          <div class="as-f">
+            <label class="as-f__label" for="s-email">البريد الإلكتروني</label>
+            <input class="as-input" id="s-email" name="email" type="email" value="info@example.com" dir="ltr">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-phone">رقم الهاتف</label>
+            <input class="as-input" id="s-phone" name="phone" type="tel" value="0550000000" dir="ltr">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-phone2">رقم هاتف آخر</label>
+            <input class="as-input" id="s-phone2" name="other_phone" type="tel" value="" dir="ltr">
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="as-fsec" id="sec-social" aria-labelledby="sec-social-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">3</span>
+        <div><h3 id="sec-social-t">التواصل الاجتماعي والخريطة</h3><p>روابط كاملة تبدأ بـ https://. المتروك فارغًا لا يظهر في الموقع.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid as-fgrid--3">
+          <div class="as-f">
+            <label class="as-f__label" for="s-twitter">تويتر (X)</label>
+            <input class="as-input" id="s-twitter" name="twitter" type="url" value="" dir="ltr" placeholder="https://">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-facebook">فيسبوك</label>
+            <input class="as-input" id="s-facebook" name="facebook" type="url" value="" dir="ltr" placeholder="https://">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-instagram">إنستغرام</label>
+            <input class="as-input" id="s-instagram" name="instagram" type="url" value="" dir="ltr" placeholder="https://">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-snapchat">سناب شات</label>
+            <input class="as-input" id="s-snapchat" name="snapchat" type="url" value="" dir="ltr" placeholder="https://">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-linkedin">لينكدإن</label>
+            <input class="as-input" id="s-linkedin" name="linkedin" type="url" value="" dir="ltr" placeholder="https://">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-youtube">يوتيوب</label>
+            <input class="as-input" id="s-youtube" name="youtube" type="url" value="" dir="ltr" placeholder="https://">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-whatsapp">واتساب</label>
+            <input class="as-input" id="s-whatsapp" name="whatsapp" type="url" value="" dir="ltr" placeholder="https://">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-map_link">رابط الخريطة</label>
+            <input class="as-input" id="s-map_link" name="map_link" type="url" value="" dir="ltr" placeholder="https://">
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="as-fsec" id="sec-img" aria-labelledby="sec-img-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">4</span>
+        <div><h3 id="sec-img-t">الشعارات والصور</h3><p>اترك الحقل كما هو للإبقاء على الصورة الحالية.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid">
+          <div class="as-f">
+            <span class="as-f__label">شعار أعلى الموقع</span>
+            <div class="as-setimg"><span class="as-setimg__cur"><i class="fa-solid fa-image" aria-hidden="true"></i>الحالي</span><label class="as-drop as-drop--photo"><input type="file" name="logo_header" accept="image/*"><span class="as-drop__icon"><i class="fa-solid fa-image"></i></span><span class="as-drop__txt"><strong>اختر صورة جديدة</strong><span>PNG أو SVG بخلفية شفافة</span></span></label></div>
+          </div>
+          <div class="as-f">
+            <span class="as-f__label">شعار أسفل الموقع</span>
+            <div class="as-setimg"><span class="as-setimg__cur"><i class="fa-solid fa-image" aria-hidden="true"></i>الحالي</span><label class="as-drop as-drop--photo"><input type="file" name="logo_footer" accept="image/*"><span class="as-drop__icon"><i class="fa-solid fa-image"></i></span><span class="as-drop__txt"><strong>اختر صورة جديدة</strong><span>PNG أو SVG بخلفية شفافة</span></span></label></div>
+          </div>
+          <div class="as-f">
+            <span class="as-f__label">أيقونة المتصفح</span>
+            <div class="as-setimg"><span class="as-setimg__cur"><i class="fa-solid fa-image" aria-hidden="true"></i>الحالي</span><label class="as-drop as-drop--photo"><input type="file" name="favicon" accept="image/*"><span class="as-drop__icon"><i class="fa-solid fa-image"></i></span><span class="as-drop__txt"><strong>اختر صورة جديدة</strong><span>مربعة، 64×64 على الأقل</span></span></label></div>
+          </div>
+          <div class="as-f">
+            <span class="as-f__label">صورة المقطع الثاني</span>
+            <div class="as-setimg"><span class="as-setimg__cur"><i class="fa-solid fa-image" aria-hidden="true"></i>الحالي</span><label class="as-drop as-drop--photo"><input type="file" name="about_image" accept="image/*"><span class="as-drop__icon"><i class="fa-solid fa-image"></i></span><span class="as-drop__txt"><strong>اختر صورة جديدة</strong><span>تظهر بجانب «من نحن» في الرئيسية</span></span></label></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="as-fsec" id="sec-texts" aria-labelledby="sec-texts-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">5</span>
+        <div><h3 id="sec-texts-t">نصوص الموقع</h3><p>نصوص قصيرة في الرئيسية وأسفل الصفحات.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid">
+          <div class="as-f">
+            <label class="as-f__label" for="s-about_us_sub_title-ar">نص صورة المقطع الثاني بالعربية</label>
+            <input class="as-input" id="s-about_us_sub_title-ar" name="about_us_sub_title:ar" type="text" value="">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-about_us_sub_title-en">نص صورة المقطع الثاني بالإنجليزية</label>
+            <input class="as-input" id="s-about_us_sub_title-en" name="about_us_sub_title:en" type="text" value="" dir="ltr">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-copyright-ar">نص حقوق النشر بالعربية</label>
+            <input class="as-input" id="s-copyright-ar" name="copyright:ar" type="text" value="">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-copyright-en">نص حقوق النشر بالإنجليزية</label>
+            <input class="as-input" id="s-copyright-en" name="copyright:en" type="text" value="" dir="ltr">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-footer_text-ar">نص أسفل الموقع بالعربية</label>
+            <textarea class="as-textarea" id="s-footer_text-ar" name="footer_text:ar" rows="3"></textarea>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-footer_text-en">نص أسفل الموقع بالإنجليزية</label>
+            <textarea class="as-textarea" id="s-footer_text-en" name="footer_text:en" rows="3" dir="ltr"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="as-fsec" id="sec-docs" aria-labelledby="sec-docs-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">6</span>
+        <div><h3 id="sec-docs-t">الصفحات والشروط</h3><p>نصوص طويلة بتنسيق: تظهر في الموقع والتطبيق وفي العقود.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-tabs as-settabs" role="tablist" aria-label="النصوص" data-as-tabs>
+          <button type="button" role="tab" id="dt-privacy" aria-controls="dp-privacy" aria-selected="true">سياسة الخصوصية</button>
+          <button type="button" role="tab" id="dt-terms_conditions" aria-controls="dp-terms_conditions" aria-selected="false">الشروط والأحكام</button>
+          <button type="button" role="tab" id="dt-about_us_app" aria-controls="dp-about_us_app" aria-selected="false">عن التطبيق</button>
+          <button type="button" role="tab" id="dt-rights_users" aria-controls="dp-rights_users" aria-selected="false">حقوق وواجبات صاحب العمل</button>
+          <button type="button" role="tab" id="dt-rights_maids" aria-controls="dp-rights_maids" aria-selected="false">حقوق وواجبات العمالة</button>
+          <button type="button" role="tab" id="dt-return_conditions" aria-controls="dp-return_conditions" aria-selected="false">شروط الاسترجاع</button>
+        </div>
+        <div role="tabpanel" id="dp-privacy" aria-labelledby="dt-privacy">
+        <div class="as-fgrid">
+          <div class="as-f">
+            <label class="as-f__label" for="s-privacy-ar">سياسة الخصوصية بالعربية</label>
+            <textarea class="as-textarea" id="s-privacy-ar" name="privacy:ar" rows="8" data-rich></textarea>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-privacy-en">سياسة الخصوصية بالإنجليزية</label>
+            <textarea class="as-textarea" id="s-privacy-en" name="privacy:en" rows="8" data-rich dir="ltr"></textarea>
+          </div>
+        </div>
+        </div>
+        <div role="tabpanel" id="dp-terms_conditions" aria-labelledby="dt-terms_conditions" hidden>
+        <div class="as-fgrid">
+          <div class="as-f">
+            <label class="as-f__label" for="s-terms_conditions-ar">الشروط والأحكام بالعربية</label>
+            <textarea class="as-textarea" id="s-terms_conditions-ar" name="terms_conditions:ar" rows="8" data-rich></textarea>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-terms_conditions-en">الشروط والأحكام بالإنجليزية</label>
+            <textarea class="as-textarea" id="s-terms_conditions-en" name="terms_conditions:en" rows="8" data-rich dir="ltr"></textarea>
+          </div>
+        </div>
+        </div>
+        <div role="tabpanel" id="dp-about_us_app" aria-labelledby="dt-about_us_app" hidden>
+        <div class="as-fgrid">
+          <div class="as-f">
+            <label class="as-f__label" for="s-about_us_app-ar">عن التطبيق بالعربية</label>
+            <textarea class="as-textarea" id="s-about_us_app-ar" name="about_us_app:ar" rows="8" data-rich></textarea>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-about_us_app-en">عن التطبيق بالإنجليزية</label>
+            <textarea class="as-textarea" id="s-about_us_app-en" name="about_us_app:en" rows="8" data-rich dir="ltr"></textarea>
+          </div>
+        </div>
+        </div>
+        <div role="tabpanel" id="dp-rights_users" aria-labelledby="dt-rights_users" hidden>
+        <div class="as-fgrid">
+          <div class="as-f">
+            <label class="as-f__label" for="s-rights_users-ar">حقوق وواجبات صاحب العمل بالعربية</label>
+            <textarea class="as-textarea" id="s-rights_users-ar" name="rights_users:ar" rows="8" data-rich></textarea>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-rights_users-en">حقوق وواجبات صاحب العمل بالإنجليزية</label>
+            <textarea class="as-textarea" id="s-rights_users-en" name="rights_users:en" rows="8" data-rich dir="ltr"></textarea>
+          </div>
+        </div>
+        </div>
+        <div role="tabpanel" id="dp-rights_maids" aria-labelledby="dt-rights_maids" hidden>
+        <div class="as-fgrid">
+          <div class="as-f">
+            <label class="as-f__label" for="s-rights_maids-ar">حقوق وواجبات العمالة بالعربية</label>
+            <textarea class="as-textarea" id="s-rights_maids-ar" name="rights_maids:ar" rows="8" data-rich></textarea>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-rights_maids-en">حقوق وواجبات العمالة بالإنجليزية</label>
+            <textarea class="as-textarea" id="s-rights_maids-en" name="rights_maids:en" rows="8" data-rich dir="ltr"></textarea>
+          </div>
+        </div>
+        </div>
+        <div role="tabpanel" id="dp-return_conditions" aria-labelledby="dt-return_conditions" hidden>
+        <div class="as-fgrid">
+          <div class="as-f">
+            <label class="as-f__label" for="s-return_conditions-ar">شروط الاسترجاع بالعربية</label>
+            <textarea class="as-textarea" id="s-return_conditions-ar" name="return_conditions:ar" rows="8" data-rich></textarea>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="s-return_conditions-en">شروط الاسترجاع بالإنجليزية</label>
+            <textarea class="as-textarea" id="s-return_conditions-en" name="return_conditions:en" rows="8" data-rich dir="ltr"></textarea>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="as-form__aside">
+    <nav class="as-card as-formnav" data-form-nav aria-label="أقسام النموذج">
+      <div class="as-formnav__state"><span>اكتمال البيانات المطلوبة</span><span class="as-num" data-form-pct>0%</span></div>
+      <div class="as-formnav__bar"><div class="as-pbar as-pbar--success"><span class="as-pbar__track"><span style="width:0"></span></span></div></div>
+      <ol></ol>
+    </nav>
+    <p class="as-card as-help"><strong>يُحفظ في نفس المكان</strong>هذه هي إعدادات الشاشة القديمة نفسها: ما تحفظه هنا يظهر في التصميم القديم وفي الموقع فورًا.</p>
+  </aside>
+
+  <div class="as-formbar">
+    <span class="as-formbar__state" data-form-state aria-live="polite"></span>
+    <div class="as-formbar__acts">
+      <button class="as-btn as-btn--primary" type="submit"><i class="fa-solid fa-check"></i>حفظ الإعدادات</button>
+    </div>
+  </div>
+</form>
+  </main>
+</div>
+</div>
+<script src="../assets/admin/custom/asuss-ui.js"></script>
+<script src="../kit/quick-search-mock.js"></script>
+<script src="../assets/admin/custom/quick-search.js"></script>
+<script src="../assets/admin/custom/asuss-forms.js"></script>
+<script src="../kit/kit.js"></script>
+</body>
+</html>

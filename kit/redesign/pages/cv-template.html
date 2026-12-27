@@ -1,0 +1,71 @@
+<!-- قالب السيرة الذاتية: القالب واحد لكل الأقسام (مركز السير). يطابق شاشة أسس: لون + حقول تُخفى + سطر أسفل السيرة + معاينة. -->
+<div class="as-pagehead">
+  <div>
+    <h2>قالب السيرة الذاتية</h2>
+    <p>شكل صورة السيرة التي تُولَّد لكل عاملة من بياناتها وتُرسل للعميل من جلسات الإرسال. القالب واحد لكل الأقسام.</p>
+  </div>
+</div>
+
+<form class="as-form" data-as-form data-done="cv-template.html" data-saved="تم حفظ القالب. تُحدَّث السير تلقائيًا خلال دقائق." action="#" method="post" novalidate>
+  <div class="as-form__main">
+    <section class="as-fsec" id="sec-theme" aria-labelledby="sec-theme-t">
+      <header class="as-fsec__head"><span class="as-fsec__n">1</span><div><h3 id="sec-theme-t">لون القالب</h3><p>لون الترويسة والعناوين في صورة السيرة.</p></div></header>
+      <div class="as-fsec__body">
+        <div class="as-cvtheme" role="radiogroup" aria-label="لون القالب">
+          <label class="as-cvtheme__opt"><input type="radio" name="theme" value="blue" checked><span class="as-cvtheme__sw" style="background:linear-gradient(135deg, #191936, #1d70b7)" aria-hidden="true"></span><span>أزرق</span></label>
+          <label class="as-cvtheme__opt"><input type="radio" name="theme" value="green"><span class="as-cvtheme__sw" style="background:linear-gradient(135deg, #0f2e24, #15885f)" aria-hidden="true"></span><span>أخضر</span></label>
+          <label class="as-cvtheme__opt"><input type="radio" name="theme" value="burgundy"><span class="as-cvtheme__sw" style="background:linear-gradient(135deg, #2b0f1a, #9d2348)" aria-hidden="true"></span><span>عنابي</span></label>
+          <label class="as-cvtheme__opt"><input type="radio" name="theme" value="gold"><span class="as-cvtheme__sw" style="background:linear-gradient(135deg, #2a2110, #a8791c)" aria-hidden="true"></span><span>ذهبي</span></label>
+          <label class="as-cvtheme__opt"><input type="radio" name="theme" value="gray"><span class="as-cvtheme__sw" style="background:linear-gradient(135deg, #1f2933, #4b5c6b)" aria-hidden="true"></span><span>رمادي</span></label>
+        </div>
+      </div>
+    </section>
+    <section class="as-fsec" id="sec-fields" aria-labelledby="sec-fields-t">
+      <header class="as-fsec__head"><span class="as-fsec__n">2</span><div><h3 id="sec-fields-t">ما يظهر في السيرة</h3><p>الاسم والجنسية والديانة والعمر والحالة الاجتماعية والخبرة والصورة ورقم السيرة تظهر دائمًا.</p></div></header>
+      <div class="as-fsec__body">
+        <div class="as-cvtoggles">
+          <label class="as-switch"><span class="as-switch__txt"><strong>الراتب الشهري</strong></span><input type="checkbox" role="switch" name="show_salary" value="1" checked></label>
+          <label class="as-switch"><span class="as-switch__txt"><strong>تاريخ الميلاد</strong></span><input type="checkbox" role="switch" name="show_birth_date" value="1" checked></label>
+          <label class="as-switch"><span class="as-switch__txt"><strong>الطول والوزن</strong></span><input type="checkbox" role="switch" name="show_body" value="1" checked></label>
+          <label class="as-switch"><span class="as-switch__txt"><strong>تفاصيل جواز السفر</strong></span><input type="checkbox" role="switch" name="show_passport" value="1" checked></label>
+          <label class="as-switch"><span class="as-switch__txt"><strong>اللغات</strong></span><input type="checkbox" role="switch" name="show_languages" value="1" checked></label>
+          <label class="as-switch"><span class="as-switch__txt"><strong>المهارات</strong></span><input type="checkbox" role="switch" name="show_skills" value="1" checked></label>
+          <label class="as-switch"><span class="as-switch__txt"><strong>تفاصيل الخبرة</strong></span><input type="checkbox" role="switch" name="show_experience" value="1" checked></label>
+          <label class="as-switch"><span class="as-switch__txt"><strong>رمز QR لفيديو العاملة (إن وُجد)</strong></span><input type="checkbox" role="switch" name="show_video" value="1" checked></label>
+        </div>
+      </div>
+    </section>
+    <section class="as-fsec" id="sec-footer" aria-labelledby="sec-footer-t">
+      <header class="as-fsec__head"><span class="as-fsec__n">3</span><div><h3 id="sec-footer-t">سطر أسفل السيرة</h3><p>نص قصير يظهر أسفل كل سيرة، مثل رقم الحجز والاستفسار.</p></div></header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid">
+          <div class="as-f as-f--full">
+            <label class="as-f__label" for="cvt-footer">النص (اختياري)</label>
+            <input class="as-input" id="cvt-footer" name="footer_text" maxlength="120" value="" placeholder="مثال: للحجز والاستفسار 9200XXXXX">
+            <p class="as-f__hint">حتى 120 حرفًا.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="as-form__aside">
+    <section class="as-card as-cvprev" aria-labelledby="cvt-prev-t">
+      <div class="as-card__head"><h3 id="cvt-prev-t">معاينة</h3><span class="as-badge as-badge--warning"><span class="as-num">1106 / 1107</span> جاهزة</span></div>
+      <div class="as-card__body">
+        <div class="as-cvprev__img" role="img" aria-label="معاينة سيرة"></div>
+        <p class="as-f__hint">سيرة <bdi>MARY WANJIKU</bdi> (<span class="as-num">#1386</span>) بالإعدادات المحفوظة.</p>
+        <p class="as-dnote as-dnote--info" style="margin:12px 0 0"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> <span>السير غير الجاهزة تُولَّد تلقائيًا في الخلفية كل 10 دقائق، أو فورًا عند إرسالها.</span></p>
+      </div>
+    </section>
+  </aside>
+
+  <div class="as-formbar">
+    <span class="as-formbar__state" data-form-state aria-live="polite"></span>
+    <div class="as-formbar__acts">
+      <button class="as-btn as-btn--primary" type="submit"><i class="fa-solid fa-check"></i>حفظ القالب</button>
+    </div>
+  </div>
+</form>
+<!-- scripts -->
+<script src="../assets/admin/custom/asuss-forms.js"></script>

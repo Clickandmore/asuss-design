@@ -232,7 +232,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var CANCEL_ST = ['release', 'suspend', 'unavailable', 'stalled', 'backout', 'archive'].map(function (k) { return { id: k, label: CV_ACT[k].label, tone: k === 'backout' || k === 'stalled' ? 'warning' : k === 'suspend' ? 'danger' : 'neutral' }; });
   var DL_ST = [{ id: 'ready', label: 'جاهز', tone: 'success' }, { id: 'processing', label: 'قيد التجهيز', tone: 'info' }, { id: 'expired', label: 'انتهى', tone: 'neutral', more: true }, { id: 'failed', label: 'فشل', tone: 'danger', more: true }];
   var SUP_ST = [{ id: 'pending', label: 'بانتظار الاعتماد', tone: 'warning' }, { id: 'approved', label: 'معتمد', tone: 'success' }, { id: 'rejected', label: 'مرفوض', tone: 'neutral', more: true }, { id: 'expired', label: 'انتهت مدته', tone: 'neutral', more: true }];
-  var INT_ST = [{ id: 'pending', label: 'بانتظار المراجعة', tone: 'warning' }, { id: 'linked', label: 'مربوط', tone: 'success' }, { id: 'ignored', label: 'متجاهَل', tone: 'neutral' }, { id: 'failed', label: 'فشل الإرسال', tone: 'danger' }];
+  var INT_TYPES = [{ id: 'contract', label: 'ربط مساند', tone: 'warning' }, { id: 'worker', label: 'سيرة', tone: 'warning' }, { id: 'client', label: 'عميل', tone: 'warning' }, { id: 'agency', label: 'مكتب خارجي', tone: 'warning' }, { id: 'lookup', label: 'قائمة مرجعية', tone: 'warning' }, { id: 'booking', label: 'حجز', tone: 'warning' }, { id: 'outbox', label: 'تبليغ لم يُرسل إلى CVHub', tone: 'danger' }, { id: 'merge', label: 'دمج قوائم', tone: 'danger' }];
   var DEPT_OPT = [['rec', 'الاستقدام'], ['rent', 'التأجير'], ['ops', 'التشغيل'], ['care', 'خدمة العملاء'], ['fin', 'المالية'], ['admin', 'الإدارة']];
 
   var ENTITIES = [
@@ -1108,62 +1108,31 @@ document.addEventListener('DOMContentLoaded', function () {
 
     /* ================= الإدارة: البيانات الأساسية وسجل الربط ================= */
     {
-      id: 'lookups', tab: 'القوائم المرجعية', title: 'القوائم المرجعية', one: 'العنصر', dept: 'الإدارة', group: 'البيانات الأساسية', icon: 'fa-list-ul', total: 57,
-      desc: 'الجنسيات والدول والمدن والمناطق والديانات والحالات الاجتماعية والمهارات واللغات والأسباب. المكرر يُدمج، والقديم يُعطَّل ولا يُحذف.',
+      // asuss: عرض موحد للقوائم الست (v2.lookups.index). الإضافة والتعديل في شاشة كل قائمة، والإظهار/الإخفاء بمسارها القديم.
+      // «الحالة» بمعناها في أسس: الجنسية «تظهر في الموقع»، الديانة والمهارة «ظاهر»، الدولة «مفعّلة». المهن والباقات بلا حالة.
+      id: 'lookups', tab: 'القوائم المرجعية', title: 'القوائم المرجعية', one: 'العنصر', dept: 'الإدارة', group: 'البيانات الأساسية', icon: 'fa-list-ul', total: 64,
+      desc: 'الجنسيات والمهن والباقات والديانات والمهارات والدول في مكان واحد. الإضافة والتعديل من شاشة كل قائمة.',
       searchHint: 'الاسم بالعربية أو الإنجليزية أو الرمز',
-      create: { label: 'عنصر جديد', route: '/admin/lookups/create' },
-      statuses: [{ id: 'active', label: 'مفعّل', tone: 'success' }, { id: 'disabled', label: 'معطّل', tone: 'neutral' }], sort: ['used', 'desc'],
-      filters: [
-        { key: 'list', label: 'القائمة', all: 'كل القوائم', options: [['nat', 'الجنسيات'], ['country', 'الدول'], ['city', 'المدن'], ['region', 'المناطق'], ['religion', 'الديانات'], ['marital', 'الحالات الاجتماعية'], ['skill', 'المهارات'], ['lang', 'اللغات'], ['reason', 'الأسباب']] },
-        { key: 'src', label: 'المصدر', all: 'كل المصادر', options: [['cvhub', 'CVHub'], ['asuss', 'أسس']] }
-      ],
-      flags: [{ key: 'dup', label: 'مكرر محتمل', icon: 'fa-clone' }, { key: 'unused', label: 'غير مستخدم', icon: 'fa-circle-minus' }],
+      create: { label: 'إضافة أو تعديل', route: '/dashboard/v2/lookups' },
+      statuses: [{ id: 'nat', label: 'الجنسيات', tone: 'info' }, { id: 'job', label: 'المهن', tone: 'info' }, { id: 'pkg', label: 'الباقات', tone: 'info' }, { id: 'religion', label: 'الديانات', tone: 'info' }, { id: 'skill', label: 'المهارات', tone: 'info' }, { id: 'country', label: 'الدول', tone: 'info' }],
+      sort: ['name', 'asc'],
+      filters: [{ key: 'state', label: 'الحالة', all: 'كل الحالات', options: [['on', 'ظاهر أو مفعّل'], ['off', 'مخفي أو معطّل']] }],
       columns: [
-        { key: 'name', label: 'العنصر', fixed: true, primary: true, sort: 'name', render: function (r) { return R.two(r.ar, r.en, { mainHtml: esc(r.ar) + (r.dup ? ' <span class="as-flag" title="مكرر مع ' + esc(r.dupOf) + '"><i class="fa-solid fa-clone"></i></span>' : '') + (r.pricing ? ' ' + R.badge('يحتاج تسعير', 'warning') : '') }); } },
-        { key: 'list', label: 'القائمة', render: function (r) { return esc(r.list); } },
+        { key: 'name', label: 'العنصر', fixed: true, primary: true, sort: 'name', render: function (r) { return R.two(r.ar, r.en); } },
+        { key: 'list', label: 'القائمة', render: function (r) { return R.tag(r.list); } },
         { key: 'code', label: 'الرمز', render: function (r) { return r.code ? '<span class="as-num">' + esc(r.code) + '</span>' : R.none(); } },
-        { key: 'used', label: 'الاستخدام', num: true, sort: 'used', render: function (r) { return r.used ? R.n(r.used) : R.none('0'); } },
-        { key: 'src', label: 'المصدر', render: function (r) { return r.src === 'cvhub' ? R.tag('CVHub', 'fa-link') : R.tag('أسس'); } },
-        { key: 'status', label: 'الحالة', render: function (r) { return R.badge(r.status === 'active' ? 'مفعّل' : 'معطّل', r.status === 'active' ? 'success' : 'neutral'); } }
+        { key: 'used', label: 'السير', num: true, sort: 'used', render: function (r) { return r.used === null ? R.none() : R.n(r.used); } },
+        { key: 'state', label: 'الحالة', render: function (r) { return r.on === null ? R.none() : R.badge(r.stateLabel, r.on ? 'success' : 'neutral'); } }
       ],
-      drawerTitle: function (r) { return esc(r.ar) + ' ' + R.badge(r.status === 'active' ? 'مفعّل' : 'معطّل', r.status === 'active' ? 'success' : 'neutral'); },
+      drawerTitle: function (r) { return esc(r.ar) + ' ' + R.tag(r.list); },
       detail: function (r) {
-        return (r.dup ? R.note('<i class="fa-solid fa-clone"></i> يبدو مكررًا مع «' + esc(r.dupOf) + '». الدمج ينقل كل الإشارات (' + r.used + ') إلى العنصر الباقي ويحفظ هذا الاسم بديلًا له.', 'warning') : '') +
-          (r.pricing ? R.note('<i class="fa-solid fa-tag"></i> جنسية جديدة من CVHub: تحتاج تسعيرًا من المالية قبل استخدامها في عقد.', 'warning') : '') +
-          R.section('العنصر', R.dl([['القائمة', r.list], ['بالعربية', r.ar], ['بالإنجليزية', r.en], ['الرمز', r.code ? '<span class="as-num">' + esc(r.code) + '</span>' : '', !!r.code], ['الاستخدام', r.used + ' سجل'], ['المصدر', r.src === 'cvhub' ? 'CVHub' : 'أسس']])) +
-          '<p class="as-dsec__p">أسماء أسس وترجماتها لا تتغير عند الربط أو إعادة المزامنة.</p>';
+        return R.section('العنصر', R.dl([['القائمة', r.list], ['بالعربية', r.ar], ['بالإنجليزية', r.en], ['الرمز', r.code ? '<span class="as-num">' + esc(r.code) + '</span>' : '—', !!r.code], ['السير', r.used === null ? '—' : String(r.used)], ['الحالة', r.on === null ? '—' : r.stateLabel]])) +
+          '<p class="as-dsec__p">التعديل والحذف من شاشة «' + esc(r.list) + '» نفسها.</p>';
       },
       actions: function (r) {
-        var mates = { 'Islam': ['مسلمة', 'مسيحية', 'أخرى'], 'Babysitting': ['رعاية الأطفال', 'رعاية كبار السن', 'التنظيف'] }[r.ar] || ['اختر من نفس القائمة'];
-        return (r.dup ? [{ label: 'دمج مع عنصر آخر', icon: 'fa-code-merge', reasons: mates, reasonLabel: 'العنصر الباقي', hint: 'تُنقل كل الإشارات إليه، ولا يُحذف شيء.' }] : []).concat([{ label: 'تعديل التسمية', icon: 'fa-pen' }, { label: r.status === 'active' ? 'تعطيل' : 'تفعيل', icon: 'fa-power-off' }]);
+        var t = { nat: ['إخفاء من الموقع', 'إظهار في الموقع'], religion: ['إخفاء', 'إظهار'], skill: ['إخفاء', 'إظهار'], country: ['تعطيل', 'تفعيل'] }[r.status];
+        return [{ label: 'تعديل في ' + r.list, icon: 'fa-pen' }].concat(t ? [{ label: r.on ? t[0] : t[1], icon: 'fa-power-off' }] : []);
       }
-    },
-    {
-      id: 'templates', tab: 'قوالب السير', title: 'قوالب السير الذاتية', one: 'القالب', dept: 'الإدارة', group: 'البيانات الأساسية', icon: 'fa-file-image', total: 5,
-      desc: 'شكل صورة السيرة المولّدة لكل جنسية. تغيير القالب يعيد توليد صور السير التي تستخدمه.',
-      searchHint: 'اسم القالب أو الجنسية',
-      create: { label: 'قالب جديد', route: '/admin/cv-templates/create' },
-      statuses: [{ id: 'active', label: 'مفعّل', tone: 'success' }, { id: 'draft', label: 'مسودة', tone: 'warning' }, { id: 'disabled', label: 'معطّل', tone: 'neutral' }], sort: ['used', 'desc'],
-      columns: [
-        { key: 'name', label: 'القالب', fixed: true, primary: true, sort: 'name', render: function (r) { return R.two(r.name, r.layout, { mainHtml: esc(r.name) + (r.def ? ' ' + R.badge('الافتراضي', 'info') : '') }); } },
-        { key: 'nats', label: 'الجنسيات', render: function (r) { return esc(r.nats); } },
-        { key: 'lang', label: 'اللغة', render: function (r) { return esc(r.lang); } },
-        { key: 'used', label: 'السير', num: true, sort: 'used', render: function (r) { return r.used ? R.n(r.used) : R.none('0'); } },
-        { key: 'updated', label: 'آخر تعديل', render: function (r) { return R.two(R.ago(r.updatedAgo), r.updated, { subNum: true }); } },
-        { key: 'status', label: 'الحالة', render: function (r) { return R.badge({ active: 'مفعّل', draft: 'مسودة', disabled: 'معطّل' }[r.status], { active: 'success', draft: 'warning', disabled: 'neutral' }[r.status]); } }
-      ],
-      card: function (r) {
-        return '<div class="as-rcard__photo"><span class="as-ava as-ava--xl" aria-hidden="true"><i class="fa-solid fa-file-image"></i></span><span class="as-rcard__status">' + R.badge({ active: 'مفعّل', draft: 'مسودة', disabled: 'معطّل' }[r.status], { active: 'success', draft: 'warning', disabled: 'neutral' }[r.status]) + '</span></div>' +
-          '<div class="as-rcard__body"><h4>' + esc(r.name) + '</h4><p>' + esc(r.nats) + '</p><div class="as-rcard__tags">' + R.tag(r.layout) + R.tag(r.fields + ' حقلًا') + '</div>' +
-          '<div class="as-rcard__foot"><span><span class="as-num">' + r.used + '</span> سيرة</span></div></div>';
-      },
-      drawerTitle: function (r) { return esc(r.name); },
-      detail: function (r) {
-        return R.section('القالب', R.dl([['الجنسيات', r.nats], ['التخطيط', r.layout], ['الحقول الظاهرة', r.fields + ' حقلًا'], ['اللغة', r.lang], ['السير التي تستخدمه', String(r.used)], ['آخر تعديل', R.date(r.updated), true]])) +
-          '<p class="as-dsec__p">تعديل القالب يعيد توليد صورة السيرة لكل السير التي تستخدمه.</p>';
-      },
-      actions: function (r) { return [{ label: 'تعديل القالب', icon: 'fa-pen' }, { label: 'معاينة على سيرة', icon: 'fa-eye' }].concat(r.def ? [] : [{ label: 'تعيين افتراضيًا', icon: 'fa-star' }]); },
-      more: function (r) { return [{ label: 'نسخ القالب', icon: 'fa-copy' }, { label: r.status === 'disabled' ? 'تفعيل' : 'تعطيل', icon: 'fa-power-off', sep: true }]; }
     },
     {
       id: 'reasons', tab: 'أسباب الإلغاء والإيقاف', title: 'أسباب الإلغاء والإيقاف', one: 'السبب', dept: 'الإدارة', group: 'البيانات الأساسية', icon: 'fa-table-cells', total: 22,
@@ -1183,44 +1152,31 @@ document.addEventListener('DOMContentLoaded', function () {
       actions: function (r) { return [{ label: 'تعديل الإجراءات', icon: 'fa-table-cells' }, { label: r.status === 'active' ? 'تعطيل' : 'تفعيل', icon: 'fa-power-off' }]; }
     },
     {
-      id: 'integration', tab: 'سجل الربط', title: 'سجل الربط', one: 'سجل الربط', dept: 'الإدارة', group: 'البيانات الأساسية', icon: 'fa-right-left', total: 470,
-      alert: { n: 17, label: 'بانتظار المراجعة' },
-      desc: 'كل ما وصل من CVHub أو أُرسل إليه ولم يكتمل وحده: يقرّر فيه شخص بالربط أو الإنشاء أو التجاهل. لا تظهر هنا أي بيانات هوية.',
-      searchHint: 'رقم السجل، المرجع أو السبب',
-      create: { label: 'مزامنة الآن', route: '/admin/cvhub/sync' },
-      statuses: INT_ST, sort: ['age', 'asc'],
-      range: { label: 'التاريخ' },
-      filters: [
-        { key: 'type', label: 'النوع', all: 'كل الأنواع', options: [['worker', 'عاملة'], ['contract', 'عقد'], ['client', 'عميل'], ['agency', 'مكتب'], ['lookup', 'قائمة مرجعية'], ['inbox', 'رسالة واردة'], ['outbox', 'رسالة صادرة']] },
-        { key: 'why', label: 'سبب المراجعة', all: 'كل الأسباب', options: [['ambiguous', 'مطابقة ملتبسة'], ['missing', 'مرجع ناقص'], ['identity', 'تعارض هوية'], ['local_cancel', 'عقد ملغى محليًا'], ['source_cancel', 'عقد ملغى من المصدر'], ['link_failed', 'فشل ربط مساند في المصدر'], ['status', 'حالة عاملة غير معروفة'], ['media', 'فشل تنزيل الوسائط'], ['merge', 'تعارض عند الدمج'], ['reason', 'سبب الإلغاء غير محدد'], ['rejected', 'رفضه CVHub'], ['contract_changed', 'تغيّر العقد في المصدر']] }
-      ],
+      // asuss: «سجل الربط» = مراجعة CVHub (cv-center.cvhub-review.index، قسم الاستقدام). الحالات التي تحتاج شخصًا فقط؛ لكل حالة سببها والمطلوب.
+      id: 'integration', tab: 'سجل الربط', title: 'سجل الربط', one: 'الحالة', dept: 'الإدارة', group: 'البيانات الأساسية', icon: 'fa-right-left', total: 31,
+      alert: { n: 31, label: 'تحتاج مراجعة' },
+      desc: 'كل ما وصل من CVHub أو أُرسل إليه ولم يكتمل وحده. لكل حالة سببها والمطلوب لحلها.',
+      searchHint: 'المرجع أو اسم العاملة',
+      statuses: INT_TYPES, sort: ['age', 'asc'],
       columns: [
-        { key: 'ref', label: 'السجل', fixed: true, primary: true, sort: 'id', render: function (r) { return R.two(r.ref, r.at, { num: true, subNum: true }); } },
-        { key: 'type', label: 'النوع', render: function (r) { return R.tag(r.type, { worker: 'fa-id-card', contract: 'fa-file-signature', client: 'fa-user', agency: 'fa-building-flag', lookup: 'fa-list-ul', inbox: 'fa-arrow-down', outbox: 'fa-arrow-up' }[r.typeKey]); } },
-        { key: 'label', label: 'من CVHub', render: function (r) { return '<span class="as-num">' + esc(r.label) + '</span>'; } },
-        { key: 'local', label: 'في أسس', render: function (r) { return r.local ? esc(r.local) : R.none('غير مربوط'); } },
-        { key: 'why', label: 'السبب', render: function (r) { return r.why ? '<span class="as-wait"><i class="fa-solid fa-circle-info"></i>' + esc(r.why) + '</span>' : R.none(); } },
-        { key: 'tries', label: 'المحاولات', num: true, render: function (r) { return R.n(r.tries); } },
-        { key: 'status', label: 'الحالة', render: function (r) { return sb(INT_ST, r.status); } }
+        { key: 'type', label: 'الحالة', fixed: true, primary: true, render: function (r) { return R.two(r.type, (r.typeKey === 'merge' ? '' : 'CVHub ') + r.ref + (r.musaned ? ' · مساند ' + r.musaned : ''), { subNum: true }); } },
+        { key: 'maid', label: 'العاملة', render: function (r) { return r.maid ? '<bdi>' + esc(r.maid) + '</bdi>' : R.none(); } },
+        { key: 'contract', label: 'العقد', render: function (r) { return r.contract ? '<span class="as-num">#' + r.contract + '</span>' : R.none(); } },
+        { key: 'title', label: 'المشكلة', render: function (r) { return '<span class="as-wait"><i class="fa-solid fa-circle-info"></i>' + esc(r.title) + '</span>'; } },
+        { key: 'todo', label: 'المطلوب', render: function (r) { return esc(r.todo); } },
+        { key: 'at', label: 'التاريخ', sort: 'age', render: function (r) { return R.two(R.ago(r.age), r.at, { subNum: true }); } }
       ],
-      drawerTitle: function (r) { return 'سجل <span class="as-num">' + esc(r.ref) + '</span> ' + sb(INT_ST, r.status); },
+      drawerTitle: function (r) { return esc(r.type) + ' <span class="as-num">' + esc(r.ref) + '</span>'; },
       detail: function (r) {
-        var tip = { 'مطابقة ملتبسة': 'وُجد أكثر من سجل مطابق. اختر السجل الصحيح؛ لا يُنشأ أو يُدمج شيء تلقائيًا.', 'مرجع ناقص': 'جنسية أو مكتب أو عنصر قائمة بلا مقابل في أسس. اربطه أو أنشئه ثم أعد المحاولة.',
-          'تعارض هوية': 'الهوية والجوال يشيران إلى عميلين مختلفين. صحّح بيانات العميل في أسس ثم أعد المحاولة.', 'عقد ملغى محليًا': 'رقم مساند يخص عقدًا ملغى في أسس، وإلغاء أسس هو المرجع.',
-          'عقد ملغى من المصدر': 'ألغاه CVHub. راجع العقد المحلي؛ لا يُنفّذ أي إجراء مالي تلقائيًا.', 'سبب الإلغاء غير محدد': 'CVHub يطلب سببًا من قائمته. اختر السبب ثم أعد الإرسال.' }[r.why];
-        return (r.status === 'failed' ? R.note('<i class="fa-solid fa-circle-exclamation"></i> فشل الإرسال بعد ' + r.tries + ' محاولات. راجع السبب مع CVHub قبل إعادة المحاولة (المرجع <span class="as-num">' + esc(r.reqId) + '</span>).', 'danger') : '') +
-          (tip ? R.note('<i class="fa-solid fa-circle-info"></i> ' + tip, 'warning') : '') +
-          R.section('السجل', R.dl([['النوع', r.type], ['من CVHub', '<span class="as-num">' + esc(r.label) + '</span>', true], ['في أسس', r.local || 'غير مربوط'], ['السبب', r.why], ['المحاولات', String(r.tries)], ['التاريخ', R.date(r.at), true]])) +
-          '<p class="as-dsec__p">لا يُعرض محتوى الرسالة ولا أرقام الهوية أو الجوال أو الجواز.</p>';
+        return R.note('<i class="fa-solid fa-circle-info"></i> ' + esc(r.todo), r.typeKey === 'merge' ? 'danger' : 'warning') +
+          R.section('الحالة', R.dl([['النوع', r.type], ['المشكلة', r.title], ['المرجع', '<span class="as-num">' + esc(r.ref) + '</span>', true], ['العاملة', r.maid || '—'], ['العقد', r.contract ? '#' + r.contract : '—'], ['التاريخ', R.date(r.at), true]])) +
+          '<p class="as-dsec__p">«تمت المراجعة» يخرج الحالة من القائمة، وأي تغيير جديد من CVHub على نفس السجل يعيدها.</p>';
       },
       actions: function (r) {
-        if (r.status === 'failed') return [{ label: 'إعادة المحاولة', icon: 'fa-rotate' }, { label: 'تجاهل', icon: 'fa-eye-slash', reasons: ['سُوّي يدويًا مع CVHub', 'رسالة قديمة لم تعد لازمة'] }];
-        if (r.status === 'ignored') return [{ label: 'إعادة إلى المراجعة', icon: 'fa-rotate-left' }];
-        if (r.status === 'linked') return [{ label: 'فتح السجل في أسس', icon: 'fa-up-right-from-square' }];
         var out = [];
-        if (r.typeKey !== 'inbox' && r.typeKey !== 'outbox') out.push({ label: 'ربط بسجل موجود', icon: 'fa-link', reasons: { worker: ['سيرة #4107', 'سيرة #3982'], contract: ['عقد #301', 'عقد #288'], client: ['عميل #3511', 'عميل #2790'], agency: ['Golden Hands Agency', 'Trust Manpower Agency'], lookup: ['اختر من القائمة المقابلة'] }[r.typeKey], reasonLabel: 'السجل في أسس', hint: 'المرشحون بنفس الجواز أو الهوية أو رقم مساند.' });
-        if (r.typeKey === 'lookup' || r.typeKey === 'agency') out.push({ label: 'إنشاء في أسس', icon: 'fa-plus' });
-        out.push({ label: 'إعادة المحاولة', icon: 'fa-rotate' }, { label: 'تجاهل', icon: 'fa-eye-slash', reasons: ['سجل تجريبي', 'مكرر سُوّي يدويًا', 'خارج نطاق الربط'] });
+        if (r.retry) out.push({ label: 'إعادة المحاولة', icon: 'fa-rotate-right' });
+        if (r.typeKey === 'merge') out.push({ label: 'تنفيذ الدمج (للمدير)', icon: 'fa-code-merge' });
+        out.push({ label: r.typeKey === 'merge' ? 'تجاهل الدمج' : 'تمت المراجعة', icon: 'fa-check' });
         return out;
       }
     }

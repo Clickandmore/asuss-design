@@ -163,10 +163,29 @@
       "group": "التشغيل",
       "sample_rows": true
     },
-    "settings": {
+    "settings-site": {
+      "href": "screens/settings-site.html",
       "route": "/admin/settings",
+      "title": "إعدادات النظام — بيانات الموقع",
+      "view": "resources/views/admin/ingaz/settings/index.v2.blade.php (settings.index)",
+      "group": "الإدارة",
+      "sample_rows": false,
+      "redesign": true
+    },
+    "settings-extra": {
+      "href": "screens/settings-extra.html",
+      "route": "/dash/settings",
+      "title": "إعدادات النظام — إعدادات إضافية",
+      "view": "resources/views/admin/settings/index.v2.blade.php (dash.settings)",
+      "group": "الإدارة",
+      "sample_rows": false,
+      "redesign": true
+    },
+    "settings": {
+      "href": "screens/settings.html",
+      "route": "/dashboard/v2/settings/cv",
       "title": "إعدادات النظام — السير الذاتية والمكاتب",
-      "view": "resources/views/admin/ingaz/settings/index.blade.php (تبويب جديد: settings/partials/cvhub.blade.php) + new_settings",
+      "view": "resources/views/v2/settings/cv.blade.php (v2.settings.cv، التصميم الجديد فقط) + App\\Support\\CvOperationSettings",
       "group": "الإدارة",
       "sample_rows": false,
       "redesign": true
@@ -279,20 +298,20 @@
     },
     "cv-lookups": {
       "href": "screens/records.html#lookups",
-      "route": "/admin/records#lookups",
+      "route": "/dashboard/v2/lookups",
       "title": "القوائم المرجعية",
-      "view": "records/index.blade.php + JSON: Admin\\Records\\LookupsController@index (جديد)",
+      "view": "resources/views/v2/lookups/index.blade.php (v2.lookups.index) + App\\Support\\V2\\LookupList",
       "group": "CVHub — السير والمكاتب",
       "sample_rows": true,
       "redesign": true
     },
-    "cv-templates": {
-      "href": "screens/records.html#templates",
-      "route": "/admin/records#templates",
-      "title": "قوالب السير الذاتية",
-      "view": "records/index.blade.php + JSON: Admin\\Records\\CvTemplatesController@index (جديد)",
+    "cv-template": {
+      "href": "screens/cv-template.html",
+      "route": "/admin/cv-center/recruitment/template",
+      "title": "قالب السيرة الذاتية",
+      "view": "resources/views/admin/ingaz/cv-center/template.v2.blade.php (cv-center.template) + App\\Support\\CvTemplateSettings",
       "group": "CVHub — السير والمكاتب",
-      "sample_rows": true,
+      "sample_rows": false,
       "redesign": true
     },
     "cv-reasons": {
@@ -305,10 +324,10 @@
       "redesign": true
     },
     "cv-integration": {
-      "href": "screens/records.html#integration/pending",
-      "route": "/admin/records#integration",
-      "title": "سجل الربط (مرحلة انتقالية)",
-      "view": "records/index.blade.php + JSON: Admin\\Records\\CvHubLinksController@index (يقرأ cvhub_record_links وcvhub_inbox/outbox)",
+      "href": "screens/records.html#integration",
+      "route": "/admin/cv-center/recruitment/cvhub-review",
+      "title": "سجل الربط",
+      "view": "resources/views/admin/ingaz/cv-center/cvhub-review.v2.blade.php (cv-center.cvhub-review.index) + App\\Services\\CvHub\\CvHubReviewList",
       "group": "CVHub — السير والمكاتب",
       "sample_rows": true,
       "redesign": true

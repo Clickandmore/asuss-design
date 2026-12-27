@@ -1,0 +1,102 @@
+<!-- إعدادات إضافية في أسس (dash.settings): نفس الحقول، الحفظ POST dash.settings.store. -->
+<div class="as-pagehead">
+  <div>
+    <h2>إعدادات النظام</h2>
+    <p>الضمان وبيانات التحويل البنكي وسداد، والخدمات المفعلة، والنافذة المنبثقة في الموقع.</p>
+  </div>
+</div>
+
+<nav class="as-rectabs" aria-label="أقسام الإعدادات">
+  <a class="as-rectab" href="settings-site.html" aria-selected="false"><i class="fa-solid fa-globe" aria-hidden="true"></i><span>بيانات الموقع</span></a>
+  <a class="as-rectab" href="settings-extra.html" aria-selected="true"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span>إعدادات إضافية</span></a>
+  <a class="as-rectab" href="settings.html" aria-selected="false"><i class="fa-solid fa-id-card" aria-hidden="true"></i><span>السير الذاتية والمكاتب</span></a>
+</nav>
+
+<form class="as-form" data-as-form data-done="settings-extra.html" data-saved="تم حفظ الإعدادات." action="#" method="post" enctype="multipart/form-data" novalidate>
+  <div class="as-form__main">
+    <section class="as-fsec" id="sec-gen" aria-labelledby="sec-gen-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">1</span>
+        <div><h3 id="sec-gen-t">الضمان</h3><p>مدة الضمان الافتراضية للعقود الجديدة.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid">
+          <div class="as-f">
+            <label class="as-f__label" for="x-war">مدة الضمان <span class="as-req" aria-hidden="true">*</span></label>
+            <div class="as-ig"><input class="as-input" id="x-war" name="warrenty_period" type="number" min="0" dir="ltr" inputmode="numeric" value="90" required><span class="as-ig__add">يومًا</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="as-fsec" id="sec-pay" aria-labelledby="sec-pay-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">2</span>
+        <div><h3 id="sec-pay-t">بيانات التحويل</h3><p>تظهر للعميل عند اختيار الدفع بالتحويل أو سداد.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid">
+          <div class="as-f">
+            <label class="as-f__label" for="x-bank">بيانات التحويل البنكي</label>
+            <textarea class="as-textarea" id="x-bank" name="bank_transfer_data" rows="5" data-rich>البنك الأهلي — آيبان SA00 0000 0000 0000 0000</textarea>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="x-sadad">بيانات سداد</label>
+            <textarea class="as-textarea" id="x-sadad" name="sadad_transfer_data" rows="5" data-rich>رقم المفوتر 000</textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="as-fsec" id="sec-feat" aria-labelledby="sec-feat-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">3</span>
+        <div><h3 id="sec-feat-t">الخدمات</h3><p>تشغيل الخدمات أو إيقافها لكل الموظفين والعملاء.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <label class="as-switch">
+          <span class="as-switch__txt"><strong>توصيل العاملة</strong><span>طلبات توصيل العاملة للعميل ومتابعة السائق والتوقيع عند الاستلام.</span></span>
+          <input type="checkbox" role="switch" name="maid_delivery_enabled" value="1" checked>
+        </label>
+        <div class="as-setlinks">
+          <a class="as-btn as-btn--secondary as-btn--sm" href="#"><i class="fa-solid fa-mobile-screen"></i>خدمات التطبيق</a>
+          <a class="as-btn as-btn--secondary as-btn--sm" href="#"><i class="fa-solid fa-graduation-cap"></i>إعدادات التدريب</a>
+        </div>
+      </div>
+    </section>
+    <section class="as-fsec" id="sec-pop" aria-labelledby="sec-pop-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">4</span>
+        <div><h3 id="sec-pop-t">النافذة المنبثقة</h3><p>صورة تظهر لزائر الموقع مرة واحدة عند فتح الرئيسية.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <label class="as-switch">
+          <span class="as-switch__txt"><strong>إظهار النافذة المنبثقة</strong><span>بدون صورة لا تظهر حتى لو كانت مفعلة.</span></span>
+          <input type="checkbox" role="switch" name="show_popup" value="1">
+        </label>
+        <div class="as-fgrid">
+          <div class="as-f">
+            <span class="as-f__label">صورة النافذة</span>
+            <div class="as-setimg"><span class="as-setimg__cur"><i class="fa-solid fa-image" aria-hidden="true"></i>الحالي</span><label class="as-drop as-drop--photo"><input type="file" name="popup_image" accept="image/*"><span class="as-drop__icon"><i class="fa-solid fa-image"></i></span><span class="as-drop__txt"><strong>اختر صورة جديدة</strong><span>JPEG أو PNG، عرض 800 تقريبًا</span></span></label></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="as-form__aside">
+    <nav class="as-card as-formnav" data-form-nav aria-label="أقسام النموذج">
+      <div class="as-formnav__state"><span>اكتمال البيانات المطلوبة</span><span class="as-num" data-form-pct>0%</span></div>
+      <div class="as-formnav__bar"><div class="as-pbar as-pbar--success"><span class="as-pbar__track"><span style="width:0"></span></span></div></div>
+      <ol></ol>
+    </nav>
+    <p class="as-card as-help"><strong>يُحفظ في نفس المكان</strong>نفس إعدادات الشاشة القديمة: الضمان وبيانات التحويل تظهر للعميل فور الحفظ.</p>
+  </aside>
+
+  <div class="as-formbar">
+    <span class="as-formbar__state" data-form-state aria-live="polite"></span>
+    <div class="as-formbar__acts">
+      <button class="as-btn as-btn--primary" type="submit"><i class="fa-solid fa-check"></i>حفظ الإعدادات</button>
+    </div>
+  </div>
+</form>
+<!-- scripts -->
+<script src="../assets/admin/custom/asuss-forms.js"></script>
