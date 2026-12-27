@@ -1,0 +1,107 @@
+<!-- إعدادات قائمة صغيرة: تصنيفات التعاميم وفئاتها. تبويبان، وإضافة وتعديل في نفس الصفحة (حقول قليلة). -->
+<div class="as-pagehead">
+  <div>
+    <a class="as-back" href="records.html#circulars"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>التعاميم</a>
+    <h2>تصنيفات التعاميم</h2>
+    <p>التصنيف نوع التعميم، والفئة جهته أو مجاله. اللون والأيقونة يظهران مع التعميم في القوائم.</p>
+  </div>
+</div>
+
+<div class="as-tabs as-rtabs" role="tablist" aria-label="نوع القائمة" data-as-tabs>
+  <button type="button" role="tab" id="tab-cls" aria-controls="p-cls" aria-selected="true">التصنيفات <span class="as-nav__count as-num">4</span></button>
+  <button type="button" role="tab" id="tab-cat" aria-controls="p-cat" aria-selected="false">الفئات <span class="as-nav__count as-num">4</span></button>
+</div>
+
+<div class="as-rpanel" role="tabpanel" id="p-cls" aria-labelledby="tab-cls">
+  <div class="as-grid as-grid--split">
+    <section class="as-card">
+      <header class="as-card__head"><div><h3>التصنيفات</h3><p>نوع التعميم: قرار، تعديل نظامي، إشعار ...</p></div></header>
+      <div class="as-rscroll">
+        <table class="as-table">
+          <thead><tr><th>التصنيف</th><th>التعاميم</th><th>الحالة</th><th><span class="as-sr">إجراءات</span></th></tr></thead>
+          <tbody>
+            <tr><td><span class="as-tag"><i class="fa-solid fa-gavel" style="color:#b42318" aria-hidden="true"></i>قرار</span></td><td class="as-num">7</td><td><span class="as-badge as-badge--success">مفعّل</span></td><td><div class="as-cir-acts"><button class="as-btn as-btn--ghost as-btn--sm" type="button" data-edit><i class="fa-solid fa-pen"></i>تعديل</button><button class="as-iconbtn as-iconbtn--sm" type="button" aria-label="حذف" data-del="7"><i class="fa-regular fa-trash-can"></i></button></div></td></tr>
+            <tr><td><span class="as-tag"><i class="fa-solid fa-scale-balanced" style="color:#7a5af8" aria-hidden="true"></i>تعديل نظامي</span></td><td class="as-num">4</td><td><span class="as-badge as-badge--success">مفعّل</span></td><td><div class="as-cir-acts"><button class="as-btn as-btn--ghost as-btn--sm" type="button" data-edit><i class="fa-solid fa-pen"></i>تعديل</button><button class="as-iconbtn as-iconbtn--sm" type="button" aria-label="حذف" data-del="4"><i class="fa-regular fa-trash-can"></i></button></div></td></tr>
+            <tr><td><span class="as-tag"><i class="fa-solid fa-bell" style="color:#1570ef" aria-hidden="true"></i>إشعار</span></td><td class="as-num">5</td><td><span class="as-badge as-badge--success">مفعّل</span></td><td><div class="as-cir-acts"><button class="as-btn as-btn--ghost as-btn--sm" type="button" data-edit><i class="fa-solid fa-pen"></i>تعديل</button><button class="as-iconbtn as-iconbtn--sm" type="button" aria-label="حذف" data-del="5"><i class="fa-regular fa-trash-can"></i></button></div></td></tr>
+            <tr><td><span class="as-tag"><i class="fa-solid fa-list-ol" style="color:#0e9384" aria-hidden="true"></i>تعليمات</span></td><td><span class="as-none">0</span></td><td><span class="as-badge as-badge--neutral">معطّل</span></td><td><div class="as-cir-acts"><button class="as-btn as-btn--ghost as-btn--sm" type="button" data-edit><i class="fa-solid fa-pen"></i>تعديل</button><button class="as-iconbtn as-iconbtn--sm" type="button" aria-label="حذف" data-del="0"><i class="fa-regular fa-trash-can"></i></button></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="as-card__foot"><p class="as-f__hint" style="margin:0">حذف تصنيف مستخدم في تعاميم يعطّله فقط، ويبقى ظاهرًا على تعاميمه القديمة.</p></div>
+    </section>
+
+    <form class="as-card" data-term-form novalidate>
+      <header class="as-card__head"><div><h3 data-term-title>إضافة تصنيف</h3><p>يظهر في نموذج التعميم وفلاتر القوائم.</p></div></header>
+      <div class="as-card__body">
+        <div class="as-fgrid">
+          <div class="as-f as-f--full">
+            <label class="as-f__label" for="t-name">الاسم <span class="as-req" aria-hidden="true">*</span></label>
+            <input class="as-input" id="t-name" name="name" maxlength="150" required placeholder="مثال: قرار">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="t-color">اللون</label>
+            <input class="as-input" id="t-color" name="color" type="color" value="#1570ef">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="t-sort">الترتيب</label>
+            <input class="as-input" id="t-sort" name="sort_order" type="number" min="0" dir="ltr" value="0">
+          </div>
+          <div class="as-f as-f--full">
+            <span class="as-f__label">الأيقونة</span>
+            <div class="as-icons" role="radiogroup" aria-label="الأيقونة">
+              <label><input type="radio" name="icon" value="fa fa-gavel" checked><i class="fa-solid fa-gavel" aria-hidden="true"></i><span class="as-sr">مطرقة</span></label>
+              <label><input type="radio" name="icon" value="fa fa-bell"><i class="fa-solid fa-bell" aria-hidden="true"></i><span class="as-sr">جرس</span></label>
+              <label><input type="radio" name="icon" value="fa fa-bullhorn"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span class="as-sr">مكبر صوت</span></label>
+              <label><input type="radio" name="icon" value="fa fa-file-text"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><span class="as-sr">ملف</span></label>
+              <label><input type="radio" name="icon" value="fa fa-users"><i class="fa-solid fa-users" aria-hidden="true"></i><span class="as-sr">موظفون</span></label>
+              <label><input type="radio" name="icon" value="fa fa-money"><i class="fa-solid fa-coins" aria-hidden="true"></i><span class="as-sr">مالية</span></label>
+              <label><input type="radio" name="icon" value="fa fa-cogs"><i class="fa-solid fa-gears" aria-hidden="true"></i><span class="as-sr">تشغيل</span></label>
+              <label><input type="radio" name="icon" value="fa fa-balance-scale"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i><span class="as-sr">نظام</span></label>
+            </div>
+            <p class="as-f__hint">في النظام: كل أيقونات «اختيار الأيقونة» القديمة مجمّعة بنفس مجموعاتها، مع بحث.</p>
+          </div>
+          <label class="as-switch as-f--full" data-term-active hidden>
+            <span class="as-switch__txt"><strong>مفعّل</strong><span>المعطّل لا يظهر عند إنشاء تعميم جديد.</span></span>
+            <input type="checkbox" role="switch" name="is_active" value="1" checked>
+          </label>
+        </div>
+      </div>
+      <div class="as-card__foot as-rask__acts"><button type="submit" class="as-btn as-btn--primary">حفظ</button><button type="button" class="as-btn as-btn--ghost" data-term-reset hidden>إلغاء التعديل</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="as-rpanel" role="tabpanel" id="p-cat" aria-labelledby="tab-cat" hidden>
+  <section class="as-card">
+    <header class="as-card__head"><div><h3>الفئات</h3><p>جهة التعميم أو مجاله: موارد بشرية، مالية، تشغيل ...</p></div></header>
+    <div class="as-rscroll">
+      <table class="as-table">
+        <thead><tr><th>الفئة</th><th>التعاميم</th><th>الحالة</th><th><span class="as-sr">إجراءات</span></th></tr></thead>
+        <tbody>
+          <tr><td><span class="as-tag"><i class="fa-solid fa-users" style="color:#c11574" aria-hidden="true"></i>موارد بشرية</span></td><td class="as-num">6</td><td><span class="as-badge as-badge--success">مفعّل</span></td><td><div class="as-cir-acts"><button class="as-btn as-btn--ghost as-btn--sm" type="button" data-edit><i class="fa-solid fa-pen"></i>تعديل</button></div></td></tr>
+          <tr><td><span class="as-tag"><i class="fa-solid fa-coins" style="color:#027a48" aria-hidden="true"></i>مالية</span></td><td class="as-num">3</td><td><span class="as-badge as-badge--success">مفعّل</span></td><td><div class="as-cir-acts"><button class="as-btn as-btn--ghost as-btn--sm" type="button" data-edit><i class="fa-solid fa-pen"></i>تعديل</button></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <p class="as-f__hint">نموذج الإضافة والتعديل نفسه بجانب القائمة، كما في «التصنيفات».</p>
+</div>
+
+<!-- scripts -->
+<script>
+  // الكيت فقط: «تعديل» يملأ النموذج بالسطر. في asuss يرسل لنفس مسارات التصنيفات القديمة.
+  var form = document.querySelector('[data-term-form]');
+  document.addEventListener('click', function (e) {
+    var ed = e.target.closest('[data-edit]'), del = e.target.closest('[data-del]');
+    if (ed) {
+      var tr = ed.closest('tr');
+      form.querySelector('[name=name]').value = tr.querySelector('.as-tag').textContent.trim();
+      form.querySelector('[data-term-title]').textContent = 'تعديل «' + form.querySelector('[name=name]').value + '»';
+      form.querySelector('[data-term-active]').hidden = false; form.querySelector('[data-term-reset]').hidden = false;
+      form.querySelector('[name=name]').focus();
+    }
+    if (del) AsUI.toast(+del.dataset.del ? 'التصنيف مستخدم في ' + del.dataset.del + ' تعاميم، فعُطّل ولم يُحذف.' : 'تم حذف التصنيف.');
+  });
+  form.querySelector('[data-term-reset]').addEventListener('click', function () { form.reset(); form.querySelector('[data-term-title]').textContent = 'إضافة تصنيف'; this.hidden = true; form.querySelector('[data-term-active]').hidden = true; });
+  form.addEventListener('submit', function (ev) { ev.preventDefault(); AsUI.toast('تم الحفظ (في النظام).'); });
+</script>

@@ -345,6 +345,54 @@
       "group": "بوابة المكتب الخارجي",
       "sample_rows": false,
       "redesign": true
+    },
+    "circulars": {
+      "route": "/admin/circulars",
+      "title": "التعاميم",
+      "view": "resources/views/admin/ingaz/circulars/index.blade.php",
+      "group": "التعاميم",
+      "sample_rows": true,
+      "redesign": true
+    },
+    "circular": {
+      "route": "/admin/circulars/{id}",
+      "title": "تعميم (صفحة السجل)",
+      "view": "resources/views/admin/ingaz/circulars/show.blade.php",
+      "group": "التعاميم",
+      "sample_rows": false,
+      "redesign": true
+    },
+    "circular-create": {
+      "route": "/admin/circulars/create",
+      "title": "تعميم جديد",
+      "view": "resources/views/admin/ingaz/circulars/create.blade.php  (وedit.blade.php للمسودة)",
+      "group": "التعاميم",
+      "sample_rows": false,
+      "redesign": true
+    },
+    "circular-terms": {
+      "route": "/admin/circulars/taxonomy",
+      "title": "تصنيفات التعاميم",
+      "view": "resources/views/admin/ingaz/circulars/taxonomy.blade.php",
+      "group": "التعاميم",
+      "sample_rows": false,
+      "redesign": true
+    },
+    "my-circulars": {
+      "route": "/admin/my-circulars",
+      "title": "تعاميمي",
+      "view": "resources/views/admin/ingaz/circulars/my/index.blade.php",
+      "group": "التعاميم",
+      "sample_rows": true,
+      "redesign": true
+    },
+    "my-circular": {
+      "route": "/admin/my-circulars/{id}",
+      "title": "تعميم للموظف (القراءة والرد)",
+      "view": "resources/views/admin/ingaz/circulars/my/show.blade.php",
+      "group": "التعاميم",
+      "sample_rows": false,
+      "redesign": true
     }
   }
 }

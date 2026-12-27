@@ -201,6 +201,14 @@ document.addEventListener('DOMContentLoaded', function () {
     { id: 'paid', label: 'مسدد', tone: 'success' }, { id: 'done', label: 'مكتمل', tone: 'neutral', more: true }, { id: 'rejected', label: 'مرفوض', tone: 'danger', more: true }
   ];
   /* ---------- المهام ---------- */
+  var CIR_ST = [{ id: 'draft', label: 'مسودة', tone: 'neutral' }, { id: 'published', label: 'منشور', tone: 'success' }, { id: 'closed', label: 'مغلق', tone: 'info' }];
+  var MY_ST = [{ id: 'pending', label: 'لم يتم الرد', tone: 'warning' }, { id: 'read', label: 'تمت القراءة', tone: 'info' }, { id: 'responded', label: 'تمت الاستجابة', tone: 'success' }, { id: 'late', label: 'متأخر', tone: 'danger' }];
+  var CIR_CLS = [['decision', 'قرار'], ['policy', 'تعديل نظامي'], ['notice', 'إشعار'], ['instruction', 'تعليمات']];
+  var CIR_CAT = [['hr', 'موارد بشرية'], ['finance', 'مالية'], ['ops', 'تشغيل'], ['sales', 'مبيعات']];
+  var TERM_COLOR = { 'قرار': '#b42318', 'تعديل نظامي': '#7a5af8', 'إشعار': '#1570ef', 'تعليمات': '#0e9384', 'موارد بشرية': '#c11574', 'مالية': '#027a48', 'تشغيل': '#b54708', 'مبيعات': '#175cd3' };
+  var TERM_ICON = { 'قرار': 'fa-gavel', 'تعديل نظامي': 'fa-scale-balanced', 'إشعار': 'fa-bell', 'تعليمات': 'fa-list-ol', 'موارد بشرية': 'fa-users', 'مالية': 'fa-coins', 'تشغيل': 'fa-gears', 'مبيعات': 'fa-handshake' };
+  // a term keeps the color and icon chosen for it in «تصنيفات التعاميم»
+  function termTag(name) { return '<span class="as-tag"><i class="fa-solid ' + (TERM_ICON[name] || 'fa-tag') + '" style="color:' + (TERM_COLOR[name] || '#667085') + '" aria-hidden="true"></i>' + esc(name) + '</span>'; }
   var TASK_ST = [
     { id: 'pending', label: 'لم تبدأ', tone: 'neutral' }, { id: 'progress', label: 'قيد التنفيذ', tone: 'info' },
     { id: 'done', label: 'مكتملة', tone: 'success' }
@@ -744,6 +752,81 @@ document.addEventListener('DOMContentLoaded', function () {
         return r.status === 'done' ? [{ label: 'إعادة فتح', icon: 'fa-rotate-left' }]
           : [{ label: r.status === 'pending' ? 'بدء التنفيذ' : 'تم الإنجاز', icon: r.status === 'pending' ? 'fa-play' : 'fa-check' }, { label: 'إضافة تعليق', icon: 'fa-comment' }];
       }
+    },
+    /* ================= الرئيسية: التعاميم ================= */
+    {
+      id: 'circulars', tab: 'التعاميم', title: 'التعاميم', one: 'التعميم', dept: 'الرئيسية', group: 'التعاميم', icon: 'fa-bullhorn', total: 18,
+      desc: 'التعليمات والقرارات والإشعارات التي تُرسل للموظفين ويُلزمون بالاطّلاع عليها والرد.',
+      searchHint: 'رقم التعميم أو عنوانه أو نصه',
+      create: { label: 'تعميم جديد', href: 'circular-create.html' },
+      statuses: CIR_ST, sort: ['id', 'desc'],
+      range: { label: 'تاريخ الإنشاء' },
+      filters: [
+        { key: 'emp', label: 'الموظف المستلم', all: 'كل الموظفين', options: STAFF },
+        { key: 'cls', label: 'التصنيف', all: 'كل التصنيفات', options: CIR_CLS },
+        { key: 'cat', label: 'الفئة', all: 'كل الفئات', options: CIR_CAT },
+        { key: 'aud', label: 'المستلمون', all: 'كل المستلمين', options: [['all', 'الجميع'], ['specific', 'مستخدمون محددون'], ['none', 'حفظ فقط']] },
+        { key: 'rtype', label: 'نوع الاستجابة', all: 'كل أنواع الاستجابة', options: [['acknowledge', 'قراءة وتأكيد بتوقيع إلكتروني'], ['reply', 'كتابة رد مع مرفقات']] },
+        { key: 'enf', label: 'توقيت الاستجابة', all: 'كل التوقيتات', options: [['immediate', 'استجابة مباشرة عند الفتح'], ['deadline', 'مهلة محددة للاستجابة']] }
+      ],
+      flags: [{ key: 'awaiting', label: 'بانتظار الرد', icon: 'fa-hourglass-half' }, { key: 'late', label: 'فيه متأخرون', icon: 'fa-triangle-exclamation' }],
+      columns: [
+        { key: 'title', label: 'التعميم', fixed: true, primary: true, sort: 'id', render: function (r) { return R.two(r.title, r.ref + ' · ' + r.created, { subNum: true }); } },
+        { key: 'cls', label: 'التصنيف', render: function (r) { return termTag(r.cls); } },
+        { key: 'cat', label: 'الفئة', render: function (r) { return r.cat ? termTag(r.cat) : R.none(); } },
+        { key: 'resp', label: 'الاستجابة', render: function (r) { return R.two(r.rtype === 'acknowledge' ? 'توقيع إلكتروني' : 'رد مع مرفقات', r.enf === 'immediate' ? 'عند الفتح' : 'خلال مهلة'); } },
+        { key: 'rcp', label: 'المستلمون', render: function (r) {
+          if (r.aud === 'none') return R.none('حفظ فقط');
+          if (r.status === 'draft') return R.two(r.total + ' مستلم', 'لم يُرسل بعد');
+          return R.two(r.done + ' من ' + r.total + ' ردّوا', '', { subHtml: r.lateN ? '<span class="as-late">' + r.lateN + ' متأخر</span>' : '' });
+        } },
+        { key: 'status', label: 'الحالة', render: function (r) { return sb(CIR_ST, r.status); } }
+      ],
+      drawerTitle: function (r) { return esc(r.title) + ' ' + sb(CIR_ST, r.status); },
+      detail: function (r) {
+        return (r.lateN ? R.note('<i class="fa-solid fa-circle-exclamation"></i> ' + r.lateN + ' مستلم تجاوز موعد الاستجابة.', 'danger') : '') +
+          R.section('التعميم', R.dl([['رقم التعميم', '<span class="as-num">' + esc(r.ref) + '</span>', true], ['التصنيف', r.cls], ['الفئة', r.cat || ''], ['المستلمون', { all: 'الجميع', specific: 'مستخدمون محددون', none: 'حفظ فقط' }[r.aud]],
+            ['نوع الاستجابة', r.rtype === 'acknowledge' ? 'قراءة وتأكيد بتوقيع إلكتروني' : 'كتابة رد مع مرفقات'], ['توقيت الاستجابة', r.enf === 'immediate' ? 'استجابة مباشرة عند الفتح' : 'مهلة محددة للاستجابة'],
+            ['موعد الاستجابة', r.due ? R.date(r.due) : '', !!r.due], ['أنشأه', r.by], ['تاريخ الإنشاء', R.date(r.created), true]])) +
+          (r.status !== 'draft' && r.aud !== 'none' ? R.section('الاستجابة', R.dl([['تمت الاستجابة', r.done + ' من ' + r.total], ['متأخر', String(r.lateN)]])) : '');
+      },
+      actions: function (r) {
+        var out = [{ label: 'فتح التعميم', icon: 'fa-up-right-from-square', href: 'circular.html' }];
+        if (r.status === 'draft') out.push({ label: 'نشر التعميم', icon: 'fa-paper-plane' }, { label: 'تعديل', icon: 'fa-pen', href: 'circular-create.html' });
+        if (r.status === 'published') out.push({ label: 'تصدير المستلمين', icon: 'fa-file-csv' });
+        return out;
+      },
+      more: function (r) {
+        return (r.status === 'published' ? [{ label: 'إغلاق التعميم', icon: 'fa-lock' }] : []).concat([{ label: 'حذف', icon: 'fa-trash', sep: true, danger: true }]);
+      }
+    },
+    {
+      id: 'my-circulars', tab: 'تعاميمي', title: 'تعاميمي', one: 'التعميم', dept: 'الرئيسية', group: 'التعاميم', icon: 'fa-envelope-open-text', total: 9,
+      alert: { n: 2, label: 'بانتظار ردك' },
+      desc: 'التعاميم المرسلة إليك. افتح التعميم واقرأه ثم أرسل استجابتك قبل موعدها.',
+      searchHint: 'رقم التعميم أو عنوانه',
+      statuses: MY_ST, sort: ['id', 'desc'],
+      filters: [
+        { key: 'cls', label: 'التصنيف', all: 'كل التصنيفات', options: CIR_CLS },
+        { key: 'cat', label: 'الفئة', all: 'كل الفئات', options: CIR_CAT }
+      ],
+      columns: [
+        { key: 'title', label: 'التعميم', fixed: true, primary: true, sort: 'id', render: function (r) { return R.two(r.title, r.ref + ' · ' + r.sent, { subNum: true, mainHtml: esc(r.title) + (r.blocking ? ' ' + R.badge('مطلوب الآن', 'danger') : '') }); } },
+        { key: 'cls', label: 'التصنيف', render: function (r) { return termTag(r.cls); } },
+        { key: 'resp', label: 'المطلوب', render: function (r) { return esc(r.rtype === 'acknowledge' ? 'توقيع إلكتروني' : 'رد مع مرفقات'); } },
+        { key: 'due', label: 'الموعد', render: function (r) {
+          if (r.status === 'responded') return R.two(r.at, 'تمت الاستجابة', { num: true });
+          if (r.enf === 'immediate') return R.two('عند الفتح', '');
+          return R.two(r.due, '', { num: true, subHtml: r.status === 'late' ? '<span class="as-late">متأخر ' + R.days(-r.left) + '</span>' : 'باقي ' + R.days(r.left) });
+        } },
+        { key: 'status', label: 'الحالة', render: function (r) { return sb(MY_ST, r.status); } }
+      ],
+      drawerTitle: function (r) { return esc(r.title) + ' ' + sb(MY_ST, r.status); },
+      detail: function (r) {
+        return (r.status === 'late' ? R.note('<i class="fa-solid fa-circle-exclamation"></i> انتهت مهلة الاستجابة لهذا التعميم. يمكنك الرد الآن وسيُسجَّل متأخرًا.', 'danger') : '') +
+          R.section('التعميم', R.dl([['رقم التعميم', '<span class="as-num">' + esc(r.ref) + '</span>', true], ['التصنيف', r.cls], ['المطلوب', r.rtype === 'acknowledge' ? 'قراءة وتأكيد بتوقيع إلكتروني' : 'كتابة رد مع مرفقات'], ['تاريخ الإرسال', R.date(r.sent), true]]));
+      },
+      actions: function (r) { return [{ label: r.status === 'responded' ? 'عرض التعميم' : 'فتح والرد', icon: r.status === 'responded' ? 'fa-eye' : 'fa-reply', href: 'my-circular.html' }]; }
     },
     {
       id: 'employees', tab: 'الموظفون', title: 'الموظفون', one: 'الموظف', dept: 'الإدارة', icon: 'fa-id-badge', total: 39,

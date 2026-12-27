@@ -1,0 +1,107 @@
+<!-- صفحة تعميم للموظف: يقرأ ثم يستجيب (توقيع أو رد). تُفتح من «تعاميمي»، أو تلقائيًا إذا كان التعميم «استجابة مباشرة عند الفتح». -->
+<div class="as-pagehead">
+  <div>
+    <a class="as-back" href="records.html#my-circulars"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>تعاميمي</a>
+    <h2>تعديل مواعيد الدوام في رمضان <span class="as-badge as-badge--info">تمت القراءة</span></h2>
+    <p><span class="as-num">CIR-00118</span> · <span class="as-tag"><i class="fa-solid fa-gavel" style="color:#b42318" aria-hidden="true"></i>قرار</span> · من ريم العتيبي · <span class="as-num">2026-11-18 09:30</span></p>
+  </div>
+</div>
+
+<!-- تعميم «استجابة مباشرة»: تنبيه أحمر وفيه «لا يمكنك متابعة العمل في النظام حتى تستجيب». -->
+<div class="as-dnote as-dnote--warning as-rnote"><i class="fa-regular fa-clock"></i> <span>آخر موعد للاستجابة <strong class="as-num">2026-11-25 17:00</strong> · باقي يومان.</span></div>
+
+<div class="as-rpage">
+  <div class="as-rpage__main as-rpanel">
+    <section class="as-card">
+      <header class="as-card__head"><div><h3>نص التعميم</h3></div></header>
+      <div class="as-card__body as-prose">
+        <p>تقرر أن يكون الدوام خلال شهر رمضان من الساعة العاشرة صباحًا حتى الرابعة عصرًا، لجميع الإدارات والفروع.</p>
+        <p>على مديري الإدارات تنظيم جداول المناوبة لخدمة العملاء بعد الإفطار، وإرسالها للموارد البشرية قبل بداية الشهر.</p>
+      </div>
+    </section>
+    <section class="as-card">
+      <header class="as-card__head"><div><h3>المرفقات</h3></div></header>
+      <div class="as-card__body">
+        <ul class="as-files">
+          <li><i class="fa-regular fa-file-pdf" aria-hidden="true"></i><a class="as-files__name as-lnk" href="#">جدول-الدوام.pdf</a><span class="as-files__size as-num">212 KB</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- الاستجابة: توقيع (acknowledge). الرد (reply) تحته في نفس الصفحة للعرض فقط. -->
+    <form class="as-card" id="respond" novalidate>
+      <header class="as-card__head"><div><h3>التأكيد والتوقيع</h3><p>بتوقيعك تؤكد أنك قرأت التعميم وفهمته وتلتزم به.</p></div></header>
+      <div class="as-card__body">
+        <div class="as-sign" data-sign>
+          <canvas aria-label="مساحة التوقيع"></canvas>
+          <span class="as-sign__hint">وقّع هنا بالفأرة أو بإصبعك</span>
+          <button class="as-btn as-btn--ghost as-btn--sm as-sign__clear" type="button" data-sign-clear><i class="fa-solid fa-eraser"></i>مسح</button>
+          <input type="hidden" name="signature">
+        </div>
+      </div>
+      <div class="as-card__foot as-rask__acts"><button class="as-btn as-btn--primary" type="submit"><i class="fa-solid fa-signature"></i>تأكيد وتوقيع</button></div>
+    </form>
+
+    <form class="as-card" data-reply novalidate>
+      <header class="as-card__head"><div><h3>الرد على التعميم</h3><p>للتعاميم التي تطلب «كتابة رد مع مرفقات».</p></div></header>
+      <div class="as-card__body">
+        <div class="as-f">
+          <span class="as-f__label">هل ستُرفق ملفات؟ <span class="as-req" aria-hidden="true">*</span></span>
+          <div class="as-choices as-choices--sm" role="radiogroup" aria-label="هل ستُرفق ملفات؟">
+            <label class="as-choice"><input type="radio" name="has_attachment" value="1"><span class="as-choice__txt"><strong>نعم، سأرفق ملفات</strong></span></label>
+            <label class="as-choice"><input type="radio" name="has_attachment" value="0" checked><span class="as-choice__txt"><strong>لا، رد مكتوب فقط</strong></span></label>
+          </div>
+        </div>
+        <div class="as-f">
+          <label class="as-f__label" for="r-body"><span data-show-if="has_attachment=1">نص الرد</span><span data-show-if="has_attachment=0">ملاحظات</span> <span class="as-req" aria-hidden="true">*</span></label>
+          <textarea class="as-textarea" id="r-body" name="body" rows="4" required></textarea>
+        </div>
+        <div class="as-f" data-show-if="has_attachment=1">
+          <span class="as-f__label">الملفات <span class="as-req" aria-hidden="true">*</span></span>
+          <label class="as-drop"><input type="file" name="files[]" multiple><span class="as-drop__icon"><i class="fa-solid fa-paperclip"></i></span><span class="as-drop__txt"><strong>اسحب الملفات هنا أو اخترها</strong><span>حتى 10 ميجابايت للملف</span></span></label>
+        </div>
+      </div>
+      <div class="as-card__foot as-rask__acts"><button class="as-btn as-btn--primary" type="submit"><i class="fa-solid fa-paper-plane"></i>إرسال الرد</button></div>
+    </form>
+  </div>
+
+  <aside class="as-rpage__aside">
+    <section class="as-card">
+      <header class="as-card__head"><h3>المطلوب منك</h3></header>
+      <div class="as-card__body">
+        <dl class="as-dl as-dl--compact">
+          <div><dt>نوع الاستجابة</dt><dd>قراءة وتأكيد بتوقيع إلكتروني</dd></div>
+          <div><dt>توقيت الاستجابة</dt><dd>مهلة محددة للاستجابة</dd></div>
+          <div><dt>آخر موعد</dt><dd class="as-num">2026-11-25 17:00</dd></div>
+          <div><dt>قرأته</dt><dd class="as-num">2026-11-19 08:40</dd></div>
+        </dl>
+      </div>
+    </section>
+    <p class="as-card as-help"><strong>بعد الاستجابة</strong>يظهر ردك أو توقيعك هنا ولا يمكن تعديله، ويراه من أرسل التعميم.</p>
+  </aside>
+</div>
+
+<!-- scripts -->
+<script src="../assets/admin/custom/asuss-forms.js"></script>
+<script>
+  // الكيت: لوحة التوقيع. في asuss نفس السلوك في asuss-circulars.js، والتوقيع يُرسل صورة PNG في حقل signature.
+  document.querySelectorAll('[data-sign]').forEach(function (box) {
+    var c = box.querySelector('canvas'), ctx = c.getContext('2d'), down = false, drawn = false;
+    function fit() { var r = c.getBoundingClientRect(), d = window.devicePixelRatio || 1; c.width = r.width * d; c.height = r.height * d; ctx.scale(d, d); ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.strokeStyle = '#101828'; }
+    function pt(e) { var r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+    c.addEventListener('pointerdown', function (e) { down = true; c.setPointerCapture(e.pointerId); var p = pt(e); ctx.beginPath(); ctx.moveTo(p[0], p[1]); });
+    c.addEventListener('pointermove', function (e) { if (!down) return; var p = pt(e); ctx.lineTo(p[0], p[1]); ctx.stroke(); if (!drawn) { drawn = true; box.classList.add('is-signed'); } });
+    c.addEventListener('pointerup', function () { down = false; if (drawn) box.querySelector('[name=signature]').value = c.toDataURL('image/png'); });
+    box.querySelector('[data-sign-clear]').addEventListener('click', function () { ctx.clearRect(0, 0, c.width, c.height); drawn = false; box.classList.remove('is-signed'); box.querySelector('[name=signature]').value = ''; });
+    fit();
+  });
+  document.querySelectorAll('[data-reply]').forEach(function (f) {
+    function sync() { var v = (f.querySelector('[name=has_attachment]:checked') || {}).value; f.querySelectorAll('[data-show-if]').forEach(function (el) { el.hidden = el.dataset.showIf.split('=')[1] !== v; }); }
+    f.addEventListener('change', sync); sync();
+    f.addEventListener('submit', function (ev) { ev.preventDefault(); AsUI.toast('تم إرسال ردك.'); });
+  });
+  document.getElementById('respond').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    AsUI.toast(this.querySelector('[name=signature]').value ? 'تم تسجيل استجابتك.' : 'وقّع أولًا في المساحة المخصصة.');
+  });
+</script>

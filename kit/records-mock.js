@@ -279,6 +279,45 @@
                 };
             });
         },
+        circulars: function (r) {
+            var st = deal(r, { draft: 3, published: 12, closed: 3 });
+            var T = [['تعديل مواعيد الدوام في رمضان', 'decision', 'قرار', 'hr', 'موارد بشرية'], ['آلية جديدة لاعتماد سندات الصرف', 'policy', 'تعديل نظامي', 'finance', 'مالية'],
+                ['تحديث نموذج عقد الاستقدام', 'notice', 'إشعار', 'ops', 'تشغيل'], ['متابعة العقود المتأخرة في مساند يوميًا', 'instruction', 'تعليمات', 'ops', 'تشغيل'],
+                ['أسعار باقات التأجير الجديدة', 'notice', 'إشعار', 'sales', 'مبيعات'], ['سياسة الإجازات السنوية', 'policy', 'تعديل نظامي', 'hr', 'موارد بشرية'],
+                ['إغلاق العُهد قبل نهاية الشهر', 'decision', 'قرار', 'finance', 'مالية'], ['التعامل مع شكاوى العملاء خلال 24 ساعة', 'instruction', 'تعليمات', 'sales', 'مبيعات'],
+                ['الالتزام بزي العمل الموحد', 'decision', 'قرار', '', '']];
+            var awaitLeft = 7;
+            return st.map(function (s, i) {
+                var n = 118 - i, t = T[i % T.length], ago = int(r, 1, 90), by = pick(r, STAFF);
+                var aud = s === 'draft' && i % 3 === 0 ? 'none' : r() < .4 ? 'all' : 'specific', rtype = r() < .55 ? 'acknowledge' : 'reply', enf = r() < .3 ? 'immediate' : 'deadline';
+                var total = aud === 'none' ? 0 : aud === 'all' ? 39 : int(r, 3, 14);
+                var awaiting = s === 'published' && awaitLeft > 0 && awaitLeft--;
+                var done = s === 'draft' ? 0 : awaiting ? int(r, 0, total - 1) : total;
+                var lateN = awaiting && enf === 'deadline' && i % 2 ? int(r, 1, Math.max(1, total - done)) : 0;
+                var emps = STAFF.filter(function () { return r() < .6; }).map(function (x) { return x[0]; });
+                return {
+                    id: String(n), ref: 'CIR-' + String(n).padStart(5, '0'), status: s, title: t[0], cls: t[2], cat: t[4], aud: aud, rtype: rtype, enf: enf, total: total, done: done, lateN: lateN,
+                    due: enf === 'deadline' && s !== 'draft' ? iso(ago - int(r, 2, 10)) : '', by: by[1], created: iso(ago),
+                    _tone: lateN ? 'late' : '', _d: iso(ago),
+                    _f: { emp: emps, cls: t[1], cat: t[3], aud: aud, rtype: rtype, enf: enf }, _flags: { awaiting: !!awaiting, late: lateN > 0 },
+                    _q: [n, 'CIR-' + String(n).padStart(5, '0'), t[0]].join(' '), _s: { id: n }
+                };
+            });
+        },
+        'my-circulars': function (r) {
+            var st = deal(r, { pending: 2, read: 1, responded: 5, late: 1 });
+            var T = [['تعديل مواعيد الدوام في رمضان', 'decision', 'قرار', 'hr'], ['آلية جديدة لاعتماد سندات الصرف', 'policy', 'تعديل نظامي', 'finance'], ['تحديث نموذج عقد الاستقدام', 'notice', 'إشعار', 'ops'],
+                ['متابعة العقود المتأخرة في مساند يوميًا', 'instruction', 'تعليمات', 'ops'], ['سياسة الإجازات السنوية', 'policy', 'تعديل نظامي', 'hr']];
+            var blockLeft = 1;
+            return st.map(function (s, i) {
+                var n = 117 - i * 3, t = T[i % T.length], ago = int(r, 0, 60), enf = s === 'pending' && blockLeft > 0 && blockLeft-- ? 'immediate' : 'deadline', left = s === 'late' ? -int(r, 1, 6) : int(r, 1, 9);
+                return {
+                    id: String(n), ref: 'CIR-' + String(n).padStart(5, '0'), status: s, title: t[0], cls: t[2], rtype: i % 2 ? 'reply' : 'acknowledge', enf: enf, blocking: enf === 'immediate' && s !== 'responded',
+                    sent: iso(ago), due: iso(-left), left: left, at: iso(Math.max(0, ago - 1)),
+                    _tone: s === 'late' ? 'late' : '', _f: { cls: t[1], cat: t[3] }, _flags: {}, _q: [n, t[0]].join(' '), _s: { id: n }
+                };
+            });
+        },
         visits: function (r) {
             // hourly visits: 26 overdue and one not back at the shelter, as on the old screen
             var st = deal(r, { scheduled: 14, onway: 3, inprogress: 4, done: 8, missed: 26, cancelled: 3 }), noReturn = 1;

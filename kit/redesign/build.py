@@ -23,7 +23,9 @@ DEPTS = [
             ('لوحة المعلومات', 'dashboard.html', 'dashboard', None),
             ('التقارير', 'reports.html', 'reports', None),
             ('المهام', 'records.html#tasks', None, 6),
-            ('التعاميم', '#', None, None),
+            ('التعاميم', 'records.html#circulars', None, None),
+            ('تعاميمي', 'records.html#my-circulars', None, ('alert', 2)),
+            ('تصنيفات التعاميم', 'circular-terms.html', 'circular-terms', None),
         ]),
         ('اختصارات', [
             ('عقد استقدام جديد', 'recruitment-contract-create.html', None, None),
@@ -434,6 +436,11 @@ SCREENS = {
     'maid-create': {'title': 'سيرة ذاتية جديدة', 'crumbs': ['الاستقدام', 'السير الذاتية', 'سيرة ذاتية جديدة'], 'dept': 'rec'},
     'client-create': {'title': 'عميل جديد', 'crumbs': ['الاستقدام', 'العملاء', 'عميل جديد'], 'dept': 'rec', 'nav': 'records.html#clients'},
     'agency-create': {'title': 'مكتب خارجي جديد', 'crumbs': ['الاستقدام', 'المكاتب الخارجية', 'مكتب خارجي جديد'], 'dept': 'rec'},
+    # التعاميم: صفحة التعميم، نموذجه، صفحة الموظف للرد، والتصنيفات
+    'circular': {'title': 'تعميم CIR-00118', 'crumbs': ['الرئيسية', 'التعاميم', 'CIR-00118'], 'dept': 'home', 'nav': 'records.html#circulars'},
+    'circular-create': {'title': 'تعميم جديد', 'crumbs': ['الرئيسية', 'التعاميم', 'تعميم جديد'], 'dept': 'home', 'nav': 'records.html#circulars'},
+    'my-circular': {'title': 'تعميم CIR-00118', 'crumbs': ['الرئيسية', 'تعاميمي', 'CIR-00118'], 'dept': 'home', 'nav': 'records.html#my-circulars'},
+    'circular-terms': {'title': 'تصنيفات التعاميم', 'crumbs': ['الرئيسية', 'تصنيفات التعاميم'], 'dept': 'home'},
     'settings': {'title': 'إعدادات النظام', 'crumbs': ['الإدارة', 'إعدادات النظام'], 'dept': 'admin'},
     'role-edit': {'title': 'صلاحيات الأدوار', 'crumbs': ['الإدارة', 'المستخدمون والصلاحيات', 'صلاحيات الأدوار'], 'dept': 'admin'},
     # بوابة المكتب الخارجي (portal: True → short menu, agency account)

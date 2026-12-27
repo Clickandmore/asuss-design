@@ -1,0 +1,154 @@
+<!-- نموذج (DESIGN.md → «نموذج»): تعميم جديد أو تعديل مسودة. نفس حقول نموذج asuss القديم وأسمائها. -->
+<div class="as-pagehead">
+  <div>
+    <a class="as-back" href="records.html#circulars"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>التعاميم</a>
+    <h2>تعميم جديد</h2>
+    <p>احفظه مسودة لمراجعته، أو احفظه وأرسله للمستلمين الآن.</p>
+  </div>
+</div>
+
+<form class="as-form" data-as-form data-done="circular.html" data-saved="تم حفظ التعميم." action="#" method="post" enctype="multipart/form-data" novalidate>
+  <div class="as-form__main">
+    <section class="as-fsec" id="sec-content" aria-labelledby="sec-content-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">1</span>
+        <div><h3 id="sec-content-t">محتوى التعميم</h3><p>العنوان والنص كما سيقرؤهما الموظف.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid">
+          <div class="as-f as-f--full">
+            <label class="as-f__label" for="c-title">عنوان التعميم <span class="as-req" aria-hidden="true">*</span></label>
+            <input class="as-input" id="c-title" name="title" maxlength="255" required placeholder="مثال: تعديل مواعيد الدوام في رمضان">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="c-cls">التصنيف</label>
+            <select class="as-select" id="c-cls" name="classification_id"><option value="">بدون تصنيف</option><option value="1">قرار</option><option value="2">تعديل نظامي</option><option value="3">إشعار</option><option value="4">تعليمات</option></select>
+            <p class="as-f__hint">تُدار من <a class="as-lnk" href="circular-terms.html">تصنيفات التعاميم</a>.</p>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="c-cat">الفئة</label>
+            <select class="as-select" id="c-cat" name="category_id"><option value="">بدون فئة</option><option value="1">موارد بشرية</option><option value="2">مالية</option><option value="3">تشغيل</option><option value="4">مبيعات</option></select>
+          </div>
+          <div class="as-f as-f--full">
+            <label class="as-f__label" for="c-body">نص التعميم <span class="as-req" aria-hidden="true">*</span></label>
+            <textarea class="as-textarea" id="c-body" name="body" rows="8" required placeholder="اكتب نص التعميم"></textarea>
+          </div>
+          <div class="as-f as-f--full">
+            <span class="as-f__label">المرفقات</span>
+            <label class="as-drop"><input type="file" name="attachments[]" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg"><span class="as-drop__icon"><i class="fa-solid fa-paperclip"></i></span><span class="as-drop__txt"><strong>اسحب الملفات هنا أو اخترها</strong><span>PDF أو Word أو Excel أو صور، حتى 20 ملفًا و10 ميجابايت للملف</span></span></label>
+            <ul class="as-files" data-files>
+              <li><i class="fa-regular fa-file-pdf" aria-hidden="true"></i><span class="as-files__name">جدول-الدوام.pdf</span><span class="as-files__size as-num">212 KB</span><button class="as-iconbtn as-iconbtn--sm" type="button" aria-label="حذف المرفق"><i class="fa-regular fa-trash-can"></i></button></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="as-fsec" id="sec-rcp" aria-labelledby="sec-rcp-t">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">2</span>
+        <div><h3 id="sec-rcp-t">المستلمون</h3><p>لمن يُرسل التعميم عند النشر.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-f">
+          <span class="as-f__label">إرسال إلى <span class="as-req" aria-hidden="true">*</span></span>
+          <div class="as-choices" role="radiogroup" aria-label="إرسال إلى">
+            <label class="as-choice"><input type="radio" name="audience" value="all" checked><span class="as-choice__icon"><i class="fa-solid fa-users"></i></span><span class="as-choice__txt"><strong>الجميع</strong><span>كل الموظفين النشطين</span></span></label>
+            <label class="as-choice"><input type="radio" name="audience" value="specific"><span class="as-choice__icon"><i class="fa-solid fa-user-check"></i></span><span class="as-choice__txt"><strong>مستخدمون محددون</strong><span>تختارهم من القائمة</span></span></label>
+            <label class="as-choice"><input type="radio" name="audience" value="none"><span class="as-choice__icon"><i class="fa-solid fa-box-archive"></i></span><span class="as-choice__txt"><strong>حفظ فقط</strong><span>لا يُرسل لأحد</span></span></label>
+          </div>
+        </div>
+        <div class="as-f" data-show-if="audience=specific">
+          <span class="as-f__label">الموظفون <span class="as-req" aria-hidden="true">*</span></span>
+          <div class="as-picker" data-picker>
+            <div class="as-picker__bar">
+              <div class="as-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" placeholder="ابحث بالاسم أو الوظيفة" aria-label="ابحث في الموظفين" data-picker-q></div>
+              <button class="as-btn as-btn--ghost as-btn--sm" type="button" data-picker-all>تحديد الظاهر</button>
+              <button class="as-btn as-btn--ghost as-btn--sm" type="button" data-picker-none>إلغاء التحديد</button>
+              <span class="as-picker__n"><span class="as-num" data-picker-n>2</span> محدد</span>
+            </div>
+            <div class="as-picker__list">
+              <label class="as-check"><input type="checkbox" name="recipients[]" value="1" checked><span>سارة أحمد <small>مبيعات</small></span></label>
+              <label class="as-check"><input type="checkbox" name="recipients[]" value="2"><span>سلطان الزهراني <small>عمليات</small></span></label>
+              <label class="as-check"><input type="checkbox" name="recipients[]" value="3" checked><span>ريم العتيبي <small>مالية</small></span></label>
+              <label class="as-check"><input type="checkbox" name="recipients[]" value="4"><span>فهد الدوسري <small>إيواء</small></span></label>
+              <label class="as-check"><input type="checkbox" name="recipients[]" value="5"><span>نورة الحربي <small>خدمة العملاء</small></span></label>
+            </div>
+          </div>
+        </div>
+        <div class="as-dnote as-dnote--neutral" data-show-if="audience=none" style="margin:0"><i class="fa-solid fa-circle-info"></i> <span>يُحفظ التعميم للرجوع إليه فقط ولا يُرسل لأي موظف.</span></div>
+      </div>
+    </section>
+
+    <section class="as-fsec" id="sec-resp" aria-labelledby="sec-resp-t" data-show-if="audience=all|specific">
+      <header class="as-fsec__head">
+        <span class="as-fsec__n">3</span>
+        <div><h3 id="sec-resp-t">الاستجابة المطلوبة</h3><p>ماذا يفعل الموظف، ومتى.</p></div>
+      </header>
+      <div class="as-fsec__body">
+        <div class="as-f">
+          <span class="as-f__label">نوع الاستجابة <span class="as-req" aria-hidden="true">*</span></span>
+          <div class="as-choices" role="radiogroup" aria-label="نوع الاستجابة">
+            <label class="as-choice"><input type="radio" name="response_type" value="acknowledge" checked><span class="as-choice__icon"><i class="fa-solid fa-signature"></i></span><span class="as-choice__txt"><strong>قراءة وتأكيد بتوقيع إلكتروني</strong><span>يقرأ الموظف ويوقّع</span></span></label>
+            <label class="as-choice"><input type="radio" name="response_type" value="reply"><span class="as-choice__icon"><i class="fa-solid fa-reply"></i></span><span class="as-choice__txt"><strong>كتابة رد مع مرفقات</strong><span>يكتب ردًا ويرفق ملفات إن لزم</span></span></label>
+          </div>
+        </div>
+        <div class="as-f">
+          <span class="as-f__label">توقيت الاستجابة <span class="as-req" aria-hidden="true">*</span></span>
+          <div class="as-choices" role="radiogroup" aria-label="توقيت الاستجابة">
+            <label class="as-choice"><input type="radio" name="enforcement" value="immediate"><span class="as-choice__icon"><i class="fa-solid fa-bolt"></i></span><span class="as-choice__txt"><strong>استجابة مباشرة عند الفتح</strong><span>لا يكمل الموظف عمله في النظام حتى يستجيب</span></span></label>
+            <label class="as-choice"><input type="radio" name="enforcement" value="deadline" checked><span class="as-choice__icon"><i class="fa-regular fa-clock"></i></span><span class="as-choice__txt"><strong>مهلة محددة للاستجابة</strong><span>يعمل كالمعتاد حتى الموعد</span></span></label>
+          </div>
+        </div>
+        <div class="as-fgrid" data-show-if="enforcement=deadline">
+          <div class="as-f">
+            <label class="as-f__label" for="c-due">آخر موعد للاستجابة <span class="as-req" aria-hidden="true">*</span></label>
+            <input class="as-input" id="c-due" type="datetime-local" dir="ltr" name="respond_by" value="2026-11-30T17:00" required>
+            <p class="as-f__hint">بعده يظهر المستلم «متأخر»، ويمكن تمديد المهلة من صفحة التعميم.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="as-form__aside">
+    <nav class="as-card as-formnav" data-form-nav aria-label="أقسام النموذج">
+      <div class="as-formnav__state"><span>اكتمال البيانات المطلوبة</span><span class="as-num" data-form-pct>0%</span></div>
+      <div class="as-formnav__bar"><div class="as-pbar as-pbar--success"><span class="as-pbar__track"><span style="width:0"></span></span></div></div>
+      <ol></ol>
+    </nav>
+    <div class="as-card as-sum">
+      <h4>ملخص</h4>
+      <dl>
+        <div><dt>العنوان</dt><dd data-bind="title" data-empty="لم يُكتب بعد"></dd></div>
+        <div><dt>التصنيف</dt><dd data-bind="classification_id" data-empty="—"></dd></div>
+        <div><dt>إرسال إلى</dt><dd data-bind="audience" data-empty="—"></dd></div>
+        <div><dt>الاستجابة</dt><dd data-bind="response_type" data-empty="—"></dd></div>
+      </dl>
+    </div>
+    <p class="as-card as-help"><strong>المسودة</strong>لا تصل لأحد حتى تُنشر. بعد النشر لا يُعدَّل التعميم، ويمكن إضافة مستلمين أو تمديد المهلة.</p>
+  </aside>
+
+  <div class="as-formbar">
+    <span class="as-formbar__state" data-form-state aria-live="polite"></span>
+    <div class="as-formbar__acts">
+      <a class="as-btn as-btn--ghost" href="records.html#circulars" data-cancel>إلغاء</a>
+      <button class="as-btn as-btn--secondary" type="submit" name="publish" value="0">حفظ كمسودة</button>
+      <button class="as-btn as-btn--primary" type="submit" name="publish" value="1"><i class="fa-solid fa-paper-plane"></i>حفظ وإرسال</button>
+    </div>
+  </div>
+</form>
+<!-- scripts -->
+<script src="../assets/admin/custom/asuss-forms.js"></script>
+<script>
+  // الكيت: اختيار المستلمين. في asuss نفس السلوك في asuss-circulars.js.
+  document.querySelectorAll('[data-picker]').forEach(function (p) {
+    var q = p.querySelector('[data-picker-q]'), n = p.querySelector('[data-picker-n]');
+    function boxes(visible) { return [].slice.call(p.querySelectorAll('.as-picker__list .as-check')).filter(function (l) { return !visible || !l.hidden; }).map(function (l) { return l.querySelector('input'); }); }
+    function count() { n.textContent = boxes().filter(function (b) { return b.checked; }).length; }
+    q.addEventListener('input', function () { var t = q.value.trim(); p.querySelectorAll('.as-picker__list .as-check').forEach(function (l) { l.hidden = t && l.textContent.indexOf(t) < 0; }); });
+    p.querySelector('[data-picker-all]').addEventListener('click', function () { boxes(true).forEach(function (b) { b.checked = true; }); count(); });
+    p.querySelector('[data-picker-none]').addEventListener('click', function () { boxes(true).forEach(function (b) { b.checked = false; }); count(); });
+    p.addEventListener('change', count);
+  });
+</script>
