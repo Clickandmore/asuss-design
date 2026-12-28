@@ -1,0 +1,529 @@
+<!-- اختيار عاملة أو إضافة سيرة مختصرة (RecruitmentContract.selectMaid): معلومات العقد وشروط العميل، ثم الطريقتان في تبويبين. هنا «اختيار عاملة». -->
+<div class="as-pagehead">
+  <div>
+    <h2>اختيار عاملة أو إضافة سيرة مختصرة</h2>
+    <p>العقد <span class="as-num">#727</span> — عميل تجريبي 4383</p>
+  </div>
+  <div class="as-pagehead__actions">
+    <a href="#" class="as-btn as-btn--secondary"><i class="fa-solid fa-arrow-right"></i>العودة للعقود</a>
+  </div>
+</div>
+<form class="as-card as-rask" data-ask="pick" data-send="POST" data-url="#" data-done="#" hidden novalidate>
+  <h3>تأكيد اختيار العاملة</h3>
+  <input type="hidden" name="maid_id" value="" required data-pick-id>
+  <p style="margin:0 0 4px">هل أنت متأكد من اختيار العاملة <b data-pick-name></b>؟</p>
+  <p class="as-f__hint" style="margin:0">سيتم إضافة العاملة إلى العقد وتحديث حالة العقد</p>
+  <div class="as-rask__acts"><button type="submit" class="as-btn as-btn--primary"><i class="fa-solid fa-check"></i>تأكيد الاختيار</button><button type="button" class="as-btn as-btn--ghost" data-ask-close>إلغاء</button></div>
+</form>
+<form class="as-card as-rask" data-ask="req" data-send="POST" data-url="#" hidden novalidate>
+  <h3>شروط العميل في العاملة</h3>
+  <div class="as-fgrid as-fgrid--3">
+    <div class="as-f">
+      <label class="as-f__label" for="sm-rnat">الجنسية المطلوبة</label>
+      <select class="as-select" id="sm-rnat" name="required_maid_nationality_id"><option value="">بلا شرط</option><option value="2" >الفلبين</option><option value="3" >كينيا</option><option value="4" >اوغندة</option><option value="5" >بنجلاديش</option><option value="6" >اثيوبيا</option><option value="7" >سري لنكا</option><option value="8" >بورندي</option><option value="9" >تايلند</option><option value="10" >باكستان</option><option value="11" >الهند</option><option value="12" >تنزانيا</option><option value="13" >مصر</option><option value="14" >السودان</option><option value="15" >]]]]</option><option value="16" >سساا</option><option value="17" >كينيا QA</option><option value="18" >ملف PDF QA</option><option value="19" >كينيا مكرر EN QA</option><option value="20" >بدون سعر QA</option><option value="21" >بدون سعر QA2</option><option value="23" >أنغولا</option><option value="24" >زامبيا</option></select>
+    </div>
+    <div class="as-f">
+      <label class="as-f__label" for="sm-rrel">الديانة المطلوبة</label>
+      <select class="as-select" id="sm-rrel" name="required_maid_religion_id"><option value="">بلا شرط</option><option value="1" >غير مسلم</option><option value="3" >مسلم</option><option value="4" >غير محدد</option><option value="5" >مسيحي</option><option value="7" >مسلمة</option></select>
+    </div>
+    <div class="as-f">
+      <label class="as-f__label" for="sm-rjob">المهنة المطلوبة</label>
+      <select class="as-select" id="sm-rjob" name="required_maid_job_title_id"><option value="">بلا شرط</option><option value="21" >عامله منزلية</option><option value="22" >سائق خاص</option><option value="26" >مربية اطفال</option></select>
+    </div>
+    <div class="as-f">
+      <label class="as-f__label" for="sm-rmin">الحد الأدنى للعمر</label>
+      <input class="as-input" id="sm-rmin" type="number" dir="ltr" inputmode="numeric" min="18" max="70" name="required_maid_age_min" value="">
+    </div>
+    <div class="as-f">
+      <label class="as-f__label" for="sm-rmax">الحد الأقصى للعمر</label>
+      <input class="as-input" id="sm-rmax" type="number" dir="ltr" inputmode="numeric" min="18" max="70" name="required_maid_age_max" value="">
+    </div>
+    <div class="as-f">
+      <label class="as-f__label" for="sm-rexp">حالة الخبرة السابقة</label>
+      <select class="as-select" id="sm-rexp" name="required_maid_experience_status"><option value="">بلا شرط</option><option value="experienced" >سبق لها العمل</option><option value="not_experienced" >ليس لديها خبرة داخل المملكة</option></select>
+    </div>
+    <div class="as-f as-f--full">
+      <label class="as-f__label" for="sm-rnotes">ملاحظات إضافية</label>
+      <textarea class="as-input" id="sm-rnotes" name="required_maid_notes" rows="2" maxlength="2000"></textarea>
+    </div>
+  </div>
+  <div class="as-rask__acts"><button type="submit" class="as-btn as-btn--primary">حفظ الشروط</button><button type="button" class="as-btn as-btn--ghost" data-ask-close>إلغاء</button></div>
+</form>
+<section class="as-card" style="margin-bottom:16px">
+  <header class="as-card__head">
+    <div><h3>معلومات العقد</h3><p>شروط العميل تُستخدم عند اختيار العاملة.</p></div>
+    <button type="button" class="as-btn as-btn--sm as-btn--secondary" data-ask-open="req"><i class="fa-solid fa-pen"></i>تعديل الشروط</button>  </header>
+  <div class="as-card__body as-smcontract">
+    <dl class="as-smcontract__dl">
+      <div><dt>رقم العقد</dt><dd class="as-num">#727</dd></div>
+      <div><dt>العميل</dt><dd>عميل تجريبي 4383</dd></div>
+      <div><dt>رقم الهاتف</dt><dd class="as-num" dir="ltr">0500000000</dd></div>
+      <div><dt>الجنسية المفضلة</dt><dd><span class="as-none">غير محدد</span></dd></div>
+    </dl>
+    <div>
+      <p class="as-f__label" style="margin:0 0 6px">متطلبات العميل</p>
+              <p class="as-none" style="margin:0">لا توجد شروط محددة لهذا العقد</p>
+          </div>
+      </div>
+</section>
+<div class="as-smmode">
+  <div>
+    <h3>طريقة المتابعة</h3>
+    <p class="as-f__hint" style="margin:0">يمكنك إما اختيار عاملة متاحة مباشرة، أو حفظ سيرة مختصرة للعقد من نفس الصفحة حتى يتم استكمال البيانات لاحقاً.</p>
+  </div>
+  <div class="as-rectabs" role="tablist" aria-label="طريقة المتابعة" style="margin:0">
+    <button type="button" class="as-rectab" role="tab" data-sm-mode="select" aria-controls="sm-select" aria-selected="true"><i class="fa-solid fa-user-check" aria-hidden="true"></i><span>اختيار عاملة</span></button>
+          <button type="button" class="as-rectab" role="tab" data-sm-mode="short_cv" aria-controls="sm-short" aria-selected="false"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><span>إضافة سيرة مختصرة</span></button>
+      </div>
+</div>
+<form class="as-card" id="sm-short" role="tabpanel" data-sm-panel="short_cv" data-check="#" data-save="#" data-done="#" data-contract="727" novalidate  hidden >
+  <header class="as-card__head"><div><h3><i class="fa-solid fa-file-lines" aria-hidden="true"></i> بيانات السيرة المختصرة</h3><p>لا يلزم اختيار المكتب الخارجي الآن. يمكن حفظ السيرة المختصرة أولاً، ثم استكمال بقية البيانات لاحقاً من صفحة السير المختصرة.</p></div></header>
+  <div class="as-card__body">
+    <div class="as-fgrid">
+      <div class="as-f">
+        <label class="as-f__label" for="short_cv_passport_num">رقم جواز العاملة <span class="as-req">*</span></label>
+        <input type="text" id="short_cv_passport_num" class="as-input" dir="ltr" autocomplete="off" value="">
+        <p class="as-f__err" data-err="short_cv_passport_num" hidden></p>
+        <p class="as-f__hint" data-passport-state aria-live="polite"></p>
+      </div>
+      <div class="as-f">
+        <label class="as-f__label" for="short_cv_nationality_id">جنسية العاملة <span class="as-req">*</span></label>
+        <select id="short_cv_nationality_id" class="as-select">
+          <option value="">اختر الجنسية</option>
+                      <option value="2" >الفلبين</option>
+                      <option value="3" >كينيا</option>
+                      <option value="4" >اوغندة</option>
+                      <option value="5" >بنجلاديش</option>
+                      <option value="6" >اثيوبيا</option>
+                      <option value="7" >سري لنكا</option>
+                      <option value="8" >بورندي</option>
+                      <option value="9" >تايلند</option>
+                      <option value="10" >باكستان</option>
+                      <option value="11" >الهند</option>
+                      <option value="12" >تنزانيا</option>
+                      <option value="13" >مصر</option>
+                      <option value="14" >السودان</option>
+                      <option value="15" >]]]]</option>
+                      <option value="16" >سساا</option>
+                      <option value="17" >كينيا QA</option>
+                      <option value="18" >ملف PDF QA</option>
+                      <option value="19" >كينيا مكرر EN QA</option>
+                      <option value="20" >بدون سعر QA</option>
+                      <option value="21" >بدون سعر QA2</option>
+                      <option value="23" >أنغولا</option>
+                      <option value="24" >زامبيا</option>
+                  </select>
+        <p class="as-f__err" data-err="short_cv_nationality_id" hidden></p>
+      </div>
+      <div class="as-f as-f--full">
+        <label class="as-f__label" for="short_cv_attachment">ملف مرفق <span class="as-f__hint">(اختياري)</span></label>
+        <input type="file" id="short_cv_attachment" class="as-input" accept=".jpg,.jpeg,.png,.pdf,.doc,.docx">
+        <p class="as-f__err" data-err="short_cv_attachment" hidden></p>
+        <p class="as-f__hint">الصيغ المدعومة: JPG, PNG, PDF, DOC, DOCX</p>
+        <p style="margin:4px 0 0" data-attachment>
+          <span class="as-none">لا يوجد ملف مرفق حالياً</span>        </p>
+      </div>
+    </div>
+  </div>
+  <footer class="as-card__foot as-setfoot">
+    <button type="submit" class="as-btn as-btn--primary"><i class="fa-solid fa-floppy-disk"></i>حفظ السيرة المختصرة</button>
+    <a href="#" class="as-btn as-btn--secondary"><i class="fa-solid fa-list"></i>فتح صفحة إضافة سيرة مختصرة</a>  </footer>
+</form>
+<div id="sm-select" role="tabpanel" data-sm-panel="select" >
+  <section class="as-card as-rec__card">
+    <form class="as-rec__bar as-smfilters" method="GET" action="#" data-sm-filters>
+                  <label class="as-search as-rec__search">
+        <span class="as-sr">البحث بالاسم أو رقم الجواز</span>
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input type="search" name="search" value="" placeholder="ابحث بالاسم أو رقم الجواز أو الهوية…" autocomplete="off">
+      </label>
+      <div class="as-rec__filters">
+        <select class="as-select as-select--sm" name="nationality_id" aria-label="الجنسية">
+          <option value="">كل الجنسيات</option>
+          <option value="2" >الفلبين</option><option value="3" >كينيا</option><option value="4" >اوغندة</option><option value="5" >بنجلاديش</option><option value="6" >اثيوبيا</option><option value="7" >سري لنكا</option><option value="8" >بورندي</option><option value="9" >تايلند</option><option value="10" >باكستان</option><option value="11" >الهند</option><option value="12" >تنزانيا</option><option value="13" >مصر</option><option value="14" >السودان</option><option value="15" >]]]]</option><option value="16" >سساا</option><option value="17" >كينيا QA</option><option value="18" >ملف PDF QA</option><option value="19" >كينيا مكرر EN QA</option><option value="20" >بدون سعر QA</option><option value="21" >بدون سعر QA2</option><option value="23" >أنغولا</option><option value="24" >زامبيا</option>        </select>
+        <select class="as-select as-select--sm" name="religion_id" aria-label="الديانة">
+          <option value="">كل الديانات</option>
+          <option value="1" >غير مسلم</option><option value="3" >مسلم</option><option value="4" >غير محدد</option><option value="5" >مسيحي</option><option value="7" >مسلمة</option>        </select>
+        <select class="as-select as-select--sm" name="job_title_id" aria-label="المهنة">
+          <option value="">كل المهن</option>
+          <option value="21" >عامله منزلية</option><option value="22" >سائق خاص</option><option value="26" >مربية اطفال</option>        </select>
+        <button type="submit" class="as-btn as-btn--secondary as-btn--sm"><i class="fa-solid fa-magnifying-glass"></i>بحث</button>
+        <a href="#" class="as-btn as-btn--ghost as-btn--sm">إعادة تعيين</a>
+              </div>
+    </form>
+    <div class="as-rec__top" style="border-top:1px solid var(--as-line)">
+      <p class="as-f__hint" style="margin:0">
+                  تم العثور على <b class="as-num">920</b> عاملة متاحة
+           — الصفحة <span class="as-num">1</span> من <span class="as-num">46</span>              </p>
+    </div>
+          <div class="as-smaids">
+                  <article class="as-smaid" data-maid-id="5733">
+            <header>
+              <span class="as-smaid__av" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
+              <div class="as-two"><span class="as-two__main">SAMPLE WORKER 5733</span><span class="as-two__sub">اثيوبيا</span></div>
+            </header>
+            <dl class="as-dl as-dl--compact">
+              <div><dt>رقم الجواز</dt><dd class="as-num" dir="ltr">P0005733</dd></div>
+              <div><dt>الديانة</dt><dd>غير محدد</dd></div>
+              <div><dt>المهنة</dt><dd>غير محدد</dd></div>
+              <div><dt>الراتب</dt><dd><span class="as-num">1000.00</span> ريال</dd></div>
+              <div><dt>حالة الخبرة</dt><dd>no_experience</dd></div>
+              <div><dt>الخبرة</dt><dd>غير محدد</dd></div>
+              <div><dt>العمر</dt><dd><span class="as-num">26</span> سنة</dd></div>
+            </dl>
+            <footer>
+                                            <button type="button" class="as-btn as-btn--primary as-btn--sm" data-ask-open="pick" data-pick="5733" data-pick-label="SAMPLE WORKER 5733"><i class="fa-solid fa-check"></i>اختيار هذه العاملة</button>
+                          </footer>
+          </article>
+                  <article class="as-smaid" data-maid-id="5732">
+            <header>
+              <span class="as-smaid__av" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
+              <div class="as-two"><span class="as-two__main">SAMPLE WORKER 5732</span><span class="as-two__sub">اثيوبيا</span></div>
+            </header>
+            <dl class="as-dl as-dl--compact">
+              <div><dt>رقم الجواز</dt><dd class="as-num" dir="ltr">P0005732</dd></div>
+              <div><dt>الديانة</dt><dd>غير محدد</dd></div>
+              <div><dt>المهنة</dt><dd>غير محدد</dd></div>
+              <div><dt>الراتب</dt><dd><span class="as-num">1000.00</span> ريال</dd></div>
+              <div><dt>حالة الخبرة</dt><dd>no_experience</dd></div>
+              <div><dt>الخبرة</dt><dd>غير محدد</dd></div>
+              <div><dt>العمر</dt><dd><span class="as-num">28</span> سنة</dd></div>
+            </dl>
+            <footer>
+                                            <button type="button" class="as-btn as-btn--primary as-btn--sm" data-ask-open="pick" data-pick="5732" data-pick-label="SAMPLE WORKER 5732"><i class="fa-solid fa-check"></i>اختيار هذه العاملة</button>
+                          </footer>
+          </article>
+                  <article class="as-smaid" data-maid-id="5731">
+            <header>
+              <span class="as-smaid__av" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
+              <div class="as-two"><span class="as-two__main">SAMPLE WORKER 5731</span><span class="as-two__sub">اثيوبيا</span></div>
+            </header>
+            <dl class="as-dl as-dl--compact">
+              <div><dt>رقم الجواز</dt><dd class="as-num" dir="ltr">P0005731</dd></div>
+              <div><dt>الديانة</dt><dd>غير محدد</dd></div>
+              <div><dt>المهنة</dt><dd>غير محدد</dd></div>
+              <div><dt>الراتب</dt><dd><span class="as-num">1000.00</span> ريال</dd></div>
+              <div><dt>حالة الخبرة</dt><dd>no_experience</dd></div>
+              <div><dt>الخبرة</dt><dd>غير محدد</dd></div>
+              <div><dt>العمر</dt><dd><span class="as-num">26</span> سنة</dd></div>
+            </dl>
+            <footer>
+                                            <button type="button" class="as-btn as-btn--primary as-btn--sm" data-ask-open="pick" data-pick="5731" data-pick-label="SAMPLE WORKER 5731"><i class="fa-solid fa-check"></i>اختيار هذه العاملة</button>
+                          </footer>
+          </article>
+                  <article class="as-smaid" data-maid-id="5730">
+            <header>
+              <span class="as-smaid__av" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
+              <div class="as-two"><span class="as-two__main">SAMPLE WORKER 5730</span><span class="as-two__sub">اثيوبيا</span></div>
+            </header>
+            <dl class="as-dl as-dl--compact">
+              <div><dt>رقم الجواز</dt><dd class="as-num" dir="ltr">P0005730</dd></div>
+              <div><dt>الديانة</dt><dd>غير محدد</dd></div>
+              <div><dt>المهنة</dt><dd>غير محدد</dd></div>
+              <div><dt>الراتب</dt><dd><span class="as-num">1000.00</span> ريال</dd></div>
+              <div><dt>حالة الخبرة</dt><dd>no_experience</dd></div>
+              <div><dt>الخبرة</dt><dd>غير محدد</dd></div>
+              <div><dt>العمر</dt><dd><span class="as-num">26</span> سنة</dd></div>
+            </dl>
+            <footer>
+                                            <button type="button" class="as-btn as-btn--primary as-btn--sm" data-ask-open="pick" data-pick="5730" data-pick-label="SAMPLE WORKER 5730"><i class="fa-solid fa-check"></i>اختيار هذه العاملة</button>
+                          </footer>
+          </article>
+                  <article class="as-smaid" data-maid-id="5729">
+            <header>
+              <span class="as-smaid__av" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
+              <div class="as-two"><span class="as-two__main">SAMPLE WORKER 5729</span><span class="as-two__sub">اثيوبيا</span></div>
+            </header>
+            <dl class="as-dl as-dl--compact">
+              <div><dt>رقم الجواز</dt><dd class="as-num" dir="ltr">P0005729</dd></div>
+              <div><dt>الديانة</dt><dd>غير محدد</dd></div>
+              <div><dt>المهنة</dt><dd>غير محدد</dd></div>
+              <div><dt>الراتب</dt><dd><span class="as-num">1000.00</span> ريال</dd></div>
+              <div><dt>حالة الخبرة</dt><dd>no_experience</dd></div>
+              <div><dt>الخبرة</dt><dd>غير محدد</dd></div>
+              <div><dt>العمر</dt><dd><span class="as-num">28</span> سنة</dd></div>
+            </dl>
+            <footer>
+                                            <button type="button" class="as-btn as-btn--primary as-btn--sm" data-ask-open="pick" data-pick="5729" data-pick-label="SAMPLE WORKER 5729"><i class="fa-solid fa-check"></i>اختيار هذه العاملة</button>
+                          </footer>
+          </article>
+                  <article class="as-smaid" data-maid-id="5728">
+            <header>
+              <span class="as-smaid__av" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
+              <div class="as-two"><span class="as-two__main">SAMPLE WORKER 5728</span><span class="as-two__sub">اثيوبيا</span></div>
+            </header>
+            <dl class="as-dl as-dl--compact">
+              <div><dt>رقم الجواز</dt><dd class="as-num" dir="ltr">P0005728</dd></div>
+              <div><dt>الديانة</dt><dd>غير محدد</dd></div>
+              <div><dt>المهنة</dt><dd>غير محدد</dd></div>
+              <div><dt>الراتب</dt><dd><span class="as-num">1000.00</span> ريال</dd></div>
+              <div><dt>حالة الخبرة</dt><dd>no_experience</dd></div>
+              <div><dt>الخبرة</dt><dd>غير محدد</dd></div>
+              <div><dt>العمر</dt><dd><span class="as-num">25</span> سنة</dd></div>
+            </dl>
+            <footer>
+                                            <button type="button" class="as-btn as-btn--primary as-btn--sm" data-ask-open="pick" data-pick="5728" data-pick-label="SAMPLE WORKER 5728"><i class="fa-solid fa-check"></i>اختيار هذه العاملة</button>
+                          </footer>
+          </article>
+                  <article class="as-smaid" data-maid-id="5727">
+            <header>
+              <span class="as-smaid__av" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
+              <div class="as-two"><span class="as-two__main">SAMPLE WORKER 5727</span><span class="as-two__sub">بنجلاديش</span></div>
+            </header>
+            <dl class="as-dl as-dl--compact">
+              <div><dt>رقم الجواز</dt><dd class="as-num" dir="ltr">P0005727</dd></div>
+              <div><dt>الديانة</dt><dd>غير محدد</dd></div>
+              <div><dt>المهنة</dt><dd>غير محدد</dd></div>
+              <div><dt>الراتب</dt><dd><span class="as-num">1100.00</span> ريال</dd></div>
+              <div><dt>حالة الخبرة</dt><dd>has_experience</dd></div>
+              <div><dt>الخبرة</dt><dd><span class="as-num">2</span> سنوات</dd></div>
+              <div><dt>العمر</dt><dd><span class="as-num">39</span> سنة</dd></div>
+            </dl>
+            <footer>
+                                            <button type="button" class="as-btn as-btn--primary as-btn--sm" data-ask-open="pick" data-pick="5727" data-pick-label="SAMPLE WORKER 5727"><i class="fa-solid fa-check"></i>اختيار هذه العاملة</button>
+                          </footer>
+          </article>
+                  <article class="as-smaid" data-maid-id="5726">
+            <header>
+              <span class="as-smaid__av" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
+              <div class="as-two"><span class="as-two__main">SAMPLE WORKER 5726</span><span class="as-two__sub">اثيوبيا</span></div>
+            </header>
+            <dl class="as-dl as-dl--compact">
+              <div><dt>رقم الجواز</dt><dd class="as-num" dir="ltr">P0005726</dd></div>
+              <div><dt>الديانة</dt><dd>غير محدد</dd></div>
+              <div><dt>المهنة</dt><dd>غير محدد</dd></div>
+              <div><dt>الراتب</dt><dd><span class="as-num">1000.00</span> ريال</dd></div>
+              <div><dt>حالة الخبرة</dt><dd>no_experience</dd></div>
+              <div><dt>الخبرة</dt><dd>غير محدد</dd></div>
+              <div><dt>العمر</dt><dd><span class="as-num">26</span> سنة</dd></div>
+            </dl>
+            <footer>
+                                            <button type="button" class="as-btn as-btn--primary as-btn--sm" data-ask-open="pick" data-pick="5726" data-pick-label="SAMPLE WORKER 5726"><i class="fa-solid fa-check"></i>اختيار هذه العاملة</button>
+                          </footer>
+          </article>
+                  <article class="as-smaid" data-maid-id="5725">
+            <header>
+              <span class="as-smaid__av" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
+              <div class="as-two"><span class="as-two__main">SAMPLE WORKER 5725</span><span class="as-two__sub">بنجلاديش</span></div>
+            </header>
+            <dl class="as-dl as-dl--compact">
+              <div><dt>رقم الجواز</dt><dd class="as-num" dir="ltr">P0005725</dd></div>
+              <div><dt>الديانة</dt><dd>غير محدد</dd></div>
+              <div><dt>المهنة</dt><dd>غير محدد</dd></div>
+              <div><dt>الراتب</dt><dd><span class="as-num">1100.00</span> ريال</dd></div>
+              <div><dt>حالة الخبرة</dt><dd>has_experience</dd></div>
+              <div><dt>الخبرة</dt><dd><span class="as-num">4</span> سنوات</dd></div>
+              <div><dt>العمر</dt><dd><span class="as-num">42</span> سنة</dd></div>
+            </dl>
+            <footer>
+                                            <button type="button" class="as-btn as-btn--primary as-btn--sm" data-ask-open="pick" data-pick="5725" data-pick-label="SAMPLE WORKER 5725"><i class="fa-solid fa-check"></i>اختيار هذه العاملة</button>
+                          </footer>
+          </article>
+                  <article class="as-smaid" data-maid-id="5724">
+            <header>
+              <span class="as-smaid__av" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
+              <div class="as-two"><span class="as-two__main">SAMPLE WORKER 5724</span><span class="as-two__sub">اثيوبيا</span></div>
+            </header>
+            <dl class="as-dl as-dl--compact">
+              <div><dt>رقم الجواز</dt><dd class="as-num" dir="ltr">P0005724</dd></div>
+              <div><dt>الديانة</dt><dd>غير محدد</dd></div>
+              <div><dt>المهنة</dt><dd>غير محدد</dd></div>
+              <div><dt>الراتب</dt><dd><span class="as-num">1000.00</span> ريال</dd></div>
+              <div><dt>حالة الخبرة</dt><dd>no_experience</dd></div>
+              <div><dt>الخبرة</dt><dd>غير محدد</dd></div>
+              <div><dt>العمر</dt><dd><span class="as-num">21</span> سنة</dd></div>
+            </dl>
+            <footer>
+                                            <button type="button" class="as-btn as-btn--primary as-btn--sm" data-ask-open="pick" data-pick="5724" data-pick-label="SAMPLE WORKER 5724"><i class="fa-solid fa-check"></i>اختيار هذه العاملة</button>
+                          </footer>
+          </article>
+                  <article class="as-smaid" data-maid-id="5720">
+            <header>
+              <span class="as-smaid__av" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
+              <div class="as-two"><span class="as-two__main">SAMPLE WORKER 5720</span><span class="as-two__sub">الفلبين</span></div>
+            </header>
+            <dl class="as-dl as-dl--compact">
+              <div><dt>رقم الجواز</dt><dd class="as-num" dir="ltr">P0005720</dd></div>
+              <div><dt>الديانة</dt><dd>غير محدد</dd></div>
+              <div><dt>المهنة</dt><dd>غير محدد</dd></div>
+              <div><dt>الراتب</dt><dd><span class="as-num">1500.00</span> ريال</dd></div>
+              <div><dt>حالة الخبرة</dt><dd>has_experience</dd></div>
+              <div><dt>الخبرة</dt><dd><span class="as-num">9</span> سنوات</dd></div>
+              <div><dt>العمر</dt><dd><span class="as-num">53</span> سنة</dd></div>
+            </dl>
+            <footer>
+                                            <button type="button" class="as-btn as-btn--primary as-btn--sm" data-ask-open="pick" data-pick="5720" data-pick-label="SAMPLE WORKER 5720"><i class="fa-solid fa-check"></i>اختيار هذه العاملة</button>
+                          </footer>
+          </article>
+                  <article class="as-smaid" data-maid-id="5719">
+            <header>
+              <span class="as-smaid__av" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
+              <div class="as-two"><span class="as-two__main">SAMPLE WORKER 5719</span><span class="as-two__sub">الفلبين</span></div>
+            </header>
+            <dl class="as-dl as-dl--compact">
+              <div><dt>رقم الجواز</dt><dd class="as-num" dir="ltr">P0005719</dd></div>
+              <div><dt>الديانة</dt><dd>غير محدد</dd></div>
+              <div><dt>المهنة</dt><dd>غير محدد</dd></div>
+              <div><dt>الراتب</dt><dd><span class="as-num">1500.00</span> ريال</dd></div>
+              <div><dt>حالة الخبرة</dt><dd>has_experience</dd></div>
+              <div><dt>الخبرة</dt><dd><span class="as-num">2</span> سنوات</dd></div>
+              <div><dt>العمر</dt><dd><span class="as-num">53</span> سنة</dd></div>
+            </dl>
+            <footer>
+                                            <button type="button" class="as-btn as-btn--primary as-btn--sm" data-ask-open="pick" data-pick="5719" data-pick-label="SAMPLE WORKER 5719"><i class="fa-solid fa-check"></i>اختيار هذه العاملة</button>
+                          </footer>
+          </article>
+                  <article class="as-smaid" data-maid-id="5718">
+            <header>
+              <span class="as-smaid__av" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
+              <div class="as-two"><span class="as-two__main">SAMPLE WORKER 5718</span><span class="as-two__sub">الفلبين</span></div>
+            </header>
+            <dl class="as-dl as-dl--compact">
+              <div><dt>رقم الجواز</dt><dd class="as-num" dir="ltr">P0005718</dd></div>
+              <div><dt>الديانة</dt><dd>غير محدد</dd></div>
+              <div><dt>المهنة</dt><dd>غير محدد</dd></div>
+              <div><dt>الراتب</dt><dd><span class="as-num">1500.00</span> ريال</dd></div>
+              <div><dt>حالة الخبرة</dt><dd>has_experience</dd></div>
+              <div><dt>الخبرة</dt><dd><span class="as-num">13</span> سنوات</dd></div>
+              <div><dt>العمر</dt><dd><span class="as-num">53</span> سنة</dd></div>
+            </dl>
+            <footer>
+                                            <button type="button" class="as-btn as-btn--primary as-btn--sm" data-ask-open="pick" data-pick="5718" data-pick-label="SAMPLE WORKER 5718"><i class="fa-solid fa-check"></i>اختيار هذه العاملة</button>
+                          </footer>
+          </article>
+                  <article class="as-smaid" data-maid-id="5717">
+            <header>
+              <span class="as-smaid__av" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
+              <div class="as-two"><span class="as-two__main">SAMPLE WORKER 5717</span><span class="as-two__sub">الفلبين</span></div>
+            </header>
+            <dl class="as-dl as-dl--compact">
+              <div><dt>رقم الجواز</dt><dd class="as-num" dir="ltr">P0005717</dd></div>
+              <div><dt>الديانة</dt><dd>غير محدد</dd></div>
+              <div><dt>المهنة</dt><dd>غير محدد</dd></div>
+              <div><dt>الراتب</dt><dd><span class="as-num">1500.00</span> ريال</dd></div>
+              <div><dt>حالة الخبرة</dt><dd>has_experience</dd></div>
+              <div><dt>الخبرة</dt><dd><span class="as-num">4</span> سنوات</dd></div>
+              <div><dt>العمر</dt><dd><span class="as-num">51</span> سنة</dd></div>
+            </dl>
+            <footer>
+                                            <button type="button" class="as-btn as-btn--primary as-btn--sm" data-ask-open="pick" data-pick="5717" data-pick-label="SAMPLE WORKER 5717"><i class="fa-solid fa-check"></i>اختيار هذه العاملة</button>
+                          </footer>
+          </article>
+                  <article class="as-smaid" data-maid-id="5715">
+            <header>
+              <span class="as-smaid__av" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
+              <div class="as-two"><span class="as-two__main">SAMPLE WORKER 5715</span><span class="as-two__sub">اثيوبيا</span></div>
+            </header>
+            <dl class="as-dl as-dl--compact">
+              <div><dt>رقم الجواز</dt><dd class="as-num" dir="ltr">P0005715</dd></div>
+              <div><dt>الديانة</dt><dd>غير محدد</dd></div>
+              <div><dt>المهنة</dt><dd>غير محدد</dd></div>
+              <div><dt>الراتب</dt><dd><span class="as-num">1000.00</span> ريال</dd></div>
+              <div><dt>حالة الخبرة</dt><dd>no_experience</dd></div>
+              <div><dt>الخبرة</dt><dd>غير محدد</dd></div>
+              <div><dt>العمر</dt><dd><span class="as-num">23</span> سنة</dd></div>
+            </dl>
+            <footer>
+                                            <button type="button" class="as-btn as-btn--primary as-btn--sm" data-ask-open="pick" data-pick="5715" data-pick-label="SAMPLE WORKER 5715"><i class="fa-solid fa-check"></i>اختيار هذه العاملة</button>
+                          </footer>
+          </article>
+                  <article class="as-smaid" data-maid-id="5714">
+            <header>
+              <span class="as-smaid__av" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
+              <div class="as-two"><span class="as-two__main">SAMPLE WORKER 5714</span><span class="as-two__sub">اثيوبيا</span></div>
+            </header>
+            <dl class="as-dl as-dl--compact">
+              <div><dt>رقم الجواز</dt><dd class="as-num" dir="ltr">P0005714</dd></div>
+              <div><dt>الديانة</dt><dd>غير محدد</dd></div>
+              <div><dt>المهنة</dt><dd>غير محدد</dd></div>
+              <div><dt>الراتب</dt><dd><span class="as-num">1000.00</span> ريال</dd></div>
+              <div><dt>حالة الخبرة</dt><dd>no_experience</dd></div>
+              <div><dt>الخبرة</dt><dd>غير محدد</dd></div>
+              <div><dt>العمر</dt><dd><span class="as-num">26</span> سنة</dd></div>
+            </dl>
+            <footer>
+                                            <button type="button" class="as-btn as-btn--primary as-btn--sm" data-ask-open="pick" data-pick="5714" data-pick-label="SAMPLE WORKER 5714"><i class="fa-solid fa-check"></i>اختيار هذه العاملة</button>
+                          </footer>
+          </article>
+                  <article class="as-smaid" data-maid-id="5703">
+            <header>
+              <span class="as-smaid__av" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
+              <div class="as-two"><span class="as-two__main">SAMPLE WORKER 5703</span><span class="as-two__sub">اثيوبيا</span></div>
+            </header>
+            <dl class="as-dl as-dl--compact">
+              <div><dt>رقم الجواز</dt><dd class="as-num" dir="ltr">P0005703</dd></div>
+              <div><dt>الديانة</dt><dd>غير محدد</dd></div>
+              <div><dt>المهنة</dt><dd>غير محدد</dd></div>
+              <div><dt>الراتب</dt><dd><span class="as-num">1000.00</span> ريال</dd></div>
+              <div><dt>حالة الخبرة</dt><dd>no_experience</dd></div>
+              <div><dt>الخبرة</dt><dd>غير محدد</dd></div>
+              <div><dt>العمر</dt><dd><span class="as-num">24</span> سنة</dd></div>
+            </dl>
+            <footer>
+                                            <button type="button" class="as-btn as-btn--primary as-btn--sm" data-ask-open="pick" data-pick="5703" data-pick-label="SAMPLE WORKER 5703"><i class="fa-solid fa-check"></i>اختيار هذه العاملة</button>
+                          </footer>
+          </article>
+                  <article class="as-smaid" data-maid-id="5698">
+            <header>
+              <span class="as-smaid__av" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
+              <div class="as-two"><span class="as-two__main">SAMPLE WORKER 5698</span><span class="as-two__sub">بورندي</span></div>
+            </header>
+            <dl class="as-dl as-dl--compact">
+              <div><dt>رقم الجواز</dt><dd class="as-num" dir="ltr">P0005698</dd></div>
+              <div><dt>الديانة</dt><dd>غير محدد</dd></div>
+              <div><dt>المهنة</dt><dd>غير محدد</dd></div>
+              <div><dt>الراتب</dt><dd><span class="as-num">800.00</span> ريال</dd></div>
+              <div><dt>حالة الخبرة</dt><dd>no_experience</dd></div>
+              <div><dt>الخبرة</dt><dd>غير محدد</dd></div>
+              <div><dt>العمر</dt><dd><span class="as-num">34</span> سنة</dd></div>
+            </dl>
+            <footer>
+                                            <button type="button" class="as-btn as-btn--primary as-btn--sm" data-ask-open="pick" data-pick="5698" data-pick-label="SAMPLE WORKER 5698"><i class="fa-solid fa-check"></i>اختيار هذه العاملة</button>
+                          </footer>
+          </article>
+                  <article class="as-smaid" data-maid-id="5691">
+            <header>
+              <span class="as-smaid__av" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
+              <div class="as-two"><span class="as-two__main">SAMPLE WORKER 5691</span><span class="as-two__sub">اثيوبيا</span></div>
+            </header>
+            <dl class="as-dl as-dl--compact">
+              <div><dt>رقم الجواز</dt><dd class="as-num" dir="ltr">P0005691</dd></div>
+              <div><dt>الديانة</dt><dd>غير محدد</dd></div>
+              <div><dt>المهنة</dt><dd>غير محدد</dd></div>
+              <div><dt>الراتب</dt><dd><span class="as-num">1000.00</span> ريال</dd></div>
+              <div><dt>حالة الخبرة</dt><dd>no_experience</dd></div>
+              <div><dt>الخبرة</dt><dd>غير محدد</dd></div>
+              <div><dt>العمر</dt><dd><span class="as-num">22</span> سنة</dd></div>
+            </dl>
+            <footer>
+                                            <button type="button" class="as-btn as-btn--primary as-btn--sm" data-ask-open="pick" data-pick="5691" data-pick-label="SAMPLE WORKER 5691"><i class="fa-solid fa-check"></i>اختيار هذه العاملة</button>
+                          </footer>
+          </article>
+                  <article class="as-smaid" data-maid-id="5686">
+            <header>
+              <span class="as-smaid__av" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
+              <div class="as-two"><span class="as-two__main">SAMPLE WORKER 5686</span><span class="as-two__sub">اثيوبيا</span></div>
+            </header>
+            <dl class="as-dl as-dl--compact">
+              <div><dt>رقم الجواز</dt><dd class="as-num" dir="ltr">P0005686</dd></div>
+              <div><dt>الديانة</dt><dd>غير محدد</dd></div>
+              <div><dt>المهنة</dt><dd>غير محدد</dd></div>
+              <div><dt>الراتب</dt><dd><span class="as-num">1000.00</span> ريال</dd></div>
+              <div><dt>حالة الخبرة</dt><dd>no_experience</dd></div>
+              <div><dt>الخبرة</dt><dd>غير محدد</dd></div>
+              <div><dt>العمر</dt><dd><span class="as-num">23</span> سنة</dd></div>
+            </dl>
+            <footer>
+                                            <button type="button" class="as-btn as-btn--primary as-btn--sm" data-ask-open="pick" data-pick="5686" data-pick-label="SAMPLE WORKER 5686"><i class="fa-solid fa-check"></i>اختيار هذه العاملة</button>
+                          </footer>
+          </article>
+              </div>
+      <div class="as-rec__foot">
+  <span>عرض <span class="as-num">1–20</span> من <span class="as-num">920</span></span>
+    <nav class="as-pager" aria-label="الصفحات">
+    <span class="as-pg" aria-disabled="true"><i class="fa-solid fa-chevron-right"></i></span>          <a class="as-pg as-num is-on" href="#"  aria-current="page" >1</a>          <a class="as-pg as-num" href="#" >2</a>          <span class="as-pg as-pg--gap">…</span>          <a class="as-pg as-num" href="#" >46</a>        <a class="as-pg" href="#" aria-label="الصفحة التالية"><i class="fa-solid fa-chevron-left"></i></a>  </nav>
+  </div>
+      </section>
+</div>
+<!-- scripts -->
+<script src="../assets/admin/custom/asuss-recruitment-show.js"></script>

@@ -1,0 +1,254 @@
+<!-- إشعارات التطبيق — إرسال إشعار: المستلم (عميل، فرد من الطاقم، كل السائقين، كل العاملات، توكن جهاز)، العنوان والنص، ومعاينة وآخر الإرسالات. -->
+<div class="as-pagehead">
+  <div>
+    <h2>إشعارات التطبيق</h2>
+    <p>إعداد الإرسال لتطبيقي العملاء والطاقم، وإرسال الإشعارات، ومتابعة وصولها</p>
+  </div>
+</div>
+<div class="as-msstate">
+  <span class="as-badge as-badge--success"><i class="fa-solid fa-circle-check"></i>&nbsp;مفعّلة</span>
+          <span class="as-badge as-badge--warning" title="تطبيق العملاء"><i class="fa-solid fa-user"></i>&nbsp;تطبيق العملاء: <span dir="ltr">لم يُرفع الملف</span></span>
+          <span class="as-badge as-badge--warning" title="تطبيق الطاقم"><i class="fa-solid fa-truck"></i>&nbsp;تطبيق الطاقم: <span dir="ltr">لم يُرفع الملف</span></span>
+  </div>
+<nav class="as-rectabs" aria-label="إشعارات التطبيق" style="margin-bottom:16px">
+      <a class="as-rectab" href="#" aria-selected="false"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i><span>إرسال إشعار</span></a>
+      <a class="as-rectab" href="#" aria-selected="false"><i class="fa-solid fa-list-check" aria-hidden="true"></i><span>متابعة الإرسال</span></a>
+      <a class="as-rectab" href="#" aria-selected="false"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span>الإعدادات</span></a>
+  </nav>
+<div class="as-grid as-fbsend">
+  <form method="POST" action="#" id="fb-send-form" class="as-card" data-fb-counts='{"drivers":4,"workers":4}'>
+        <header class="as-card__head"><div><h3><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> إرسال إشعار</h3><p>يُرسل فوراً ويُسجَّل في «متابعة الإرسال»</p></div></header>
+    <div class="as-card__body as-fbsend__body">
+      <fieldset class="as-f">
+        <legend class="as-f__label">المستلم</legend>
+        <div class="as-fbtargets">
+                      <label class="as-fbtarget">
+              <input type="radio" name="target_type" value="user" data-app="client" checked>
+              <span><i class="fa-solid fa-user" aria-hidden="true"></i><b>عميل</b><small>25 لديه جهاز</small></span>
+            </label>
+                      <label class="as-fbtarget">
+              <input type="radio" name="target_type" value="staff" data-app="staff" >
+              <span><i class="fa-solid fa-id-badge" aria-hidden="true"></i><b>فرد من الطاقم</b><small>8 لديه جهاز</small></span>
+            </label>
+                      <label class="as-fbtarget">
+              <input type="radio" name="target_type" value="drivers" data-app="staff" >
+              <span><i class="fa-solid fa-car" aria-hidden="true"></i><b>كل السائقين</b><small>4 سائق</small></span>
+            </label>
+                      <label class="as-fbtarget">
+              <input type="radio" name="target_type" value="workers" data-app="staff" >
+              <span><i class="fa-solid fa-user-nurse" aria-hidden="true"></i><b>كل العاملات</b><small>4 عاملة</small></span>
+            </label>
+                      <label class="as-fbtarget">
+              <input type="radio" name="target_type" value="token" data-app="" >
+              <span><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i><b>توكن جهاز</b><small>للتشخيص</small></span>
+            </label>
+                  </div>
+              </fieldset>
+      <div class="as-f" data-target-field="user">
+        <label class="as-f__label" for="user_id">العميل</label>
+                  <select class="as-select" id="user_id" name="user_id">
+            <option value="">اختر عميلاً…</option>
+                          <option value="3805" >
+                #3805 — عميل تجريبي 3805 — 0500000000              </option>
+                          <option value="4352" >
+                #4352 — عميل تجريبي 4352 — 0500000000              </option>
+                          <option value="4349" >
+                #4349 — عميل تجريبي 4349 — 0500000000              </option>
+                          <option value="4309" >
+                #4309 — عميل تجريبي 4309 — 0500000000              </option>
+                          <option value="3836" >
+                #3836 — عميل تجريبي 3836 — 0500000000              </option>
+                          <option value="3821" >
+                #3821 — عميل تجريبي 3821 — 0500000000              </option>
+                          <option value="3813" >
+                #3813 — عميل تجريبي 3813 — 0500000000              </option>
+                          <option value="3807" >
+                #3807 — عميل تجريبي 3807 — 0500000000              </option>
+                          <option value="1092" >
+                #1092 — عميل تجريبي 1092 — 0500000000              </option>
+                          <option value="149" >
+                #149 — عميل تجريبي 149 — 0500000000              </option>
+                          <option value="533" >
+                #533 — عميل تجريبي 533 — 0500000000              </option>
+                          <option value="217" >
+                #217 — عميل تجريبي 217 — 0500000000              </option>
+                          <option value="211" >
+                #211 — عميل تجريبي 211 — 0500000000              </option>
+                          <option value="210" >
+                #210 — عميل تجريبي 210 — 0500000000              </option>
+                          <option value="205" >
+                #205 — عميل تجريبي 205 — 0500000000              </option>
+                          <option value="200" >
+                #200 — عميل تجريبي 200 — 0500000000              </option>
+                          <option value="207" >
+                #207 — عميل تجريبي 207 — 0500000000              </option>
+                          <option value="226" >
+                #226 — عميل تجريبي 226 — 0500000000              </option>
+                          <option value="219" >
+                #219 — عميل تجريبي 219 — 0500000000              </option>
+                          <option value="209" >
+                #209 — عميل تجريبي 209 — 0500000000              </option>
+                          <option value="214" >
+                #214 — عميل تجريبي 214 — 0500000000              </option>
+                          <option value="198" >
+                #198 — عميل تجريبي 198 — 0500000000              </option>
+                          <option value="160" >
+                #160 — عميل تجريبي 160 — 0500000000              </option>
+                          <option value="199" >
+                #199 — عميل تجريبي 199 — 0500000000              </option>
+                          <option value="159" >
+                #159 — عميل تجريبي 159 — 0500000000              </option>
+                      </select>
+                    <p class="as-f__hint">
+            يُحفظ أيضاً في صندوق إشعارات العميل داخل التطبيق. للإرسال لكل العملاء أو لشريحة منهم استخدم
+            <a href="#">مركز الرسائل</a>.
+          </p>
+              </div>
+      <div class="as-f" data-target-field="staff" hidden>
+        <label class="as-f__label" for="staff_target">السائق أو العاملة</label>
+                  <select class="as-select" id="staff_target" name="staff_target">
+            <option value="">اختر…</option>
+                          <optgroup label="السائقون">
+                                                    <option value="driver-14" >#14 — سائق تجريبي 14 (1 جهاز)</option>
+                                                    <option value="driver-8" >#8 — سائق تجريبي 8 (1 جهاز)</option>
+                                                    <option value="driver-11" >#11 — سائق تجريبي 11 (1 جهاز)</option>
+                                                    <option value="driver-18" >#18 — سائق تجريبي 18 (1 جهاز)</option>
+                              </optgroup>
+                          <optgroup label="العاملات">
+                                                    <option value="worker-4139" >#4139 — عاملة تجريبية 4139 (1 جهاز)</option>
+                                                    <option value="worker-4216" >#4216 — عاملة تجريبية 4216 (1 جهاز)</option>
+                                                    <option value="worker-4174" >#4174 — عاملة تجريبية 4174 (1 جهاز)</option>
+                                                    <option value="worker-4164" >#4164 — عاملة تجريبية 4164 (1 جهاز)</option>
+                              </optgroup>
+                      </select>
+                    <p class="as-f__hint">يظهر أيضاً في صندوق إشعارات تطبيق الطاقم.</p>
+              </div>
+      <div data-target-field="drivers" hidden>
+        <p class="as-dnote as-dnote--info"><i class="fa-solid fa-users" aria-hidden="true"></i> <span>سيُرسل إلى كل سائق سجّل جهازاً (<span class="as-num">4</span>)، مع سطر مستقل لكل سائق في السجل.</span></p>
+      </div>
+      <div data-target-field="workers" hidden>
+        <p class="as-dnote as-dnote--info"><i class="fa-solid fa-users" aria-hidden="true"></i> <span>سيُرسل إلى كل عاملة سجّلت جهازاً (<span class="as-num">4</span>)، مع سطر مستقل لكل عاملة في السجل.</span></p>
+      </div>
+      <div class="as-fgrid as-f--pair" data-target-field="token" hidden>
+        <div class="as-f">
+          <label class="as-f__label" for="device_token">توكن الجهاز</label>
+          <input type="text" dir="ltr" class="as-input" id="device_token" name="device_token" value="" placeholder="FCM device token">
+                  </div>
+        <div class="as-f">
+          <label class="as-f__label" for="token_app">مشروع التطبيق</label>
+          <select class="as-select" id="token_app" name="token_app">
+                          <option value="client" selected>تطبيق العملاء</option>
+                          <option value="staff" >تطبيق الطاقم</option>
+                      </select>
+          <p class="as-f__hint">التوكن لا يقبله إلا مشروع التطبيق الذي أصدره.</p>
+        </div>
+      </div>
+                        <div data-app-warning="client" hidden>
+            <p class="as-dnote as-dnote--danger"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> <span>لا يوجد ملف حساب خدمة صالح لـتطبيق العملاء — لن يصل الإشعار. <a href="#">الإعدادات</a></span></p>
+          </div>
+                                <div data-app-warning="staff" hidden>
+            <p class="as-dnote as-dnote--danger"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> <span>لا يوجد ملف حساب خدمة صالح لـتطبيق الطاقم — لن يصل الإشعار. <a href="#">الإعدادات</a></span></p>
+          </div>
+      <div class="as-f">
+        <label class="as-f__label" for="title">العنوان <span class="as-req">*</span></label>
+        <input type="text" class="as-input" id="title" name="title" maxlength="100" value="" placeholder="مثال: تذكير بموعد الزيارة" required>
+              </div>
+      <div class="as-f">
+        <label class="as-f__label" for="body">النص <span class="as-req">*</span></label>
+        <textarea class="as-textarea" id="body" name="body" rows="3" maxlength="500" required placeholder="نص الإشعار كما سيظهر على الجهاز"></textarea>
+        <p class="as-f__hint" style="text-align:end"><span class="as-num" id="body-count">0</span>/500</p>
+              </div>
+    </div>
+    <footer class="as-card__foot as-setfoot as-fbsend__foot">
+              <span class="as-f__hint" style="margin:0">يصل خلال ثوانٍ إن كان الجهاز متصلاً.</span>
+                    <button type="submit" class="as-btn as-btn--primary"><i class="fa-solid fa-paper-plane"></i>إرسال</button>
+          </footer>
+  </form>
+  <aside class="as-fbsend__aside">
+    <section class="as-card">
+      <header class="as-card__head"><div><h3><i class="fa-solid fa-eye" aria-hidden="true"></i> معاينة</h3><p>تقريبية — يختلف الشكل حسب الجهاز</p></div></header>
+      <div class="as-card__body">
+        <div class="as-fbphone">
+          <div class="as-fbphone__time as-num">12:00</div>
+          <div class="as-fbtoast">
+            <span class="as-fbtoast__icon"><i class="fa-solid fa-bell" aria-hidden="true"></i></span>
+            <div class="as-fbtoast__text">
+              <div class="as-fbtoast__top"><b id="pv-title">عنوان الإشعار</b><small>الآن</small></div>
+              <span id="pv-body">نص الإشعار يظهر هنا</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="as-card">
+      <header class="as-card__head">
+        <div><h3><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> آخر الإرسالات</h3><p>من كل المصادر، لا من هذه الصفحة فقط</p></div>
+                  <a class="as-btn as-btn--ghost as-btn--sm" href="#">السجل <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
+              </header>
+                      <ul class="as-fbrecent">
+                                  <li>
+              <span class="as-fbdot as-fbdot--success" title="sent"></span>
+              <div class="as-two">
+                <span class="as-two__main">انتهت صلاحية باقتك</span>
+                <span class="as-two__sub">
+                  <span class="as-badge as-badge--info">عميل</span>
+                  مستلم تجريبي 1402 · منذ أسبوعين
+                </span>
+              </div>
+            </li>
+                                  <li>
+              <span class="as-fbdot as-fbdot--success" title="sent"></span>
+              <div class="as-two">
+                <span class="as-two__main">انتهت صلاحية باقتك</span>
+                <span class="as-two__sub">
+                  <span class="as-badge as-badge--info">عميل</span>
+                  مستلم تجريبي 1399 · منذ أسبوعين
+                </span>
+              </div>
+            </li>
+                                  <li>
+              <span class="as-fbdot as-fbdot--success" title="sent"></span>
+              <div class="as-two">
+                <span class="as-two__main">انتهت صلاحية باقتك</span>
+                <span class="as-two__sub">
+                  <span class="as-badge as-badge--info">عميل</span>
+                  مستلم تجريبي 1398 · منذ أسبوعين
+                </span>
+              </div>
+            </li>
+                                  <li>
+              <span class="as-fbdot as-fbdot--success" title="sent"></span>
+              <div class="as-two">
+                <span class="as-two__main">انتهت صلاحية باقتك</span>
+                <span class="as-two__sub">
+                  <span class="as-badge as-badge--info">عميل</span>
+                  مستلم تجريبي 1397 · منذ أسبوعين
+                </span>
+              </div>
+            </li>
+                                  <li>
+              <span class="as-fbdot as-fbdot--success" title="sent"></span>
+              <div class="as-two">
+                <span class="as-two__main">انتهت صلاحية باقتك</span>
+                <span class="as-two__sub">
+                  <span class="as-badge as-badge--info">عميل</span>
+                  مستلم تجريبي 1396 · منذ أسبوعين
+                </span>
+              </div>
+            </li>
+                                  <li>
+              <span class="as-fbdot as-fbdot--success" title="sent"></span>
+              <div class="as-two">
+                <span class="as-two__main">انتهت صلاحية باقتك</span>
+                <span class="as-two__sub">
+                  <span class="as-badge as-badge--info">عميل</span>
+                  مستلم تجريبي 1395 · منذ أسبوعين
+                </span>
+              </div>
+            </li>
+                  </ul>
+          </section>
+  </aside>
+</div>
+<!-- scripts -->
+

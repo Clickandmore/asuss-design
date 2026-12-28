@@ -471,6 +471,105 @@
       "group": "الإدارة",
       "sample_rows": false,
       "redesign": true
+    },
+    "employee-types": {
+      "href": "screens/employee-types.html",
+      "route": "/dash/employee-types",
+      "title": "أنواع الموظفين",
+      "view": "admin/employee-types/index.v2.blade.php (EmployeeTypeController@index)",
+      "group": "الإدارة — فريق العمل",
+      "sample_rows": true,
+      "redesign": true
+    },
+    "app-services": {
+      "href": "screens/app-services.html",
+      "route": "/admin/app-services",
+      "title": "خدمات التطبيق",
+      "view": "admin/settings/app-services.v2.blade.php (AppServiceSettingsController@edit)",
+      "group": "الإدارة — الإعدادات",
+      "sample_rows": true,
+      "redesign": true
+    },
+    "storage-settings": {
+      "href": "screens/storage-settings.html",
+      "route": "/admin/storage-settings",
+      "title": "التخزين والمساحة",
+      "view": "admin/ingaz/storage-settings/edit.v2.blade.php (StorageSettingsController@edit)",
+      "group": "الإدارة — الإعدادات",
+      "sample_rows": true,
+      "redesign": true
+    },
+    "sms-settings": {
+      "href": "screens/sms-settings.html",
+      "route": "/admin/message-settings",
+      "title": "الرسائل النصية",
+      "view": "admin/message_settings/index.v2.blade.php",
+      "group": "الإدارة — الإعدادات",
+      "sample_rows": true,
+      "redesign": true
+    },
+    "app-notifications": {
+      "href": "screens/app-notifications.html",
+      "route": "/admin/firebase-settings",
+      "title": "إشعارات التطبيق",
+      "view": "admin/firebase_settings/index.v2.blade.php + layout.v2",
+      "group": "الإدارة — الإعدادات",
+      "sample_rows": true,
+      "redesign": true
+    },
+    "app-notifications-logs": {
+      "href": "screens/app-notifications-logs.html",
+      "route": "/admin/firebase-settings/logs",
+      "title": "إشعارات التطبيق — متابعة الإرسال",
+      "view": "admin/firebase_settings/logs.v2.blade.php",
+      "group": "الإدارة — الإعدادات",
+      "sample_rows": true,
+      "redesign": true
+    },
+    "app-notifications-send": {
+      "href": "screens/app-notifications-send.html",
+      "route": "/admin/firebase-settings/send",
+      "title": "إشعارات التطبيق — إرسال إشعار",
+      "view": "admin/firebase_settings/send.v2.blade.php",
+      "group": "الإدارة — الإعدادات",
+      "sample_rows": true,
+      "redesign": true
+    },
+    "recruitment-deleted": {
+      "href": "screens/recruitment-deleted.html",
+      "route": "/admin/RecruitmentContract/deleted",
+      "title": "العقود المحذوفة — الاستقدام",
+      "view": "admin/ingaz/RecruitmentContract/deleted.v2.blade.php + v2DeletedExtras",
+      "group": "الاستقدام",
+      "sample_rows": true,
+      "redesign": true
+    },
+    "select-maid": {
+      "href": "screens/select-maid.html",
+      "route": "/admin/RecruitmentContract/{id}/select-maid",
+      "title": "اختيار عاملة أو إضافة سيرة مختصرة",
+      "view": "admin/ingaz/RecruitmentContract/select_maid.v2.blade.php",
+      "group": "الاستقدام",
+      "sample_rows": true,
+      "redesign": true
+    },
+    "select-maid-short": {
+      "href": "screens/select-maid-short.html",
+      "route": "/admin/RecruitmentContract/{id}/select-maid?mode=short_cv",
+      "title": "إضافة سيرة مختصرة للعقد",
+      "view": "admin/ingaz/RecruitmentContract/select_maid.v2.blade.php (mode=short_cv)",
+      "group": "الاستقدام",
+      "sample_rows": true,
+      "redesign": true
+    },
+    "travel-form": {
+      "href": "screens/travel-form.html",
+      "route": "/admin/travel/create",
+      "title": "إضافة / تعديل رحلة",
+      "view": "admin/travel_history/control.v2.blade.php (AdminTravelHistoryController@create)",
+      "group": "الاستقدام",
+      "sample_rows": true,
+      "redesign": true
     }
   }
 }

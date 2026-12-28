@@ -1,0 +1,423 @@
+<!-- الرسائل النصية (admin.message-settings.index): الربط، التشغيل، قوالب رسائل الدفع بمتغيراتها ومعاينتها، والبريد. القيم هنا تجريبية. -->
+<div class="as-pagehead">
+  <div>
+    <h2>الرسائل النصية</h2>
+    <p>ربط مزود الرسائل «تقنيات» والتحكم في الإرسال ورمز التحقق، وقوالب رسائل السداد، وبريد النظام.</p>
+  </div>
+    <div class="as-pagehead__actions"><a class="as-btn as-btn--secondary" href="#"><i class="fa-solid fa-clock-rotate-left"></i>سجل الرسائل</a></div>
+  </div>
+<div class="as-chips as-msstate" aria-label="الوضع الحالي">
+  <span class="as-badge as-badge--success"><i class="fa-solid fa-paper-plane"></i>&nbsp;إرسال الرسائل: يعمل</span>
+  <span class="as-badge as-badge--success"><i class="fa-solid fa-plug"></i>&nbsp;بيانات الربط: مكتملة</span>
+  <span class="as-badge as-badge--success"><i class="fa-solid fa-key"></i>&nbsp;رسالة رمز التحقق: مفعّلة</span>
+  <span class="as-badge as-badge--warning"><i class="fa-solid fa-user-plus"></i>&nbsp;التحقق عند تسجيل عميل جديد: ملغى</span>
+</div>
+<form class="as-form" data-as-form data-team-native data-saved="جارٍ الحفظ…" method="POST" action="#" novalidate>
+    <input type="hidden" name="_method" value="PUT">  <fieldset class="as-form__main"  style="border:0;padding:0;margin:0;min-width:0">
+    <section class="as-fsec" id="ms-link" aria-labelledby="ms-link-t">
+      <header class="as-fsec__head"><span class="as-fsec__n">1</span><div><h3 id="ms-link-t">بيانات الربط مع تقنيات</h3><p>عنوان الخدمة ومفتاح الوصول واسم المرسل المعتمد لدى المزود.</p></div></header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid">
+          <div class="as-f as-f--full">
+            <label class="as-f__label" for="MESSAGE_URL">رابط واجهة الإرسال <span class="as-req" aria-hidden="true">*</span> <code class="as-f__lang" dir="ltr">MESSAGE_URL</code></label>
+            <input class="as-input" type="url" id="MESSAGE_URL" name="MESSAGE_URL" dir="ltr" value="https://sms.example.com/v1/messages" required>
+            <p class="as-f__hint">الافتراضي لتقنيات: <span dir="ltr">https://sms.example.com/v1/messages</span></p>
+                      </div>
+          <div class="as-f">
+            <label class="as-f__label" for="MESSAGE_TOKEN">مفتاح الوصول (Bearer Token) <code class="as-f__lang" dir="ltr">MESSAGE_TOKEN</code></label>
+            <div class="as-ig">
+              <input class="as-input" type="password" id="MESSAGE_TOKEN" name="MESSAGE_TOKEN" dir="ltr" value="sample-token-0000" autocomplete="new-password">
+              <button class="as-ig__add as-ig__btn" type="button" data-reveal="#MESSAGE_TOKEN" aria-label="إظهار المفتاح" title="إظهار / إخفاء المفتاح"><i class="fa-solid fa-eye"></i></button>
+            </div>
+            <p class="as-f__hint">يُنسخ من لوحة تقنيات. تركه فارغًا يوقف الإرسال فعليًا.</p>
+                      </div>
+          <div class="as-f">
+            <label class="as-f__label" for="MESSAGE_SENDER">اسم المرسل <code class="as-f__lang" dir="ltr">MESSAGE_SENDER</code></label>
+            <input class="as-input" type="text" id="MESSAGE_SENDER" name="MESSAGE_SENDER" dir="ltr" value="Asuss">
+            <p class="as-f__hint">يجب أن يطابق اسم المرسل المعتمد في حسابك لدى تقنيات.</p>
+                      </div>
+        </div>
+      </div>
+    </section>
+    <section class="as-fsec" id="ms-run" aria-labelledby="ms-run-t">
+      <header class="as-fsec__head"><span class="as-fsec__n">2</span><div><h3 id="ms-run-t">التشغيل والتحقق</h3><p>ما يُرسل فعليًا، ومتى يُطلب رمز التحقق من العميل.</p></div></header>
+      <div class="as-fsec__body">
+        <label class="as-switch">
+          <span class="as-switch__txt"><strong>تفعيل الرسائل النصية</strong><span>عند الإلغاء سيتم منع إرسال SMS حتى لو كانت بيانات الربط مكتملة.</span></span>
+          <input type="checkbox" role="switch" name="MESSAGE_Live" value="1" checked>
+        </label>
+        <label class="as-switch">
+          <span class="as-switch__txt"><strong>رسالة رمز التحقق (OTP)</strong><span>التحكم في تفعيل أو إيقاف قالب إرسال كود التحقق OTP للمستخدم.</span></span>
+          <input type="checkbox" role="switch" name="phone_verification_code" value="1" checked>
+        </label>
+        <label class="as-switch as-switch--danger">
+          <span class="as-switch__txt"><strong>إلغاء كود التحقق لصفحة التسجيل</strong><span>يطبق على تسجيل العميل الجديد من الموقع الخارجي، أما الرقم المسجل مسبقاً فيستمر مسار الدخول بالتحقق.</span></span>
+          <input type="checkbox" role="switch" name="registration_otp_disabled" value="1" checked>
+        </label>
+        <p class="as-dnote as-dnote--warning" style="margin:0"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> <span>إيقاف رسالة رمز التحقق أو إلغاء التحقق عند التسجيل يقلّل أمان الحسابات. استخدمه مؤقتًا فقط عند تعطل المزود.</span></p>
+      </div>
+    </section>
+    <section class="as-fsec" id="payment-templates" aria-labelledby="ms-pt-t" data-pt-root>
+      <header class="as-fsec__head"><span class="as-fsec__n">3</span><div><h3 id="ms-pt-t">قوالب رسائل السداد للعميل</h3><p>النص الذي يصل العميل عند إرسال رابط ميسر أو رقم فاتورة إيداعات، لكل نوع على حدة.</p></div></header>
+      <div class="as-fsec__body">
+        <div class="as-f">
+          <label class="as-f__label" for="pt-company">اسم الشركة في الرسائل <span class="as-req" aria-hidden="true">*</span> <code class="as-f__lang" dir="ltr">{company_name}</code></label>
+          <input class="as-input" type="text" id="pt-company" name="payment_templates[company_name]" value="شركة أسس الإنجاز للاستقدام" maxlength="150" required data-pt-company>
+                  </div>
+        <div class="as-ptvars">
+          <span class="as-f__hint" style="margin:0">المتغيرات (اضغط لإدراجها في القالب المحدد):</span>
+                      <button type="button" class="as-chip" data-pt-var="{company_name}" title="اسم الشركة"><code dir="ltr">{company_name}</code>&nbsp;<span>اسم الشركة</span></button>
+                      <button type="button" class="as-chip" data-pt-var="{customer_name}" title="اسم العميل"><code dir="ltr">{customer_name}</code>&nbsp;<span>اسم العميل</span></button>
+                      <button type="button" class="as-chip" data-pt-var="{contract_number}" title="رقم العقد / الطلب"><code dir="ltr">{contract_number}</code>&nbsp;<span>رقم العقد / الطلب</span></button>
+                      <button type="button" class="as-chip" data-pt-var="{extension_number}" title="رقم التمديد (للتمديد فقط)"><code dir="ltr">{extension_number}</code>&nbsp;<span>رقم التمديد (للتمديد فقط)</span></button>
+                      <button type="button" class="as-chip" data-pt-var="{invoice_number}" title="رقم الفاتورة (في إيداعات: رقم السداد الذي يدفع به العميل)"><code dir="ltr">{invoice_number}</code>&nbsp;<span>رقم الفاتورة (في إيداعات: رقم السداد الذي يدفع به العميل)</span></button>
+                      <button type="button" class="as-chip" data-pt-var="{amount}" title="المبلغ المستحق"><code dir="ltr">{amount}</code>&nbsp;<span>المبلغ المستحق</span></button>
+                      <button type="button" class="as-chip" data-pt-var="{due_date}" title="تاريخ الاستحقاق (إيداعات)"><code dir="ltr">{due_date}</code>&nbsp;<span>تاريخ الاستحقاق (إيداعات)</span></button>
+                      <button type="button" class="as-chip" data-pt-var="{payment_link}" title="رابط الدفع (ميسر)"><code dir="ltr">{payment_link}</code>&nbsp;<span>رابط الدفع (ميسر)</span></button>
+                      <button type="button" class="as-chip" data-pt-var="{contract_end_date}" title="تاريخ نهاية العقد الحالي (لتذكير التمديد)"><code dir="ltr">{contract_end_date}</code>&nbsp;<span>تاريخ نهاية العقد الحالي (لتذكير التمديد)</span></button>
+                  </div>
+        <nav class="as-tabs as-rtabs" role="tablist" aria-label="أنواع الرسائل">
+                      <a href="#pt-transport" role="tab" data-pt-tab="transport" aria-selected="true"><i class="fa-solid fa-bus" aria-hidden="true"></i> توصيل العاملات</a>
+                      <a href="#pt-rental" role="tab" data-pt-tab="rental" aria-selected="false"><i class="fa-solid fa-file-signature" aria-hidden="true"></i> عقد التأجير</a>
+                      <a href="#pt-extension" role="tab" data-pt-tab="extension" aria-selected="false"><i class="fa-solid fa-calendar-plus" aria-hidden="true"></i> تمديد عقد التأجير</a>
+                      <a href="#pt-extension_reminder" role="tab" data-pt-tab="extension_reminder" aria-selected="false"><i class="fa-solid fa-bell" aria-hidden="true"></i> تذكير بسداد التمديد</a>
+                      <a href="#pt-transfer" role="tab" data-pt-tab="transfer" aria-selected="false"><i class="fa-solid fa-people-arrows" aria-hidden="true"></i> عقد نقل الكفالة</a>
+                      <a href="#pt-hourly" role="tab" data-pt-tab="hourly" aria-selected="false"><i class="fa-solid fa-clock" aria-hidden="true"></i> طلب الإيجار بالساعة</a>
+                  </nav>
+                  <div class="as-ptpane" id="pt-transport" data-pt-pane="transport" >
+                                        <div class="as-ptbox">
+                <div class="as-ptbox__head">
+                  <strong><i class="fa-solid fa-link" aria-hidden="true"></i> ميسر (رابط دفع)</strong>
+                  <button type="button" class="as-btn as-btn--ghost as-btn--sm" data-pt-reset="تم إصدار الفاتورة من قبل {company_name}
+توصيل عاملة للعقد رقم {contract_number}
+المستحق: {amount} ريال
+رابط الدفع: {payment_link}"><i class="fa-solid fa-rotate-left"></i>الافتراضي</button>
+                </div>
+                <textarea class="as-textarea" name="payment_templates[transport][moyasar]" rows="7" maxlength="1000" required data-pt-text data-gateway="moyasar" data-type="transport" aria-label="توصيل العاملات — ميسر (رابط دفع)">تم إصدار الفاتورة من قبل {company_name}
+توصيل عاملة للعقد رقم {contract_number}
+المستحق: {amount} ريال
+رابط الدفع: {payment_link}</textarea>
+                                <p class="as-f__hint">يجب أن يحتوي <code dir="ltr">{payment_link}</code>. السطر الذي فيه متغير غير متوفر يُحذف من الرسالة.</p>
+                <div class="as-ptprev"><span>معاينة</span><pre data-pt-preview></pre></div>
+              </div>
+                                        <div class="as-ptbox">
+                <div class="as-ptbox__head">
+                  <strong><i class="fa-solid fa-building-columns" aria-hidden="true"></i> إيداعات (فاتورة سداد)</strong>
+                  <button type="button" class="as-btn as-btn--ghost as-btn--sm" data-pt-reset="تم إصدار الفاتورة من قبل {company_name}
+توصيل عاملة للعقد رقم {contract_number}
+رقم السداد: {invoice_number}
+المستحق: {amount} ريال
+تاريخ الاستحقاق: {due_date}
+السداد عبر سداد من تطبيق البنك (المفوتر: إيداعات).
+رقم المفوتر الخاص بايداعات 903"><i class="fa-solid fa-rotate-left"></i>الافتراضي</button>
+                </div>
+                <textarea class="as-textarea" name="payment_templates[transport][edaat]" rows="7" maxlength="1000" required data-pt-text data-gateway="edaat" data-type="transport" aria-label="توصيل العاملات — إيداعات (فاتورة سداد)">تم إصدار الفاتورة من قبل {company_name}
+توصيل عاملة للعقد رقم {contract_number}
+رقم السداد: {invoice_number}
+المستحق: {amount} ريال
+تاريخ الاستحقاق: {due_date}
+السداد عبر سداد من تطبيق البنك (المفوتر: إيداعات).
+رقم المفوتر الخاص بايداعات 903</textarea>
+                                <p class="as-f__hint">يجب أن يحتوي <code dir="ltr">{invoice_number}</code>. السطر الذي فيه متغير غير متوفر يُحذف من الرسالة.</p>
+                <div class="as-ptprev"><span>معاينة</span><pre data-pt-preview></pre></div>
+              </div>
+                      </div>
+                  <div class="as-ptpane" id="pt-rental" data-pt-pane="rental"  hidden >
+                                        <div class="as-ptbox">
+                <div class="as-ptbox__head">
+                  <strong><i class="fa-solid fa-link" aria-hidden="true"></i> ميسر (رابط دفع)</strong>
+                  <button type="button" class="as-btn as-btn--ghost as-btn--sm" data-pt-reset="تم إصدار الفاتورة من قبل {company_name}
+عقد تأجير رقم {contract_number}
+المستحق: {amount} ريال
+رابط الدفع: {payment_link}"><i class="fa-solid fa-rotate-left"></i>الافتراضي</button>
+                </div>
+                <textarea class="as-textarea" name="payment_templates[rental][moyasar]" rows="7" maxlength="1000" required data-pt-text data-gateway="moyasar" data-type="rental" aria-label="عقد التأجير — ميسر (رابط دفع)">تم إصدار الفاتورة من قبل {company_name}
+عقد تأجير رقم {contract_number}
+المستحق: {amount} ريال
+رابط الدفع: {payment_link}</textarea>
+                                <p class="as-f__hint">يجب أن يحتوي <code dir="ltr">{payment_link}</code>. السطر الذي فيه متغير غير متوفر يُحذف من الرسالة.</p>
+                <div class="as-ptprev"><span>معاينة</span><pre data-pt-preview></pre></div>
+              </div>
+                                        <div class="as-ptbox">
+                <div class="as-ptbox__head">
+                  <strong><i class="fa-solid fa-building-columns" aria-hidden="true"></i> إيداعات (فاتورة سداد)</strong>
+                  <button type="button" class="as-btn as-btn--ghost as-btn--sm" data-pt-reset="تم إصدار الفاتورة من قبل {company_name}
+عقد تأجير رقم {contract_number}
+رقم السداد: {invoice_number}
+المستحق: {amount} ريال
+تاريخ الاستحقاق: {due_date}
+السداد عبر سداد من تطبيق البنك (المفوتر: إيداعات).
+رقم المفوتر الخاص بايداعات 903"><i class="fa-solid fa-rotate-left"></i>الافتراضي</button>
+                </div>
+                <textarea class="as-textarea" name="payment_templates[rental][edaat]" rows="7" maxlength="1000" required data-pt-text data-gateway="edaat" data-type="rental" aria-label="عقد التأجير — إيداعات (فاتورة سداد)">تم إصدار الفاتورة من قبل {company_name}
+عقد تأجير رقم {contract_number}
+رقم الفاتورة: {invoice_number}
+المستحق: {amount} ريال
+تاريخ الاستحقاق: {due_date}
+ولإتمام عملية الدفع، يرجى اتباع الخطوات التالية عبر تطبيق البنك:
+1- اختيار المفوتر إيداعات، برقم المفوتر (903).
+2- إدخال رقم الفاتورة لإتمام عملية الدفع.</textarea>
+                                <p class="as-f__hint">يجب أن يحتوي <code dir="ltr">{invoice_number}</code>. السطر الذي فيه متغير غير متوفر يُحذف من الرسالة.</p>
+                <div class="as-ptprev"><span>معاينة</span><pre data-pt-preview></pre></div>
+              </div>
+                      </div>
+                  <div class="as-ptpane" id="pt-extension" data-pt-pane="extension"  hidden >
+                                        <div class="as-ptbox">
+                <div class="as-ptbox__head">
+                  <strong><i class="fa-solid fa-link" aria-hidden="true"></i> ميسر (رابط دفع)</strong>
+                  <button type="button" class="as-btn as-btn--ghost as-btn--sm" data-pt-reset="تم إصدار الفاتورة من قبل {company_name}
+تمديد عقد تأجير رقم {contract_number} (تمديد #{extension_number})
+المستحق: {amount} ريال
+رابط الدفع: {payment_link}"><i class="fa-solid fa-rotate-left"></i>الافتراضي</button>
+                </div>
+                <textarea class="as-textarea" name="payment_templates[extension][moyasar]" rows="7" maxlength="1000" required data-pt-text data-gateway="moyasar" data-type="extension" aria-label="تمديد عقد التأجير — ميسر (رابط دفع)">تم إصدار الفاتورة من قبل {company_name}
+تمديد عقد تأجير رقم {contract_number} (تمديد #{extension_number})
+المستحق: {amount} ريال
+رابط الدفع: {payment_link}</textarea>
+                                <p class="as-f__hint">يجب أن يحتوي <code dir="ltr">{payment_link}</code>. السطر الذي فيه متغير غير متوفر يُحذف من الرسالة.</p>
+                <div class="as-ptprev"><span>معاينة</span><pre data-pt-preview></pre></div>
+              </div>
+                                        <div class="as-ptbox">
+                <div class="as-ptbox__head">
+                  <strong><i class="fa-solid fa-building-columns" aria-hidden="true"></i> إيداعات (فاتورة سداد)</strong>
+                  <button type="button" class="as-btn as-btn--ghost as-btn--sm" data-pt-reset="تم إصدار الفاتورة من قبل {company_name}
+تمديد عقد تأجير رقم {contract_number} (تمديد #{extension_number})
+رقم السداد: {invoice_number}
+المستحق: {amount} ريال
+تاريخ الاستحقاق: {due_date}
+السداد عبر سداد من تطبيق البنك (المفوتر: إيداعات).
+رقم المفوتر الخاص بايداعات 903"><i class="fa-solid fa-rotate-left"></i>الافتراضي</button>
+                </div>
+                <textarea class="as-textarea" name="payment_templates[extension][edaat]" rows="7" maxlength="1000" required data-pt-text data-gateway="edaat" data-type="extension" aria-label="تمديد عقد التأجير — إيداعات (فاتورة سداد)">تم إصدار الفاتورة من قبل {company_name}
+تمديد عقد تأجير رقم {contract_number} (تمديد #{extension_number})
+رقم الفاتورة: {invoice_number}
+المستحق: {amount} ريال
+تاريخ الاستحقاق: {due_date}
+ولإتمام عملية الدفع، يرجى اتباع الخطوات التالية عبر تطبيق البنك:
+1- اختيار المفوتر إيداعات، برقم المفوتر (903).
+2- إدخال رقم الفاتورة لإتمام عملية الدفع.</textarea>
+                                <p class="as-f__hint">يجب أن يحتوي <code dir="ltr">{invoice_number}</code>. السطر الذي فيه متغير غير متوفر يُحذف من الرسالة.</p>
+                <div class="as-ptprev"><span>معاينة</span><pre data-pt-preview></pre></div>
+              </div>
+                      </div>
+                  <div class="as-ptpane" id="pt-extension_reminder" data-pt-pane="extension_reminder"  hidden >
+                                        <div class="as-ptbox">
+                <div class="as-ptbox__head">
+                  <strong><i class="fa-solid fa-link" aria-hidden="true"></i> ميسر (رابط دفع)</strong>
+                  <button type="button" class="as-btn as-btn--ghost as-btn--sm" data-pt-reset="تذكير من {company_name}
+تمديد عقد التأجير رقم {contract_number} بانتظار سدادك
+ينتهي عقدك الحالي في {contract_end_date}، ولا يُضاف التمديد إلا بعد السداد.
+المستحق: {amount} ريال
+رابط الدفع: {payment_link}"><i class="fa-solid fa-rotate-left"></i>الافتراضي</button>
+                </div>
+                <textarea class="as-textarea" name="payment_templates[extension_reminder][moyasar]" rows="7" maxlength="1000" required data-pt-text data-gateway="moyasar" data-type="extension_reminder" aria-label="تذكير بسداد التمديد — ميسر (رابط دفع)">تذكير من {company_name}
+تمديد عقد التأجير رقم {contract_number} بانتظار سدادك
+ينتهي عقدك الحالي في {contract_end_date}، ولا يُضاف التمديد إلا بعد السداد.
+المستحق: {amount} ريال
+رابط الدفع: {payment_link}</textarea>
+                                <p class="as-f__hint">يجب أن يحتوي <code dir="ltr">{payment_link}</code>. السطر الذي فيه متغير غير متوفر يُحذف من الرسالة.</p>
+                <div class="as-ptprev"><span>معاينة</span><pre data-pt-preview></pre></div>
+              </div>
+                                        <div class="as-ptbox">
+                <div class="as-ptbox__head">
+                  <strong><i class="fa-solid fa-building-columns" aria-hidden="true"></i> إيداعات (فاتورة سداد)</strong>
+                  <button type="button" class="as-btn as-btn--ghost as-btn--sm" data-pt-reset="تذكير من {company_name}
+تمديد عقد التأجير رقم {contract_number} بانتظار سدادك
+ينتهي عقدك الحالي في {contract_end_date}، ولا يُضاف التمديد إلا بعد السداد.
+رقم السداد: {invoice_number}
+المستحق: {amount} ريال
+تاريخ الاستحقاق: {due_date}
+السداد عبر سداد من تطبيق البنك (المفوتر: إيداعات).
+رقم المفوتر الخاص بايداعات 903"><i class="fa-solid fa-rotate-left"></i>الافتراضي</button>
+                </div>
+                <textarea class="as-textarea" name="payment_templates[extension_reminder][edaat]" rows="7" maxlength="1000" required data-pt-text data-gateway="edaat" data-type="extension_reminder" aria-label="تذكير بسداد التمديد — إيداعات (فاتورة سداد)">تذكير من {company_name}
+تمديد عقد التأجير رقم {contract_number} بانتظار سدادك
+ينتهي عقدك الحالي في {contract_end_date}، ولا يُضاف التمديد إلا بعد السداد.
+رقم السداد: {invoice_number}
+المستحق: {amount} ريال
+تاريخ الاستحقاق: {due_date}
+السداد عبر سداد من تطبيق البنك (المفوتر: إيداعات).
+رقم المفوتر الخاص بايداعات 903</textarea>
+                                <p class="as-f__hint">يجب أن يحتوي <code dir="ltr">{invoice_number}</code>. السطر الذي فيه متغير غير متوفر يُحذف من الرسالة.</p>
+                <div class="as-ptprev"><span>معاينة</span><pre data-pt-preview></pre></div>
+              </div>
+                      </div>
+                  <div class="as-ptpane" id="pt-transfer" data-pt-pane="transfer"  hidden >
+                                        <div class="as-ptbox">
+                <div class="as-ptbox__head">
+                  <strong><i class="fa-solid fa-link" aria-hidden="true"></i> ميسر (رابط دفع)</strong>
+                  <button type="button" class="as-btn as-btn--ghost as-btn--sm" data-pt-reset="تم إصدار الفاتورة من قبل {company_name}
+عقد نقل كفالة رقم {contract_number}
+رقم الفاتورة: {invoice_number}
+المستحق: {amount} ريال
+رابط الدفع: {payment_link}"><i class="fa-solid fa-rotate-left"></i>الافتراضي</button>
+                </div>
+                <textarea class="as-textarea" name="payment_templates[transfer][moyasar]" rows="7" maxlength="1000" required data-pt-text data-gateway="moyasar" data-type="transfer" aria-label="عقد نقل الكفالة — ميسر (رابط دفع)">تم إصدار الفاتورة من قبل {company_name}
+عقد نقل كفالة رقم {contract_number}
+رقم الفاتورة: {invoice_number}
+المستحق: {amount} ريال
+رابط الدفع: {payment_link}</textarea>
+                                <p class="as-f__hint">يجب أن يحتوي <code dir="ltr">{payment_link}</code>. السطر الذي فيه متغير غير متوفر يُحذف من الرسالة.</p>
+                <div class="as-ptprev"><span>معاينة</span><pre data-pt-preview></pre></div>
+              </div>
+                                        <div class="as-ptbox">
+                <div class="as-ptbox__head">
+                  <strong><i class="fa-solid fa-building-columns" aria-hidden="true"></i> إيداعات (فاتورة سداد)</strong>
+                  <button type="button" class="as-btn as-btn--ghost as-btn--sm" data-pt-reset="تم إصدار الفاتورة من قبل {company_name}
+عقد نقل كفالة رقم {contract_number}
+رقم السداد: {invoice_number}
+المستحق: {amount} ريال
+تاريخ الاستحقاق: {due_date}
+السداد عبر سداد من تطبيق البنك (المفوتر: إيداعات).
+رقم المفوتر الخاص بايداعات 903"><i class="fa-solid fa-rotate-left"></i>الافتراضي</button>
+                </div>
+                <textarea class="as-textarea" name="payment_templates[transfer][edaat]" rows="7" maxlength="1000" required data-pt-text data-gateway="edaat" data-type="transfer" aria-label="عقد نقل الكفالة — إيداعات (فاتورة سداد)">تم إصدار الفاتورة من قبل {company_name}
+عقد نقل كفالة رقم {contract_number}
+رقم الفاتورة: {invoice_number}
+المستحق: {amount} ريال
+تاريخ الاستحقاق: {due_date}
+ولإتمام عملية الدفع، يرجى اتباع الخطوات التالية عبر تطبيق البنك:
+1- اختيار المفوتر إيداعات، برقم المفوتر (903).
+2- إدخال رقم الفاتورة لإتمام عملية الدفع.</textarea>
+                                <p class="as-f__hint">يجب أن يحتوي <code dir="ltr">{invoice_number}</code>. السطر الذي فيه متغير غير متوفر يُحذف من الرسالة.</p>
+                <div class="as-ptprev"><span>معاينة</span><pre data-pt-preview></pre></div>
+              </div>
+                      </div>
+                  <div class="as-ptpane" id="pt-hourly" data-pt-pane="hourly"  hidden >
+                                        <div class="as-ptbox">
+                <div class="as-ptbox__head">
+                  <strong><i class="fa-solid fa-building-columns" aria-hidden="true"></i> إيداعات (فاتورة سداد)</strong>
+                  <button type="button" class="as-btn as-btn--ghost as-btn--sm" data-pt-reset="تم إصدار الفاتورة من قبل {company_name}
+طلب إيجار بالساعة رقم {contract_number}
+رقم السداد: {invoice_number}
+المستحق: {amount} ريال
+تاريخ الاستحقاق: {due_date}
+السداد عبر سداد من تطبيق البنك (المفوتر: إيداعات).
+رقم المفوتر الخاص بايداعات 903"><i class="fa-solid fa-rotate-left"></i>الافتراضي</button>
+                </div>
+                <textarea class="as-textarea" name="payment_templates[hourly][edaat]" rows="7" maxlength="1000" required data-pt-text data-gateway="edaat" data-type="hourly" aria-label="طلب الإيجار بالساعة — إيداعات (فاتورة سداد)">تم إصدار الفاتورة من قبل {company_name}
+طلب إيجار بالساعة رقم {contract_number}
+رقم الفاتورة: {invoice_number}
+المستحق: {amount} ريال
+تاريخ الاستحقاق: {due_date}
+ولإتمام عملية الدفع، يرجى اتباع الخطوات التالية عبر تطبيق البنك:
+1- اختيار المفوتر إيداعات، برقم المفوتر (903).
+2- إدخال رقم الفاتورة لإتمام عملية الدفع.</textarea>
+                                <p class="as-f__hint">يجب أن يحتوي <code dir="ltr">{invoice_number}</code>. السطر الذي فيه متغير غير متوفر يُحذف من الرسالة.</p>
+                <div class="as-ptprev"><span>معاينة</span><pre data-pt-preview></pre></div>
+              </div>
+                      </div>
+              </div>
+    </section>
+    <section class="as-fsec" id="pending-rental-extensions" aria-labelledby="ms-pe-t">
+      <header class="as-fsec__head"><span class="as-fsec__n">4</span><div><h3 id="ms-pe-t">سداد تمديد عقود التأجير</h3><p>تمديد عقد التأجير المدفوع بإيداعات أو ميسر لا يُضاف للعقد قبل سداده. التذكير والإلغاء التلقائي يعملان يومياً الساعة 10 صباحاً، وإلغاء التمديد عند الاسترداد يحدث لحظة تسجيل الاسترداد.</p></div></header>
+      <div class="as-fsec__body">
+        <label class="as-switch">
+          <span class="as-switch__txt"><strong>تذكير العميل بالسداد قبل نهاية عقده</strong><span>رسالة نصية واحدة لكل تمديد، فيها رابط ميسر أو رقم سداد إيداعات. نصها في تبويب «تذكير بسداد التمديد» بالقوالب أعلاه.</span></span>
+          <input type="checkbox" role="switch" name="pending_extension[reminder_enabled]" value="1" >
+        </label>
+        <div class="as-fgrid">
+          <div class="as-f">
+            <label class="as-f__label" for="pe-reminder-days">يُرسل التذكير قبل نهاية العقد بـ <span class="as-req" aria-hidden="true">*</span></label>
+            <div class="as-ig"><input class="as-input" type="number" min="0" max="30" dir="ltr" id="pe-reminder-days" name="pending_extension[reminder_days]" value="3" required><span class="as-ig__add">يوم</span></div>
+            <p class="as-f__hint">0 = يوم انتهاء العقد. إذا سُجّل التمديد وقد دخل العقد هذه المدة يُرسل التذكير في أول متابعة.</p>
+                      </div>
+          <div class="as-f">
+            <label class="as-f__label" for="pe-cancel-days">يُلغى الطلب بعد تسجيله بـ <span class="as-req" aria-hidden="true">*</span></label>
+            <div class="as-ig"><input class="as-input" type="number" min="1" max="90" dir="ltr" id="pe-cancel-days" name="pending_extension[auto_cancel_days]" value="7" required><span class="as-ig__add">يوم</span></div>
+            <p class="as-f__hint">اجعلها أطول من مدة التذكير حتى يصل العميل التذكير قبل الإلغاء.</p>
+                      </div>
+        </div>
+        <label class="as-switch as-switch--danger">
+          <span class="as-switch__txt"><strong>إلغاء طلب التمديد تلقائياً إن لم يُسدد</strong><span>تُلغى فاتورته لدى البوابة ويُحذف الطلب، ولا تتغير مدة العقد ولا قيمته. إن وصل السداد قبل الإلغاء يُضاف التمديد ولا يُلغى.</span></span>
+          <input type="checkbox" role="switch" name="pending_extension[auto_cancel_enabled]" value="1" >
+        </label>
+        <label class="as-switch as-switch--danger">
+          <span class="as-switch__txt"><strong>إلغاء التمديد من العقد عند استرداد مبلغه كاملاً</strong><span>عند استرداد كامل مبلغ التمديد من ميسر أو إيداعات تُطرح مدته وقيمته من العقد ويرجع تاريخ النهاية كما كان قبله، ويبقى سجل السداد والاسترداد. الاسترداد الجزئي لا يغيّر المدة. لا يُطبّق على عقد مغلق أو مُسوّى.</span></span>
+          <input type="checkbox" role="switch" name="pending_extension[reverse_on_full_refund]" value="1" >
+        </label>
+      </div>
+    </section>
+  </fieldset>
+  <aside class="as-form__aside">
+    <nav class="as-card as-formnav" data-form-nav aria-label="أقسام النموذج">
+      <div class="as-formnav__state"><span>اكتمال البيانات المطلوبة</span><span class="as-num" data-form-pct>0%</span></div>
+      <div class="as-formnav__bar"><div class="as-pbar as-pbar--success"><span class="as-pbar__track"><span style="width:0"></span></span></div></div>
+      <ol></ol>
+    </nav>
+    <section class="as-card">
+      <header class="as-card__head"><div><h3>الوضع الحالي</h3><p>حسب آخر حفظ.</p></div></header>
+      <div class="as-card__body"><dl class="as-dl as-dl--compact">
+        <div><dt>الإرسال</dt><dd><span class="as-badge as-badge--success">يعمل</span></dd></div>
+        <div><dt>المزود</dt><dd>تقنيات</dd></div>
+        <div><dt>اسم المرسل</dt><dd dir="ltr">Asuss</dd></div>
+        <div><dt>مفتاح الوصول</dt><dd><span class="as-badge as-badge--success">محفوظ</span></dd></div>
+        <div><dt>OTP عند التسجيل</dt><dd><span class="as-badge as-badge--warning">ملغى</span></dd></div>
+      </dl></div>
+    </section>
+  </aside>
+    <div class="as-formbar">
+    <span class="as-formbar__state" data-form-state aria-live="polite"></span>
+    <div class="as-formbar__acts">
+      <button class="as-btn as-btn--primary" type="submit"><i class="fa-solid fa-check"></i>حفظ الإعدادات</button>
+    </div>
+  </div>
+  </form>
+<section class="as-fsec as-fsec--alone" id="mail" aria-labelledby="ms-mail-t" >
+  <header class="as-fsec__head"><div><h3 id="ms-mail-t">بريد النظام</h3><p>خادم البريد والمرسل لكل بريد يرسله النظام، ومنه رمز تأكيد بريد الموظف لفتح كليك شات. الحقل الفارغ يأخذ قيمته من ملف ‎.env‎.</p></div></header>
+  <div class="as-fsec__body">
+    <form method="POST" action="#" id="mail-form" autocomplete="off">
+            <input type="hidden" name="_method" value="PUT">      <fieldset  style="border:0;padding:0;margin:0;min-width:0">
+        <div class="as-fgrid">
+          <div class="as-f">
+            <label class="as-f__label" for="mail_host">خادم البريد (SMTP)</label>
+            <input class="as-input" type="text" id="mail_host" name="mail_host" dir="ltr" value="" placeholder="smtp.mailtrap.io">
+                      </div>
+          <div class="as-f as-f--pair">
+            <div class="as-f">
+              <label class="as-f__label" for="mail_port">المنفذ</label>
+              <input class="as-input" type="number" id="mail_port" name="mail_port" dir="ltr" value="" placeholder="587">
+                          </div>
+            <div class="as-f">
+              <label class="as-f__label" for="mail_encryption">التشفير</label>
+              <select class="as-select" id="mail_encryption" name="mail_encryption">
+                                  <option value="tls" selected>TLS</option>
+                                  <option value="ssl" >SSL</option>
+                                  <option value="" >بلا تشفير</option>
+                              </select>
+            </div>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="mail_username">اسم المستخدم</label>
+            <input class="as-input" type="text" id="mail_username" name="mail_username" dir="ltr" value="" autocomplete="off">
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="mail_password">كلمة المرور</label>
+            <input class="as-input" type="password" id="mail_password" name="mail_password" dir="ltr" autocomplete="new-password" placeholder="">
+            <p class="as-f__hint">تُحفظ مشفّرة ولا تُعرض بعد الحفظ.</p>
+          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="mail_from_address">بريد المرسل</label>
+            <input class="as-input" type="email" id="mail_from_address" name="mail_from_address" dir="ltr" value="" placeholder="">
+                      </div>
+          <div class="as-f">
+            <label class="as-f__label" for="mail_from_name">اسم المرسل</label>
+            <input class="as-input" type="text" id="mail_from_name" name="mail_from_name" value="" placeholder="Laravel">
+          </div>
+        </div>
+      </fieldset>
+    </form>
+        <form method="POST" action="#" class="as-f">
+            <label class="as-f__label" for="test_email">رسالة تجربة</label>
+      <div class="as-ig">
+        <input class="as-input" type="email" id="test_email" name="test_email" dir="ltr" value="" placeholder="name@example.com" required>
+        <button type="submit" class="as-btn as-btn--secondary">إرسال تجربة</button>
+      </div>
+            <p class="as-f__hint">تُرسل بالإعدادات المحفوظة. احفظ أولاً ثم جرّب.</p>
+    </form>
+      </div>
+    <div class="as-card__foot as-setfoot"><button type="submit" class="as-btn as-btn--primary" form="mail-form"><i class="fa-solid fa-check"></i>حفظ بريد النظام</button></div>
+  </section>
+<!-- scripts -->
+<script src="../assets/admin/custom/asuss-forms.js"></script>
+<script src="../assets/admin/custom/asuss-team.js"></script>

@@ -1,0 +1,162 @@
+<!-- التخزين والمساحة (storage.settings): ثلاثة أقسام — ملفات النظام (R2)، ملفات CVHub، النسخ الاحتياطية. كل نموذج بزر حفظه واختباره؛ القيم هنا تجريبية. -->
+<div class="as-pagehead">
+  <div>
+    <h2>التخزين والمساحة</h2>
+    <p>رفع الصور والمستندات والفيديو إلى مساحة خارجية متوافقة مع S3، وقراءة ملفات CVHub، والنسخ الاحتياطي لقاعدة البيانات.</p>
+  </div>
+  <div class="as-pagehead__actions"><span class="as-badge as-badge--warning">تم الاختبار وغير مفعّل</span></div>
+</div>
+<div class="as-stack">
+  <section class="as-fsec" id="r2" aria-labelledby="r2-t">
+    <header class="as-fsec__head as-svchead">
+      <span class="as-fsec__n"><i class="fa-solid fa-cloud" aria-hidden="true"></i></span>
+      <div><h3 id="r2-t">بيانات الربط</h3><p>آخر تحقق: <span class="as-num">2026-08-17 12:56</span></p></div>
+    </header>
+    <div class="as-fsec__body">
+      <p class="as-f__hint" style="margin-top:0">لن يبدأ الرفع إلى R2 إلا بعد حفظ الإعدادات، نجاح اختبار الاتصال، وتفعيل الخيار. عند القراءة تُستخدم نسخة R2 أولًا إذا كانت موجودة، ويُرجع النظام إلى النسخة المحلية فقط عند عدم وجودها في R2.</p>
+      <form method="post" action="#" id="r2-form">
+                <fieldset  style="border:0;padding:0;margin:0;min-width:0">
+          <label class="as-switch" style="margin-bottom:16px">
+            <span class="as-switch__txt"><strong>استخدام R2 في الملفات المرفوعة الجديدة</strong></span>
+            <input type="hidden" name="enabled" value="0">
+            <input type="checkbox" role="switch" name="enabled" value="1" checked>
+          </label>
+          <div class="as-fgrid">
+            <div class="as-f as-f--full">
+              <label class="as-f__label" for="r2-endpoint">S3 API Endpoint <span class="as-req" aria-hidden="true">*</span></label>
+              <input class="as-input" id="r2-endpoint" type="url" name="endpoint" dir="ltr" required placeholder="https://ACCOUNT_ID.r2.cloudflarestorage.com" value="https://ACCOUNT.r2.cloudflarestorage.com">
+            </div>
+            <div class="as-f">
+              <label class="as-f__label" for="r2-bucket">Bucket <span class="as-req" aria-hidden="true">*</span></label>
+              <input class="as-input" id="r2-bucket" type="text" name="bucket" dir="ltr" required minlength="3" maxlength="63" pattern="[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?" placeholder="asuss-files" value="asuss-files">
+              <p class="as-f__hint">اكتب الاسم الكامل كما يظهر في Cloudflare.</p>
+            </div>
+            <div class="as-f">
+              <label class="as-f__label" for="r2-prefix">بادئة المسار</label>
+              <input class="as-input" id="r2-prefix" type="text" name="root_prefix" dir="ltr" placeholder="asuss" value="ussus">
+            </div>
+            <div class="as-f">
+              <label class="as-f__label" for="r2-key">Access Key ID <span class="as-req" aria-hidden="true">*</span></label>
+              <input class="as-input" id="r2-key" type="text" name="access_key_id" dir="ltr" required autocomplete="off" value="SAMPLEACCESSKEY">
+            </div>
+            <div class="as-f">
+              <label class="as-f__label" for="r2-secret">Secret Access Key</label>
+              <input class="as-input" id="r2-secret" type="password" name="secret_access_key" dir="ltr" autocomplete="new-password" placeholder="أدخل المفتاح السري">
+            </div>
+            <div class="as-f">
+              <label class="as-f__label" for="r2-public">Public URL / Custom Domain <span class="as-f__lang">اختياري</span></label>
+              <input class="as-input" id="r2-public" type="url" name="public_url" dir="ltr" placeholder="https://files.example.com" value="">
+              <p class="as-f__hint">عند تركه فارغًا تُنشأ روابط مؤقتة صالحة لمدة 30 دقيقة.</p>
+            </div>
+            <label class="as-switch">
+              <span class="as-switch__txt"><strong>Path-style endpoint</strong></span>
+              <input type="hidden" name="use_path_style_endpoint" value="0">
+              <input type="checkbox" role="switch" name="use_path_style_endpoint" value="1" >
+            </label>
+          </div>
+        </fieldset>
+      </form>
+    </div>
+        <div class="as-card__foot as-setfoot">
+      <button class="as-btn as-btn--primary" type="submit" form="r2-form"><i class="fa-solid fa-check"></i>حفظ الإعدادات</button>            <form method="post" action="#"><button class="as-btn as-btn--secondary" type="submit"><i class="fa-solid fa-plug"></i>اختبار الكتابة والقراءة والحذف</button></form>
+          </div>
+      </section>
+  <section class="as-fsec" id="cvhub-storage" aria-labelledby="cvh-t">
+    <header class="as-fsec__head as-svchead">
+      <span class="as-fsec__n"><i class="fa-solid fa-images" aria-hidden="true"></i></span>
+      <div><h3 id="cvh-t">تخزين ملفات CVHub</h3><p>اتصال مستقل بباكيت CVHub لعرض نفس الصور والفيديوهات، دون نسخها إلى تخزين أسس. لا يغيّر هذا القسم إعدادات باكيت أسس.</p></div>
+      <span class="as-badge as-badge--neutral">بانتظار اختبار القراءة</span>
+    </header>
+    <div class="as-fsec__body">
+      <form method="post" action="#" id="cvh-form">
+                <fieldset  style="border:0;padding:0;margin:0;min-width:0">
+          <label class="as-switch" style="margin-bottom:16px">
+            <span class="as-switch__txt"><strong>استخدام ملفات CVHub مباشرة بدون نسخ عند المزامنة</strong><span>إذا لم ينجح اختبار الاتصال، تتوقف معالجة الملفات بدل نسخها تلقائيًا. إيقاف الخيار يعيد النسخ في المزامنات الجديدة، مع بقاء الملفات المرتبطة مباشرة بحاجة لاتصال القراءة.</span></span>
+            <input type="hidden" name="cvhub_enabled" value="0">
+            <input type="checkbox" role="switch" name="cvhub_enabled" value="1" >
+          </label>
+          <div class="as-fgrid">
+            <div class="as-f">
+              <label class="as-f__label" for="cvh-endpoint">S3 API Endpoint <span class="as-req" aria-hidden="true">*</span></label>
+              <input class="as-input" id="cvh-endpoint" type="url" name="cvhub_endpoint" required dir="ltr" value="https://ACCOUNT.r2.cloudflarestorage.com">
+              <p class="as-f__hint">رابط الحساب فقط، بدون اسم الباكيت أو رابط ملف موقّع.</p>
+            </div>
+            <div class="as-f">
+              <label class="as-f__label" for="cvh-bucket">Bucket <span class="as-req" aria-hidden="true">*</span></label>
+              <input class="as-input" id="cvh-bucket" type="text" name="cvhub_bucket" required dir="ltr" value="cvhub-media">
+            </div>
+            <div class="as-f">
+              <label class="as-f__label" for="cvh-key">Access Key ID</label>
+              <input class="as-input" id="cvh-key" type="password" name="cvhub_access_key_id" autocomplete="new-password" dir="ltr" placeholder="أدخل Access Key ID">
+            </div>
+            <div class="as-f">
+              <label class="as-f__label" for="cvh-secret">Secret Access Key</label>
+              <input class="as-input" id="cvh-secret" type="password" name="cvhub_secret_access_key" autocomplete="new-password" dir="ltr" placeholder="أدخل Secret Access Key">
+            </div>
+            <div class="as-f as-f--full">
+              <label class="as-f__label" for="cvh-test">مسار ملف موجود لاختبار القراءة (Object key)</label>
+              <input class="as-input" id="cvh-test" type="text" name="cvhub_test_key" maxlength="180" dir="ltr" placeholder="public/worker-photos/et-00800-n688TxsJ.webp" value="">
+              <p class="as-f__hint">اكتب المسار داخل الباكيت فقط. استخدم بيانات اتصال بصلاحية قراءة الملفات، دون رفع أو حذف.</p>
+            </div>
+          </div>
+          <p class="as-f__hint">النسخ المحفوظة سابقًا لا تُحذف تلقائيًا. بعد تفعيل القراءة المباشرة، أعد المزامنة الكاملة لتحويل مراجع الملفات الحالية دون تغيير بيانات العقود.</p>
+        </fieldset>
+      </form>
+    </div>
+    <div class="as-card__foot as-setfoot">
+      <button class="as-btn as-btn--primary" type="submit" form="cvh-form"><i class="fa-solid fa-check"></i>حفظ إعدادات CVHub</button>            <form method="post" action="#"><button class="as-btn as-btn--secondary" type="submit"><i class="fa-solid fa-plug"></i>اختبار قراءة ملف CVHub فقط</button></form>
+                </div>
+  </section>
+  <section class="as-fsec" id="backups" aria-labelledby="bk-t">
+    <header class="as-fsec__head as-svchead">
+      <span class="as-fsec__n"><i class="fa-solid fa-database" aria-hidden="true"></i></span>
+      <div><h3 id="bk-t">النسخ الاحتياطي لقاعدة البيانات</h3><p>النسخ تُرفع إلى نفس الـ Bucket.</p></div>
+      <span class="as-badge as-badge--neutral">يتطلب تفعيل R2</span>
+    </header>
+    <div class="as-fsec__body">
+              <p class="as-dnote as-dnote--warning" role="status" style="margin:0 0 16px"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> <span>النسخ الاحتياطي يرفع الملفات إلى نفس الـ Bucket، فلا يعمل قبل تفعيل R2 ونجاح اختبار الاتصال.</span></p>
+            <form method="post" action="#" id="bk-form">
+                <input type="hidden" name="_method" value="PUT">        <fieldset  style="border:0;padding:0;margin:0;min-width:0">
+          <div class="as-fgrid">
+            <label class="as-switch">
+              <span class="as-switch__txt"><strong>نسختان يوميًا تلقائيًا</strong></span>
+              <input type="hidden" name="enabled" value="0">
+              <input type="checkbox" role="switch" name="enabled" value="1" checked>
+            </label>
+            <label class="as-switch">
+              <span class="as-switch__txt"><strong>الاحتفاظ بنسخة على السيرفر</strong></span>
+              <input type="hidden" name="local_enabled" value="0">
+              <input type="checkbox" role="switch" name="local_enabled" value="1" checked>
+            </label>
+            <div class="as-f">
+              <label class="as-f__label" for="bk-t1">وقت النسخة الأولى <span class="as-req" aria-hidden="true">*</span></label>
+              <input class="as-input" id="bk-t1" type="time" name="daily_time" dir="ltr" required value="03:30">
+            </div>
+            <div class="as-f">
+              <label class="as-f__label" for="bk-t2">وقت النسخة الثانية <span class="as-req" aria-hidden="true">*</span></label>
+              <input class="as-input" id="bk-t2" type="time" name="second_daily_time" dir="ltr" required value="15:30">
+            </div>
+            <div class="as-f">
+              <label class="as-f__label" for="bk-ret">الاحتفاظ في R2 <span class="as-req" aria-hidden="true">*</span></label>
+              <div class="as-ig"><input class="as-input" id="bk-ret" type="number" name="retention_days" min="1" max="365" dir="ltr" required value="30"><span class="as-ig__add">يومًا</span></div>
+            </div>
+            <div class="as-f">
+              <label class="as-f__label" for="bk-lret">الاحتفاظ على السيرفر <span class="as-req" aria-hidden="true">*</span></label>
+              <div class="as-ig"><input class="as-input" id="bk-lret" type="number" name="local_retention_days" min="1" max="30" dir="ltr" required value="7"><span class="as-ig__add">يومًا</span></div>
+            </div>
+            <div class="as-f as-f--full">
+              <label class="as-f__label" for="bk-path">مجلد النسخ داخل الـ Bucket <span class="as-req" aria-hidden="true">*</span></label>
+              <input class="as-input" id="bk-path" type="text" name="path" dir="ltr" required value="database-backups">
+            </div>
+          </div>
+        </fieldset>
+      </form>
+      <h4 class="as-subhead">النسخ الموجودة في R2</h4>
+              <p class="as-rempty">لا توجد نسخ بعد.</p>
+          </div>
+        <div class="as-card__foot as-setfoot">
+      <button class="as-btn as-btn--primary" type="submit" form="bk-form"><i class="fa-solid fa-check"></i>حفظ إعدادات النسخ</button>          </div>
+      </section>
+</div>
+<!-- scripts -->
+<script src="../assets/admin/custom/asuss-team.js"></script>

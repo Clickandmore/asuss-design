@@ -1,0 +1,61 @@
+<!-- إشعارات التطبيق — متابعة الإرسال: مؤشرات الفترة، أسباب الفشل الأكثر تكراراً، وسجل الإشعارات بفلاتره وتفاصيل كل إشعار. -->
+<div class="as-pagehead">
+  <div>
+    <h2>إشعارات التطبيق</h2>
+    <p>إعداد الإرسال لتطبيقي العملاء والطاقم، وإرسال الإشعارات، ومتابعة وصولها</p>
+  </div>
+</div>
+<div class="as-msstate">
+  <span class="as-badge as-badge--success"><i class="fa-solid fa-circle-check"></i>&nbsp;مفعّلة</span>
+          <span class="as-badge as-badge--warning" title="تطبيق العملاء"><i class="fa-solid fa-user"></i>&nbsp;تطبيق العملاء: <span dir="ltr">لم يُرفع الملف</span></span>
+          <span class="as-badge as-badge--warning" title="تطبيق الطاقم"><i class="fa-solid fa-truck"></i>&nbsp;تطبيق الطاقم: <span dir="ltr">لم يُرفع الملف</span></span>
+  </div>
+<nav class="as-rectabs" aria-label="إشعارات التطبيق" style="margin-bottom:16px">
+      <a class="as-rectab" href="#" aria-selected="false"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i><span>إرسال إشعار</span></a>
+      <a class="as-rectab" href="#" aria-selected="false"><i class="fa-solid fa-list-check" aria-hidden="true"></i><span>متابعة الإرسال</span></a>
+      <a class="as-rectab" href="#" aria-selected="false"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span>الإعدادات</span></a>
+  </nav>
+<div class="as-grid as-grid--kpi as-fbkpis" style="margin-bottom:16px">
+      <div class="as-card as-kpi">
+      <div class="as-kpi__top"><span class="as-kpi__label">إجمالي الإشعارات</span><i class="fa-solid fa-bell as-kpi__icon" aria-hidden="true"></i></div>
+      <div class="as-kpi__value-wrap"><span class="as-kpi__value as-num">0</span></div>
+    </div>
+      <div class="as-card as-kpi">
+      <div class="as-kpi__top"><span class="as-kpi__label">وصل</span><i class="fa-solid fa-check as-kpi__icon" aria-hidden="true"></i></div>
+      <div class="as-kpi__value-wrap"><span class="as-kpi__value as-num as-kpi__value--success">0</span></div>
+    </div>
+      <div class="as-card as-kpi">
+      <div class="as-kpi__top"><span class="as-kpi__label">فشل</span><i class="fa-solid fa-xmark as-kpi__icon" aria-hidden="true"></i></div>
+      <div class="as-kpi__value-wrap"><span class="as-kpi__value as-num as-kpi__value--danger">0</span></div>
+    </div>
+      <div class="as-card as-kpi">
+      <div class="as-kpi__top"><span class="as-kpi__label">تُخطّي / معلّق</span><i class="fa-solid fa-forward as-kpi__icon" aria-hidden="true"></i></div>
+      <div class="as-kpi__value-wrap"><span class="as-kpi__value as-num as-kpi__value--warning">0</span></div>
+    </div>
+      <div class="as-card as-kpi">
+      <div class="as-kpi__top"><span class="as-kpi__label">نسبة الوصول</span><i class="fa-solid fa-percent as-kpi__icon" aria-hidden="true"></i></div>
+      <div class="as-kpi__value-wrap"><span class="as-kpi__value as-num">—</span></div>
+    </div>
+  </div>
+<section class="as-card as-rec__card">
+  <div class="as-rec__top">
+    <div><h3 style="margin:0;font-size:16px">سجل الإشعارات</h3><p class="as-f__hint" style="margin:0"><span class="as-num">0</span> إشعار — آخر 7 أيام</p></div>
+  </div>
+  <form class="as-rec__bar" method="GET" action="#" data-team-filters>
+    <label class="as-search as-rec__search">
+      <span class="as-sr">بحث</span>
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input type="search" name="q" value="" placeholder="اسم، جوال، نص…" autocomplete="off">
+    </label>
+    <div class="as-rec__filters">
+      <span class="as-fsel"><select class="as-select as-select--sm" name="app" aria-label="التطبيق"><option value="">كل التطبيقات</option><option value="client" >تطبيق العملاء</option><option value="staff" >تطبيق الطاقم</option></select></span>
+      <span class="as-fsel"><select class="as-select as-select--sm" name="status" aria-label="الحالة"><option value="">كل الحالات</option><option value="sent" >وصل</option><option value="failed" >فشل</option><option value="skipped" >تُخطّي</option><option value="pending" >معلّق</option></select></span>
+      <label class="as-fdate"><span>من</span><input class="as-input as-input--sm" type="date" name="from" value="2026-12-22"></label>
+      <label class="as-fdate"><span>إلى</span><input class="as-input as-input--sm" type="date" name="to" value=""></label>
+            <button class="as-btn as-btn--secondary as-btn--sm" type="submit"><i class="fa-solid fa-filter"></i>تصفية</button>
+          </div>
+  </form>
+      <p class="as-rempty">لا توجد إشعارات مطابقة.</p>
+  </section>
+<!-- scripts -->
+<script src="../assets/admin/custom/asuss-team.js"></script>

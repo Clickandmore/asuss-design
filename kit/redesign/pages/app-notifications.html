@@ -1,0 +1,144 @@
+<!-- إشعارات التطبيق — الإعدادات: بطاقة لكل تطبيق (العملاء / الطاقم) بعدد الأجهزة وملف حساب الخدمة، ثم إعدادات الإرسال. التبويبات الثلاثة مشتركة. -->
+<div class="as-pagehead">
+  <div>
+    <h2>إشعارات التطبيق</h2>
+    <p>إعداد الإرسال لتطبيقي العملاء والطاقم، وإرسال الإشعارات، ومتابعة وصولها</p>
+  </div>
+</div>
+<div class="as-msstate">
+  <span class="as-badge as-badge--success"><i class="fa-solid fa-circle-check"></i>&nbsp;مفعّلة</span>
+          <span class="as-badge as-badge--warning" title="تطبيق العملاء"><i class="fa-solid fa-user"></i>&nbsp;تطبيق العملاء: <span dir="ltr">لم يُرفع الملف</span></span>
+          <span class="as-badge as-badge--warning" title="تطبيق الطاقم"><i class="fa-solid fa-truck"></i>&nbsp;تطبيق الطاقم: <span dir="ltr">لم يُرفع الملف</span></span>
+  </div>
+<nav class="as-rectabs" aria-label="إشعارات التطبيق" style="margin-bottom:16px">
+      <a class="as-rectab" href="#" aria-selected="false"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i><span>إرسال إشعار</span></a>
+      <a class="as-rectab" href="#" aria-selected="false"><i class="fa-solid fa-list-check" aria-hidden="true"></i><span>متابعة الإرسال</span></a>
+      <a class="as-rectab" href="#" aria-selected="false"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span>الإعدادات</span></a>
+  </nav>
+  <p class="as-dnote as-dnote--danger" style="margin:0 0 12px"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> <span>لا يوجد ملف حساب خدمة صالح لتطبيق العملاء، فلن تصل إشعارات العملاء.</span></p>
+<div class="as-grid as-grid--2 as-fbapps">
+          <section class="as-card">
+      <header class="as-card__head">
+        <div><h3><i class="fa-solid fa-user" aria-hidden="true"></i> تطبيق العملاء</h3><p>التطبيق الذي يحجز منه العملاء</p></div>
+        <span class="as-badge as-badge--neutral">لم يُرفع</span>      </header>
+      <div class="as-card__body as-fbapp">
+        <div class="as-fbstats">
+                      <div><span><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i> الأجهزة</span><strong class="as-num">46</strong></div>
+                      <div><span><i class="fa-brands fa-android" aria-hidden="true"></i> أندرويد</span><strong class="as-num">44</strong></div>
+                      <div><span><i class="fa-brands fa-apple" aria-hidden="true"></i> iOS</span><strong class="as-num">2</strong></div>
+                      <div><span><i class="fa-solid fa-users" aria-hidden="true"></i> عملاء</span><strong class="as-num">26</strong></div>
+                  </div>
+                <form method="POST" action="#" enctype="multipart/form-data" class="as-f">
+                    <input type="hidden" name="app" value="client">
+          <label class="as-f__label" for="credentials_client">رفع ملف حساب الخدمة</label>
+          <div class="as-ig">
+            <input class="as-input" type="file" accept=".json,application/json" id="credentials_client" name="credentials" required>
+            <button type="submit" class="as-btn as-btn--primary"><i class="fa-solid fa-upload"></i>رفع</button>
+          </div>
+                    <p class="as-f__hint" dir="ltr" style="overflow-wrap:anywhere">/var/www/asuss/storage/app/firebase/service-account.json</p>
+        </form>
+              </div>
+          </section>
+          <section class="as-card">
+      <header class="as-card__head">
+        <div><h3><i class="fa-solid fa-truck" aria-hidden="true"></i> تطبيق الطاقم</h3><p>تطبيق السائقين والعاملات</p></div>
+        <span class="as-badge as-badge--neutral">لم يُرفع</span>      </header>
+      <div class="as-card__body as-fbapp">
+        <div class="as-fbstats">
+                      <div><span><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i> الأجهزة</span><strong class="as-num">25</strong></div>
+                      <div><span><i class="fa-solid fa-car" aria-hidden="true"></i> سائقون</span><strong class="as-num">18</strong></div>
+                      <div><span><i class="fa-solid fa-user-nurse" aria-hidden="true"></i> عاملات</span><strong class="as-num">7</strong></div>
+                      <div><span><i class="fa-solid fa-id-badge" aria-hidden="true"></i> أفراد</span><strong class="as-num">8</strong></div>
+                  </div>
+                <form method="POST" action="#" enctype="multipart/form-data" class="as-f">
+                    <input type="hidden" name="app" value="staff">
+          <label class="as-f__label" for="credentials_staff">رفع ملف حساب الخدمة</label>
+          <div class="as-ig">
+            <input class="as-input" type="file" accept=".json,application/json" id="credentials_staff" name="credentials" required>
+            <button type="submit" class="as-btn as-btn--primary"><i class="fa-solid fa-upload"></i>رفع</button>
+          </div>
+                    <p class="as-f__hint" dir="ltr" style="overflow-wrap:anywhere">/var/www/asuss/storage/app/firebase/staff-service-account.json</p>
+        </form>
+              </div>
+          </section>
+  </div>
+<p class="as-card as-help" style="margin:16px 0"><strong>من أين الملف؟</strong><span dir="ltr">Firebase Console ← Project Settings ← Service accounts ← Generate new private key</span> — من مشروع كل تطبيق على حدة. يُتحقق من الملف قبل حفظه (صيغة JSON، ووجود project_id وclient_email وprivate_key، وصلاحية المفتاح)، وهو سري لا يُرفع إلى git.</p>
+<form class="as-form" data-as-form data-team-native data-saved="جارٍ الحفظ…" method="POST" action="#" novalidate>
+    <input type="hidden" name="_method" value="PUT">  <fieldset class="as-form__main"  style="border:0;padding:0;margin:0;min-width:0">
+    <section class="as-fsec" id="fb-send" aria-labelledby="fb-send-t">
+      <header class="as-fsec__head"><span class="as-fsec__n">1</span><div><h3 id="fb-send-t">إعدادات الإرسال</h3><p>مشتركة بين التطبيقين — تعلو قيم ملف .env وتُطبَّق فوراً بعد الحفظ</p></div></header>
+      <div class="as-fsec__body">
+        <label class="as-switch">
+          <span class="as-switch__txt"><strong>تفعيل إشعارات Firebase</strong><span>عند الإلغاء تُتجاهل كل عمليات الإرسال دون رمي أخطاء — مناسب لبيئة التطوير.</span></span>
+          <input type="checkbox" role="switch" name="enabled" value="1" checked>
+        </label>
+        <label class="as-switch">
+          <span class="as-switch__txt"><strong>حذف توكنات الأجهزة الميتة تلقائياً</strong><span>يُحذف التوكن حين تُبلغ FCM أن التطبيق حُذف من الجهاز (UNREGISTERED). خطأ المشروع (SENDER_ID_MISMATCH) لا يحذف شيئاً.</span></span>
+          <input type="checkbox" role="switch" name="prune_invalid_tokens" value="1" checked>
+        </label>
+      </div>
+    </section>
+    <section class="as-fsec" id="fb-perf" aria-labelledby="fb-perf-t">
+      <header class="as-fsec__head"><span class="as-fsec__n">2</span><div><h3 id="fb-perf-t">الأداء</h3><p>مهلة الاتصال وحجم دفعة الإرسال.</p></div></header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid">
+          <div class="as-f">
+            <label class="as-f__label" for="timeout">مهلة الاتصال <span class="as-req" aria-hidden="true">*</span></label>
+            <div class="as-ig"><input class="as-input" type="number" min="3" max="120" dir="ltr" id="timeout" name="timeout" value="15" required><span class="as-ig__add">ثانية</span></div>
+                      </div>
+          <div class="as-f">
+            <label class="as-f__label" for="concurrency">طلبات متوازية <span class="as-req" aria-hidden="true">*</span></label>
+            <input class="as-input" type="number" min="1" max="100" dir="ltr" id="concurrency" name="concurrency" value="20" required>
+            <p class="as-f__hint">FCM v1 ترسل رسالة لكل جهاز على حدة، وهذا حجم الدفعة.</p>
+                      </div>
+          <div class="as-f">
+            <label class="as-f__label" for="token_cache_ttl">تخزين توكن المصادقة <span class="as-req" aria-hidden="true">*</span></label>
+            <div class="as-ig"><input class="as-input" type="number" min="60" max="3600" dir="ltr" id="token_cache_ttl" name="token_cache_ttl" value="3300" required><span class="as-ig__add">ثانية</span></div>
+            <p class="as-f__hint">جوجل تصدر توكناً صالحاً لساعة؛ 3300 تترك هامش أمان.</p>
+                      </div>
+        </div>
+      </div>
+    </section>
+    <section class="as-fsec" id="fb-plat" aria-labelledby="fb-plat-t">
+      <header class="as-fsec__head"><span class="as-fsec__n">3</span><div><h3 id="fb-plat-t">المنصات</h3><p>أولوية وصوت الإشعار على أندرويد و iOS.</p></div></header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid">
+          <div class="as-f">
+            <label class="as-f__label" for="android_priority">أولوية أندرويد <span class="as-req" aria-hidden="true">*</span></label>
+            <select class="as-select" id="android_priority" name="android_priority" required>
+              <option value="high" selected>high — توصيل فوري</option>
+              <option value="normal" >normal — توفير البطارية</option>
+            </select>
+                      </div>
+          <div class="as-f">
+            <label class="as-f__label" for="android_channel_id">قناة أندرويد <span class="as-req" aria-hidden="true">*</span></label>
+            <input class="as-input" type="text" dir="ltr" id="android_channel_id" name="android_channel_id" value="default_channel" required>
+            <p class="as-f__hint">يجب أن تطابق القناة المُعرّفة داخل التطبيق.</p>
+                      </div>
+          <div class="as-f">
+            <label class="as-f__label" for="android_sound">صوت أندرويد <span class="as-req" aria-hidden="true">*</span></label>
+            <input class="as-input" type="text" dir="ltr" id="android_sound" name="android_sound" value="default" required>
+                      </div>
+          <div class="as-f">
+            <label class="as-f__label" for="apns_sound">صوت iOS <span class="as-req" aria-hidden="true">*</span></label>
+            <input class="as-input" type="text" dir="ltr" id="apns_sound" name="apns_sound" value="default" required>
+                      </div>
+        </div>
+      </div>
+    </section>
+  </fieldset>
+  <aside class="as-form__aside">
+    <nav class="as-card as-formnav" data-form-nav aria-label="أقسام النموذج">
+      <div class="as-formnav__state"><span>اكتمال البيانات المطلوبة</span><span class="as-num" data-form-pct>0%</span></div>
+      <div class="as-formnav__bar"><div class="as-pbar as-pbar--success"><span class="as-pbar__track"><span style="width:0"></span></span></div></div>
+      <ol></ol>
+    </nav>
+  </aside>
+    <div class="as-formbar">
+    <span class="as-formbar__state" data-form-state aria-live="polite"></span>
+    <div class="as-formbar__acts"><button class="as-btn as-btn--primary" type="submit"><i class="fa-solid fa-check"></i>حفظ الإعدادات</button></div>
+  </div>
+  </form>
+<!-- scripts -->
+<script src="../assets/admin/custom/asuss-forms.js"></script>
+<script src="../assets/admin/custom/asuss-team.js"></script>

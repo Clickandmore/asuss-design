@@ -1,0 +1,217 @@
+<!-- خدمات التطبيق (app-services.settings.edit): قسم لكل خدمة بمفتاح التفعيل في رأسه، العنوان والوصف بالعربية والإنجليزية، الرابط والترتيب والصورة. -->
+<div class="as-pagehead">
+  <div>
+    <h2>خدمات التطبيق</h2>
+    <p>الخدمات التي تظهر في الصفحة الرئيسية لتطبيق العملاء، وترتيبها وصورها.</p>
+  </div>
+    <div class="as-pagehead__actions"><a class="as-btn as-btn--secondary" href="#"><i class="fa-solid fa-sliders"></i>إعدادات إضافية</a></div>
+  </div>
+<form class="as-form" data-as-form data-team-native data-saved="جارٍ الحفظ…" action="#" method="post" enctype="multipart/form-data" novalidate>
+    <input type="hidden" name="_method" value="PUT">  <fieldset class="as-form__main"  style="border:0;padding:0;margin:0;min-width:0">
+                <section class="as-fsec" id="svc-1" aria-labelledby="svc-1-t">
+        <header class="as-fsec__head as-svchead">
+          <span class="as-fsec__n">1</span>
+          <div><h3 id="svc-1-t">الاستقدام</h3><p><code dir="ltr">recruitment</code></p></div>
+          <label class="as-switch as-switch--inline">
+            <span class="as-switch__txt"><strong>ظاهر في التطبيق</strong></span>
+            <input type="hidden" name="services[1][is_active]" value="0">
+            <input type="checkbox" role="switch" name="services[1][is_active]" value="1" checked>
+          </label>
+        </header>
+        <div class="as-fsec__body">
+          <div class="as-fgrid">
+                          <div class="as-f">
+                <label class="as-f__label" for="svc-1-t-ar">العنوان <span class="as-f__lang">العربية</span> <span class="as-req" aria-hidden="true">*</span></label>
+                <input class="as-input" id="svc-1-t-ar" name="services[1][title][ar]" value="الاستقدام" required maxlength="190" >
+                              </div>
+                          <div class="as-f">
+                <label class="as-f__label" for="svc-1-t-en">العنوان <span class="as-f__lang">English</span> <span class="as-req" aria-hidden="true">*</span></label>
+                <input class="as-input" id="svc-1-t-en" name="services[1][title][en]" value="Recruitment" required maxlength="190"  dir="ltr" >
+                              </div>
+                                      <div class="as-f">
+                <label class="as-f__label" for="svc-1-d-ar">الوصف <span class="as-f__lang">العربية</span></label>
+                <textarea class="as-textarea" id="svc-1-d-ar" rows="2" name="services[1][description][ar]" maxlength="1000" >استقدام العمالة المنزلية المناسبة لاحتياجك.</textarea>
+              </div>
+                          <div class="as-f">
+                <label class="as-f__label" for="svc-1-d-en">الوصف <span class="as-f__lang">English</span></label>
+                <textarea class="as-textarea" id="svc-1-d-en" rows="2" name="services[1][description][en]" maxlength="1000"  dir="ltr" >Recruit domestic workers suited to your needs.</textarea>
+              </div>
+                        <div class="as-f">
+              <label class="as-f__label" for="svc-1-url">الرابط</label>
+              <input class="as-input" id="svc-1-url" name="services[1][url]" dir="ltr" value="" placeholder="/training أو https://example.com">
+              <p class="as-f__hint">يمكن تركه فارغًا إذا كان التطبيق يتعامل مع الخدمة بواسطة job_type_id.</p>
+                          </div>
+            <div class="as-f">
+              <label class="as-f__label" for="svc-1-sort">الترتيب <span class="as-req" aria-hidden="true">*</span></label>
+              <input class="as-input" id="svc-1-sort" type="number" min="0" max="100000" dir="ltr" name="services[1][sort]" value="10" required>
+            </div>
+            <div class="as-f as-f--full">
+              <span class="as-f__label">الصورة</span>
+              <div class="as-setimg">
+                <span class="as-setimg__cur"><i class="fa-solid fa-image" aria-hidden="true"></i><span>لا توجد</span></span>
+                <label class="as-drop as-drop--photo"><input type="file" name="services[1][image]" accept="image/png,image/jpeg,image/webp,image/svg+xml"><span class="as-drop__icon"><i class="fa-solid fa-image"></i></span><span class="as-drop__txt"><strong>اختر صورة جديدة</strong><span>PNG أو JPG أو WEBP أو SVG، حتى 4 ميجابايت</span></span></label>
+              </div>
+                          </div>
+          </div>
+        </div>
+      </section>
+                <section class="as-fsec" id="svc-2" aria-labelledby="svc-2-t">
+        <header class="as-fsec__head as-svchead">
+          <span class="as-fsec__n">2</span>
+          <div><h3 id="svc-2-t">تأجير العمالة</h3><p><code dir="ltr">rental</code></p></div>
+          <label class="as-switch as-switch--inline">
+            <span class="as-switch__txt"><strong>ظاهر في التطبيق</strong></span>
+            <input type="hidden" name="services[2][is_active]" value="0">
+            <input type="checkbox" role="switch" name="services[2][is_active]" value="1" checked>
+          </label>
+        </header>
+        <div class="as-fsec__body">
+          <div class="as-fgrid">
+                          <div class="as-f">
+                <label class="as-f__label" for="svc-2-t-ar">العنوان <span class="as-f__lang">العربية</span> <span class="as-req" aria-hidden="true">*</span></label>
+                <input class="as-input" id="svc-2-t-ar" name="services[2][title][ar]" value="تأجير العمالة" required maxlength="190" >
+                              </div>
+                          <div class="as-f">
+                <label class="as-f__label" for="svc-2-t-en">العنوان <span class="as-f__lang">English</span> <span class="as-req" aria-hidden="true">*</span></label>
+                <input class="as-input" id="svc-2-t-en" name="services[2][title][en]" value="Labor rental" required maxlength="190"  dir="ltr" >
+                              </div>
+                                      <div class="as-f">
+                <label class="as-f__label" for="svc-2-d-ar">الوصف <span class="as-f__lang">العربية</span></label>
+                <textarea class="as-textarea" id="svc-2-d-ar" rows="2" name="services[2][description][ar]" maxlength="1000" >حلول مرنة لتأجير العمالة المنزلية.</textarea>
+              </div>
+                          <div class="as-f">
+                <label class="as-f__label" for="svc-2-d-en">الوصف <span class="as-f__lang">English</span></label>
+                <textarea class="as-textarea" id="svc-2-d-en" rows="2" name="services[2][description][en]" maxlength="1000"  dir="ltr" >Flexible domestic labor rental solutions.</textarea>
+              </div>
+                        <div class="as-f">
+              <label class="as-f__label" for="svc-2-url">الرابط</label>
+              <input class="as-input" id="svc-2-url" name="services[2][url]" dir="ltr" value="" placeholder="/training أو https://example.com">
+              <p class="as-f__hint">يمكن تركه فارغًا إذا كان التطبيق يتعامل مع الخدمة بواسطة job_type_id.</p>
+                          </div>
+            <div class="as-f">
+              <label class="as-f__label" for="svc-2-sort">الترتيب <span class="as-req" aria-hidden="true">*</span></label>
+              <input class="as-input" id="svc-2-sort" type="number" min="0" max="100000" dir="ltr" name="services[2][sort]" value="20" required>
+            </div>
+            <div class="as-f as-f--full">
+              <span class="as-f__label">الصورة</span>
+              <div class="as-setimg">
+                <span class="as-setimg__cur"><i class="fa-solid fa-image" aria-hidden="true"></i><span>لا توجد</span></span>
+                <label class="as-drop as-drop--photo"><input type="file" name="services[2][image]" accept="image/png,image/jpeg,image/webp,image/svg+xml"><span class="as-drop__icon"><i class="fa-solid fa-image"></i></span><span class="as-drop__txt"><strong>اختر صورة جديدة</strong><span>PNG أو JPG أو WEBP أو SVG، حتى 4 ميجابايت</span></span></label>
+              </div>
+                          </div>
+          </div>
+        </div>
+      </section>
+                <section class="as-fsec" id="svc-3" aria-labelledby="svc-3-t">
+        <header class="as-fsec__head as-svchead">
+          <span class="as-fsec__n">3</span>
+          <div><h3 id="svc-3-t">الاستلام الفوري</h3><p><code dir="ltr">instant-transfer</code></p></div>
+          <label class="as-switch as-switch--inline">
+            <span class="as-switch__txt"><strong>ظاهر في التطبيق</strong></span>
+            <input type="hidden" name="services[3][is_active]" value="0">
+            <input type="checkbox" role="switch" name="services[3][is_active]" value="1" checked>
+          </label>
+        </header>
+        <div class="as-fsec__body">
+          <div class="as-fgrid">
+                          <div class="as-f">
+                <label class="as-f__label" for="svc-3-t-ar">العنوان <span class="as-f__lang">العربية</span> <span class="as-req" aria-hidden="true">*</span></label>
+                <input class="as-input" id="svc-3-t-ar" name="services[3][title][ar]" value="الاستلام الفوري" required maxlength="190" >
+                              </div>
+                          <div class="as-f">
+                <label class="as-f__label" for="svc-3-t-en">العنوان <span class="as-f__lang">English</span> <span class="as-req" aria-hidden="true">*</span></label>
+                <input class="as-input" id="svc-3-t-en" name="services[3][title][en]" value="Instant transfer" required maxlength="190"  dir="ltr" >
+                              </div>
+                                      <div class="as-f">
+                <label class="as-f__label" for="svc-3-d-ar">الوصف <span class="as-f__lang">العربية</span></label>
+                <textarea class="as-textarea" id="svc-3-d-ar" rows="2" name="services[3][description][ar]" maxlength="1000" >اختيار العمالة المتاحة والاستلام بصورة فورية.</textarea>
+              </div>
+                          <div class="as-f">
+                <label class="as-f__label" for="svc-3-d-en">الوصف <span class="as-f__lang">English</span></label>
+                <textarea class="as-textarea" id="svc-3-d-en" rows="2" name="services[3][description][en]" maxlength="1000"  dir="ltr" >Choose available workers for immediate transfer.</textarea>
+              </div>
+                        <div class="as-f">
+              <label class="as-f__label" for="svc-3-url">الرابط</label>
+              <input class="as-input" id="svc-3-url" name="services[3][url]" dir="ltr" value="" placeholder="/training أو https://example.com">
+              <p class="as-f__hint">يمكن تركه فارغًا إذا كان التطبيق يتعامل مع الخدمة بواسطة job_type_id.</p>
+                          </div>
+            <div class="as-f">
+              <label class="as-f__label" for="svc-3-sort">الترتيب <span class="as-req" aria-hidden="true">*</span></label>
+              <input class="as-input" id="svc-3-sort" type="number" min="0" max="100000" dir="ltr" name="services[3][sort]" value="30" required>
+            </div>
+            <div class="as-f as-f--full">
+              <span class="as-f__label">الصورة</span>
+              <div class="as-setimg">
+                <span class="as-setimg__cur"><i class="fa-solid fa-image" aria-hidden="true"></i><span>لا توجد</span></span>
+                <label class="as-drop as-drop--photo"><input type="file" name="services[3][image]" accept="image/png,image/jpeg,image/webp,image/svg+xml"><span class="as-drop__icon"><i class="fa-solid fa-image"></i></span><span class="as-drop__txt"><strong>اختر صورة جديدة</strong><span>PNG أو JPG أو WEBP أو SVG، حتى 4 ميجابايت</span></span></label>
+              </div>
+                          </div>
+          </div>
+        </div>
+      </section>
+                <section class="as-fsec" id="svc-4" aria-labelledby="svc-4-t">
+        <header class="as-fsec__head as-svchead">
+          <span class="as-fsec__n">4</span>
+          <div><h3 id="svc-4-t">التدريب</h3><p><code dir="ltr">training</code></p></div>
+          <label class="as-switch as-switch--inline">
+            <span class="as-switch__txt"><strong>ظاهر في التطبيق</strong></span>
+            <input type="hidden" name="services[4][is_active]" value="0">
+            <input type="checkbox" role="switch" name="services[4][is_active]" value="1" checked>
+          </label>
+        </header>
+        <div class="as-fsec__body">
+          <div class="as-fgrid">
+                          <div class="as-f">
+                <label class="as-f__label" for="svc-4-t-ar">العنوان <span class="as-f__lang">العربية</span> <span class="as-req" aria-hidden="true">*</span></label>
+                <input class="as-input" id="svc-4-t-ar" name="services[4][title][ar]" value="التدريب" required maxlength="190" >
+                              </div>
+                          <div class="as-f">
+                <label class="as-f__label" for="svc-4-t-en">العنوان <span class="as-f__lang">English</span> <span class="as-req" aria-hidden="true">*</span></label>
+                <input class="as-input" id="svc-4-t-en" name="services[4][title][en]" value="Training" required maxlength="190"  dir="ltr" >
+                              </div>
+                                      <div class="as-f">
+                <label class="as-f__label" for="svc-4-d-ar">الوصف <span class="as-f__lang">العربية</span></label>
+                <textarea class="as-textarea" id="svc-4-d-ar" rows="2" name="services[4][description][ar]" maxlength="1000" >برامج تدريب عملية لتطوير مهارات العمالة.</textarea>
+              </div>
+                          <div class="as-f">
+                <label class="as-f__label" for="svc-4-d-en">الوصف <span class="as-f__lang">English</span></label>
+                <textarea class="as-textarea" id="svc-4-d-en" rows="2" name="services[4][description][en]" maxlength="1000"  dir="ltr" >Practical programs that develop workers’ skills.</textarea>
+              </div>
+                        <div class="as-f">
+              <label class="as-f__label" for="svc-4-url">الرابط</label>
+              <input class="as-input" id="svc-4-url" name="services[4][url]" dir="ltr" value="/training" placeholder="/training أو https://example.com">
+              <p class="as-f__hint">يمكن تركه فارغًا إذا كان التطبيق يتعامل مع الخدمة بواسطة job_type_id.</p>
+                          </div>
+            <div class="as-f">
+              <label class="as-f__label" for="svc-4-sort">الترتيب <span class="as-req" aria-hidden="true">*</span></label>
+              <input class="as-input" id="svc-4-sort" type="number" min="0" max="100000" dir="ltr" name="services[4][sort]" value="40" required>
+            </div>
+            <div class="as-f as-f--full">
+              <span class="as-f__label">الصورة</span>
+              <div class="as-setimg">
+                <span class="as-setimg__cur"><i class="fa-solid fa-image" aria-hidden="true"></i><span>لا توجد</span></span>
+                <label class="as-drop as-drop--photo"><input type="file" name="services[4][image]" accept="image/png,image/jpeg,image/webp,image/svg+xml"><span class="as-drop__icon"><i class="fa-solid fa-image"></i></span><span class="as-drop__txt"><strong>اختر صورة جديدة</strong><span>PNG أو JPG أو WEBP أو SVG، حتى 4 ميجابايت</span></span></label>
+              </div>
+                          </div>
+          </div>
+        </div>
+      </section>
+      </fieldset>
+  <aside class="as-form__aside">
+    <nav class="as-card as-formnav" data-form-nav aria-label="الخدمات">
+      <div class="as-formnav__state"><span>اكتمال البيانات المطلوبة</span><span class="as-num" data-form-pct>0%</span></div>
+      <div class="as-formnav__bar"><div class="as-pbar as-pbar--success"><span class="as-pbar__track"><span style="width:0"></span></span></div></div>
+      <ol></ol>
+    </nav>
+    <p class="as-card as-help"><strong>الإخفاء لا يحذف شيئاً</strong>إخفاء الخدمة يمنع ظهورها في التطبيق فقط، ولا يحذف بياناتها أو الطلبات المرتبطة بها.</p>
+  </aside>
+    <div class="as-formbar">
+    <span class="as-formbar__state" data-form-state aria-live="polite"></span>
+    <div class="as-formbar__acts">
+      <button class="as-btn as-btn--primary" type="submit"><i class="fa-solid fa-check"></i>حفظ الخدمات</button>
+    </div>
+  </div>
+  </form>
+<!-- scripts -->
+<script src="../assets/admin/custom/asuss-forms.js"></script>
+<script src="../assets/admin/custom/asuss-team.js"></script>

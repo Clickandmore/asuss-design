@@ -1,0 +1,190 @@
+<!-- إضافة رحلة (travel.control): العقود (أكثر من عقد = رحلة مجمعة) بقائمة بحث وخانات وملخص المحدد، ثم بيانات الرحلة والمرفقات. -->
+<div class="as-pagehead">
+  <div>
+    <h2>إضافة رحلة</h2>
+    <p>اختر عقداً أو أكثر في مرحلتي التفييز أو التذاكر، ثم بيانات الرحلة. أكثر من عقد يُنشئ رحلة مجمعة.</p>
+  </div>
+  <div class="as-pagehead__actions">
+    <a href="#" class="as-btn as-btn--secondary"><i class="fa-solid fa-arrow-right"></i>الرجوع</a>
+  </div>
+</div>
+<form class="as-form" id="tr-form" data-as-form data-team-native data-saved="جارٍ الحفظ…" method="POST" action="#" enctype="multipart/form-data" novalidate
+      data-check="#" data-edit="0">
+    <input type="hidden" name="rescheduling_case_id" value="">
+  <input type="hidden" name="id" value="">
+  <input type="hidden" name="single_worker" value="0">
+  <input type="hidden" name="user_id" id="user_id" value="">
+  <input type="hidden" name="maid_id" id="maid_id" value="">
+  <fieldset class="as-form__main"  style="border:0;padding:0;margin:0;min-width:0">
+    <section class="as-fsec" id="tr-contracts" aria-labelledby="tr-contracts-t">
+      <header class="as-fsec__head"><span class="as-fsec__n">1</span><div><h3 id="tr-contracts-t">العقود</h3><p>يمكن اختيار أكثر من عقد لإنشاء رحلة مجمعة.</p></div></header>
+      <div class="as-fsec__body">
+                  <label class="as-search">
+            <span class="as-sr">بحث في العقود</span>
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input type="search" data-tr-q placeholder="رقم العقد، التأشيرة، العميل، العاملة، الجواز…" autocomplete="off" >
+          </label>
+          <div class="as-trlist" role="group" aria-label="عقد">
+                                        <label class="as-tritem" data-tr-text="17 عميل تجريبي 3655 0500000000 sample worker 4033 تأشيرة 1900000017 2026-02-07 جواز p0004033 اثيوبيا تجربة">
+                <input type="checkbox" name="order_ids[]" value="17"  >
+                <span class="as-tritem__main">
+                  <b><span class="as-num">#17</span> — عميل تجريبي 3655 <span class="as-num as-f__hint" dir="ltr">0500000000</span></b>
+                  <span>عاملة: SAMPLE WORKER 4033 · تأشيرة 1900000017 · 2026-02-07 · جواز P0004033 · اثيوبيا · تجربة</span>
+                </span>
+                <span class="as-tritem__tags">
+                  <span class="as-badge as-badge--neutral">التفييز </span>
+                                  </span>
+              </label>
+                                        <label class="as-tritem" data-tr-text="137 عميل تجريبي 45 0500000000 sample worker 1363 تأشيرة 1900000135 2026-06-01 جواز p0001363 كينيا غير مسلم trust manpower agency عامله منزلية">
+                <input type="checkbox" name="order_ids[]" value="137"  >
+                <span class="as-tritem__main">
+                  <b><span class="as-num">#137</span> — عميل تجريبي 45 <span class="as-num as-f__hint" dir="ltr">0500000000</span></b>
+                  <span>عاملة: SAMPLE WORKER 1363 · تأشيرة 1900000135 · 2026-06-01 · جواز P0001363 · كينيا · غير مسلم · Trust Manpower Agency · عامله منزلية</span>
+                </span>
+                <span class="as-tritem__tags">
+                  <span class="as-badge as-badge--neutral">التفييز </span>
+                                  </span>
+              </label>
+                                        <label class="as-tritem" data-tr-text="196 عميل تجريبي 3787 0500000000 sample worker 4130 تأشيرة 1900000194 2026-09-02 جواز p0004130 اثيوبيا cool staff foreign employment agent">
+                <input type="checkbox" name="order_ids[]" value="196"  >
+                <span class="as-tritem__main">
+                  <b><span class="as-num">#196</span> — عميل تجريبي 3787 <span class="as-num as-f__hint" dir="ltr">0500000000</span></b>
+                  <span>عاملة: SAMPLE WORKER 4130 · تأشيرة 1900000194 · 2026-09-02 · جواز P0004130 · اثيوبيا · COOL STAFF FOREIGN EMPLOYMENT AGENT</span>
+                </span>
+                <span class="as-tritem__tags">
+                  <span class="as-badge as-badge--neutral">التفييز </span>
+                                  </span>
+              </label>
+                                        <label class="as-tritem" data-tr-text="139 عميل تجريبي 76 0500000000 sample worker 1367 تأشيرة 1900000137 2026-06-01 جواز p0001367 كينيا غير مسلم trust manpower agency عامله منزلية">
+                <input type="checkbox" name="order_ids[]" value="139"  >
+                <span class="as-tritem__main">
+                  <b><span class="as-num">#139</span> — عميل تجريبي 76 <span class="as-num as-f__hint" dir="ltr">0500000000</span></b>
+                  <span>عاملة: SAMPLE WORKER 1367 · تأشيرة 1900000137 · 2026-06-01 · جواز P0001367 · كينيا · غير مسلم · Trust Manpower Agency · عامله منزلية</span>
+                </span>
+                <span class="as-tritem__tags">
+                  <span class="as-badge as-badge--neutral">تذكرة</span>
+                                  </span>
+              </label>
+                                        <label class="as-tritem" data-tr-text="141 عميل تجريبي 92 0500000000 sample worker 1369 تأشيرة 1900000139 2026-06-01 جواز p0001369 كينيا غير مسلم trust manpower agency عامله منزلية">
+                <input type="checkbox" name="order_ids[]" value="141"  >
+                <span class="as-tritem__main">
+                  <b><span class="as-num">#141</span> — عميل تجريبي 92 <span class="as-num as-f__hint" dir="ltr">0500000000</span></b>
+                  <span>عاملة: SAMPLE WORKER 1369 · تأشيرة 1900000139 · 2026-06-01 · جواز P0001369 · كينيا · غير مسلم · Trust Manpower Agency · عامله منزلية</span>
+                </span>
+                <span class="as-tritem__tags">
+                  <span class="as-badge as-badge--neutral">تذكرة</span>
+                                  </span>
+              </label>
+                                        <label class="as-tritem" data-tr-text="301 عميل تجريبي 2187 0500000000 sample worker 4237 تأشيرة 1900000299 2026-09-25 جواز p0004237 اوغندة غير محدد ccc try عامله منزلية">
+                <input type="checkbox" name="order_ids[]" value="301"  >
+                <span class="as-tritem__main">
+                  <b><span class="as-num">#301</span> — عميل تجريبي 2187 <span class="as-num as-f__hint" dir="ltr">0500000000</span></b>
+                  <span>عاملة: SAMPLE WORKER 4237 · تأشيرة 1900000299 · 2026-09-25 · جواز P0004237 · اوغندة · غير محدد · CCC TRY · عامله منزلية</span>
+                </span>
+                <span class="as-tritem__tags">
+                  <span class="as-badge as-badge--neutral">تذكرة</span>
+                                  </span>
+              </label>
+                      </div>
+        <div class="as-trsel" data-tr-summary hidden>
+          <p class="as-f__label" style="margin:0 0 6px">العقود المحددة <span class="as-badge as-badge--info" data-tr-count>0</span></p>
+          <div class="as-rscroll">
+            <table class="as-table">
+              <thead><tr><th>العقد</th><th>العميل</th><th>العاملة</th><th>مدينة التسليم</th></tr></thead>
+              <tbody data-tr-rows></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="as-fsec" id="tr-trip" aria-labelledby="tr-trip-t">
+      <header class="as-fsec__head"><span class="as-fsec__n">2</span><div><h3 id="tr-trip-t">بيانات الرحلة</h3><p>يُقترح مطار الوصول من مدينة العميل، ويمكن تغييره.</p></div></header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid">
+          <div class="as-f">
+            <label class="as-f__label" for="travel_type">نوع الرحله <span class="as-req" aria-hidden="true">*</span></label>
+            <select class="as-select" id="travel_type" name="travel_type" required>
+              <option value="">اختر نوع الرحلة</option>
+              <option value="international" selected>رحلة دولية</option>
+              <option value="domestic" >رحلة داخلية</option>
+            </select>
+                      </div>
+          <div class="as-f">
+            <label class="as-f__label" for="travel_with">وسيلة السفر <span class="as-req" aria-hidden="true">*</span></label>
+            <select class="as-select" id="travel_with" name="travel_with" required>
+              <option value="">اختر وسيلة السفر</option>
+              <option value="airport" selected>مطار</option>
+              <option value="group_transport" >نقل جماعي</option>
+              <option value="train" >قطار</option>
+            </select>
+                      </div>
+          <div class="as-f as-f--full">
+            <label class="as-f__label" for="arrival_airport">مطار الوصول</label>
+            <select class="as-select" id="arrival_airport" name="arrival_airport">
+              <option value="">اختر مطار الوصول</option>
+              <option value="RUH" >مطار الملك خالد الدولي - الرياض (RUH)</option><option value="JED" >مطار الملك عبدالعزيز الدولي - جدة (JED)</option><option value="DMM" >مطار الملك فهد الدولي - الدمام (DMM)</option><option value="MED" >مطار الأمير محمد بن عبدالعزيز الدولي - المدينة المنورة (MED)</option><option value="TUU" >مطار تبوك الدولي - تبوك (TUU)</option><option value="AHB" >مطار أبها الإقليمي - أبها (AHB)</option><option value="TIF" >مطار الطائف الإقليمي - الطائف (TIF)</option><option value="ELQ" >مطار القصيم الإقليمي - بريدة (ELQ)</option><option value="URY" >مطار الجوف الإقليمي - سكاكا (URY)</option><option value="HAS" >مطار حائل الإقليمي - حائل (HAS)</option><option value="BHH" >مطار الباحة الإقليمي - الباحة (BHH)</option><option value="GIZ" >مطار جازان الإقليمي - جازان (GIZ)</option>            </select>
+            <p class="as-f__hint" data-tr-airport-hint hidden></p>
+                      </div>
+          <div class="as-f">
+            <label class="as-f__label" for="arrival_date">تاريخ الوصول</label>
+            <input class="as-input" type="date" id="arrival_date" name="arrival_date" value="">
+                      </div>
+          <div class="as-f">
+            <label class="as-f__label" for="arrival_time">وقت الوصول</label>
+            <input class="as-input" type="time" id="arrival_time" name="arrival_time" value="">
+                      </div>
+          <div class="as-f">
+            <label class="as-f__label" for="flight_company">شركة الطيران</label>
+            <input class="as-input" type="text" id="flight_company" name="flight_company" value="" placeholder="اسم شركة الطيران">
+                      </div>
+          <div class="as-f">
+            <label class="as-f__label" for="flight_number">رقم الرحلة</label>
+            <input class="as-input" type="text" dir="ltr" id="flight_number" name="flight_number" value="" placeholder="رقم الرحلة">
+                      </div>
+          <div class="as-f">
+            <label class="as-f__label" for="ticket_cost">تكلفة التذكرة (ر.س)</label>
+            <div class="as-ig"><input class="as-input" type="number" step="0.01" min="0" dir="ltr" id="ticket_cost" name="ticket_cost" value="" placeholder="0.00"><span class="as-ig__add">ر.س</span></div>
+                      </div>
+        </div>
+      </div>
+    </section>
+    <section class="as-fsec" id="tr-files" aria-labelledby="tr-files-t">
+      <header class="as-fsec__head"><span class="as-fsec__n">3</span><div><h3 id="tr-files-t">ملاحظات ومرفقات</h3><p>مرفقات التذكرة وصور الرحلة اختيارية، ويمكن إضافة أكثر من ملف.</p></div></header>
+      <div class="as-fsec__body">
+        <div class="as-f">
+          <label class="as-f__label" for="notes">الملاحظات</label>
+          <textarea class="as-textarea" id="notes" name="notes" rows="3" placeholder="ملاحظات إضافية"></textarea>
+                  </div>
+        <div class="as-fgrid">
+          <div class="as-f">
+            <label class="as-f__label" for="ticket_files">مرفقات التذكرة</label>
+            <input class="as-input" type="file" multiple id="ticket_files" name="ticket_files[]" accept=".jpg,.jpeg,.png,.pdf,.doc,.docx,.xls,.xlsx">
+            <p class="as-f__hint">يمكن إضافة أكثر من مرفق للتذكرة.</p>
+                      </div>
+          <div class="as-f">
+            <label class="as-f__label" for="trip_photos">صور الرحلة</label>
+            <input class="as-input" type="file" multiple id="trip_photos" name="trip_photos[]" accept=".jpg,.jpeg,.png,.webp,image/*">
+            <p class="as-f__hint">تظهر هذه الصور في الشريط الخارجي للرحلة.</p>
+                      </div>
+        </div>
+      </div>
+    </section>
+  </fieldset>
+  <aside class="as-form__aside">
+    <nav class="as-card as-formnav" data-form-nav aria-label="أقسام النموذج">
+      <div class="as-formnav__state"><span>اكتمال البيانات المطلوبة</span><span class="as-num" data-form-pct>0%</span></div>
+      <div class="as-formnav__bar"><div class="as-pbar as-pbar--success"><span class="as-pbar__track"><span style="width:0"></span></span></div></div>
+      <ol></ol>
+    </nav>
+  </aside>
+    <div class="as-formbar">
+    <span class="as-formbar__state" data-form-state aria-live="polite"></span>
+    <div class="as-formbar__acts">
+      <a href="#" class="as-btn as-btn--ghost">الرجوع</a>
+      <button class="as-btn as-btn--primary" type="submit"><i class="fa-solid fa-check"></i>تأكيد</button>
+    </div>
+  </div>
+  </form>
+<!-- scripts -->
+<script src="../assets/admin/custom/asuss-forms.js"></script>
+<script src="../assets/admin/custom/asuss-team.js"></script>

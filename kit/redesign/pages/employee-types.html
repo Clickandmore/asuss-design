@@ -1,0 +1,163 @@
+<!-- أنواع الموظفين (dash.employee-types.index): الجدول + نموذج الإضافة/التعديل بجانبه؛ النوعان المحميان بلا أزرار. الأزرار بصلاحية roles_control. -->
+<div class="as-pagehead">
+  <div>
+    <h2>أنواع الموظفين</h2>
+    <p>يُختار النوع عند إضافة المستخدم ويحدد أدواره. الكود يُستخدم داخلياً ولا يتغير بعد الإنشاء.</p>
+  </div>
+</div>
+<div class="as-grid as-grid--split as-etypes">
+  <section class="as-card">
+    <header class="as-card__head"><div><h3>الأنواع <span class="as-nav__count as-num">10</span></h3></div></header>
+    <div class="as-rscroll">
+            <table class="as-table">
+        <thead><tr><th>النوع</th><th>الكود</th><th>الأدوار</th><th>الحالة</th><th><span class="as-sr">الإجراءات</span></th></tr></thead>
+        <tbody>
+                    <tr >
+            <td><div class="as-two"><span class="as-two__main">النقل الجماعي</span></div></td>
+            <td><code dir="ltr">777</code></td>
+            <td><span class="as-num">1</span></td>
+            <td><span class="as-badge as-badge--success">نشط</span></td>
+            <td>
+              <div class="as-cir-acts">
+                                  <a class="as-btn as-btn--ghost as-btn--sm" href="#"><i class="fa-solid fa-pen"></i>تعديل</a>                                    <form method="POST" action="#" data-confirm="سيتم حذف النوع «النقل الجماعي» ولا يمكن التراجع عن ذلك. متأكد؟"> <input type="hidden" name="_method" value="DELETE"><button class="as-iconbtn as-iconbtn--sm" type="submit" aria-label="حذف النقل الجماعي" title="حذف"><i class="fa-regular fa-trash-can"></i></button></form>
+                                                </div>
+            </td>
+          </tr>
+                    <tr >
+            <td><div class="as-two"><span class="as-two__main">مسوق اختبار</span><span class="as-two__sub" dir="ltr">Marketing - Test</span></div></td>
+            <td><code dir="ltr">345</code></td>
+            <td><span class="as-num">1</span></td>
+            <td><span class="as-badge as-badge--success">نشط</span></td>
+            <td>
+              <div class="as-cir-acts">
+                                  <a class="as-btn as-btn--ghost as-btn--sm" href="#"><i class="fa-solid fa-pen"></i>تعديل</a>                                    <form method="POST" action="#" data-confirm="سيتم حذف النوع «مسوق اختبار» ولا يمكن التراجع عن ذلك. متأكد؟"> <input type="hidden" name="_method" value="DELETE"><button class="as-iconbtn as-iconbtn--sm" type="submit" aria-label="حذف مسوق اختبار" title="حذف"><i class="fa-regular fa-trash-can"></i></button></form>
+                                                </div>
+            </td>
+          </tr>
+                    <tr >
+            <td><div class="as-two"><span class="as-two__main">نظام الساعات</span><span class="as-two__sub" dir="ltr">Hourly System</span></div></td>
+            <td><code dir="ltr">hourly_system</code></td>
+            <td><span class="as-num">2</span></td>
+            <td><span class="as-badge as-badge--success">نشط</span></td>
+            <td>
+              <div class="as-cir-acts">
+                                  <a class="as-btn as-btn--ghost as-btn--sm" href="#"><i class="fa-solid fa-pen"></i>تعديل</a>                                    <form method="POST" action="#" data-confirm="سيتم حذف النوع «نظام الساعات» ولا يمكن التراجع عن ذلك. متأكد؟"> <input type="hidden" name="_method" value="DELETE"><button class="as-iconbtn as-iconbtn--sm" type="submit" aria-label="حذف نظام الساعات" title="حذف"><i class="fa-regular fa-trash-can"></i></button></form>
+                                                </div>
+            </td>
+          </tr>
+                    <tr >
+            <td><div class="as-two"><span class="as-two__main">الإدارة</span><span class="as-two__sub" dir="ltr">Administration</span></div></td>
+            <td><code dir="ltr">super_admin</code></td>
+            <td><span class="as-num">4</span></td>
+            <td><span class="as-badge as-badge--success">نشط</span></td>
+            <td>
+              <div class="as-cir-acts">
+                                  <span class="as-badge as-badge--neutral"><i class="fa-solid fa-lock" aria-hidden="true"></i>نوع محمي</span>
+                              </div>
+            </td>
+          </tr>
+                    <tr >
+            <td><div class="as-two"><span class="as-two__main">خدمة العملاء</span><span class="as-two__sub" dir="ltr">Customer service</span></div></td>
+            <td><code dir="ltr">customer_service</code></td>
+            <td><span class="as-num">2</span></td>
+            <td><span class="as-badge as-badge--success">نشط</span></td>
+            <td>
+              <div class="as-cir-acts">
+                                  <span class="as-badge as-badge--neutral"><i class="fa-solid fa-lock" aria-hidden="true"></i>نوع محمي</span>
+                              </div>
+            </td>
+          </tr>
+                    <tr >
+            <td><div class="as-two"><span class="as-two__main">خدمة العملاء</span><span class="as-two__sub" dir="ltr">Call center</span></div></td>
+            <td><code dir="ltr">call_center</code></td>
+            <td><span class="as-none">0</span></td>
+            <td><span class="as-badge as-badge--success">نشط</span></td>
+            <td>
+              <div class="as-cir-acts">
+                                  <a class="as-btn as-btn--ghost as-btn--sm" href="#"><i class="fa-solid fa-pen"></i>تعديل</a>                                    <form method="POST" action="#" data-confirm="سيتم حذف النوع «خدمة العملاء» ولا يمكن التراجع عن ذلك. متأكد؟"> <input type="hidden" name="_method" value="DELETE"><button class="as-iconbtn as-iconbtn--sm" type="submit" aria-label="حذف خدمة العملاء" title="حذف"><i class="fa-regular fa-trash-can"></i></button></form>
+                                                </div>
+            </td>
+          </tr>
+                    <tr >
+            <td><div class="as-two"><span class="as-two__main">محاسب</span><span class="as-two__sub" dir="ltr">Accountant</span></div></td>
+            <td><code dir="ltr">accountant</code></td>
+            <td><span class="as-num">3</span></td>
+            <td><span class="as-badge as-badge--success">نشط</span></td>
+            <td>
+              <div class="as-cir-acts">
+                                  <a class="as-btn as-btn--ghost as-btn--sm" href="#"><i class="fa-solid fa-pen"></i>تعديل</a>                                    <form method="POST" action="#" data-confirm="سيتم حذف النوع «محاسب» ولا يمكن التراجع عن ذلك. متأكد؟"> <input type="hidden" name="_method" value="DELETE"><button class="as-iconbtn as-iconbtn--sm" type="submit" aria-label="حذف محاسب" title="حذف"><i class="fa-regular fa-trash-can"></i></button></form>
+                                                </div>
+            </td>
+          </tr>
+                    <tr >
+            <td><div class="as-two"><span class="as-two__main">مستشفى</span><span class="as-two__sub" dir="ltr">Medical hospital</span></div></td>
+            <td><code dir="ltr">medical_hospital</code></td>
+            <td><span class="as-num">1</span></td>
+            <td><span class="as-badge as-badge--success">نشط</span></td>
+            <td>
+              <div class="as-cir-acts">
+                                  <a class="as-btn as-btn--ghost as-btn--sm" href="#"><i class="fa-solid fa-pen"></i>تعديل</a>                                    <form method="POST" action="#" data-confirm="سيتم حذف النوع «مستشفى» ولا يمكن التراجع عن ذلك. متأكد؟"> <input type="hidden" name="_method" value="DELETE"><button class="as-iconbtn as-iconbtn--sm" type="submit" aria-label="حذف مستشفى" title="حذف"><i class="fa-regular fa-trash-can"></i></button></form>
+                                                </div>
+            </td>
+          </tr>
+                    <tr >
+            <td><div class="as-two"><span class="as-two__main">ف5</span><span class="as-two__sub" dir="ltr">555</span></div></td>
+            <td><code dir="ltr">01</code></td>
+            <td><span class="as-none">0</span></td>
+            <td><span class="as-badge as-badge--success">نشط</span></td>
+            <td>
+              <div class="as-cir-acts">
+                                  <a class="as-btn as-btn--ghost as-btn--sm" href="#"><i class="fa-solid fa-pen"></i>تعديل</a>                                    <form method="POST" action="#" data-confirm="سيتم حذف النوع «ف5» ولا يمكن التراجع عن ذلك. متأكد؟"> <input type="hidden" name="_method" value="DELETE"><button class="as-iconbtn as-iconbtn--sm" type="submit" aria-label="حذف ف5" title="حذف"><i class="fa-regular fa-trash-can"></i></button></form>
+                                                </div>
+            </td>
+          </tr>
+                    <tr >
+            <td><div class="as-two"><span class="as-two__main">شركة طيران</span><span class="as-two__sub" dir="ltr">Flight booking company</span></div></td>
+            <td><code dir="ltr">flight_booking_company</code></td>
+            <td><span class="as-num">1</span></td>
+            <td><span class="as-badge as-badge--success">نشط</span></td>
+            <td>
+              <div class="as-cir-acts">
+                                  <a class="as-btn as-btn--ghost as-btn--sm" href="#"><i class="fa-solid fa-pen"></i>تعديل</a>                                    <form method="POST" action="#" data-confirm="سيتم حذف النوع «شركة طيران» ولا يمكن التراجع عن ذلك. متأكد؟"> <input type="hidden" name="_method" value="DELETE"><button class="as-iconbtn as-iconbtn--sm" type="submit" aria-label="حذف شركة طيران" title="حذف"><i class="fa-regular fa-trash-can"></i></button></form>
+                                                </div>
+            </td>
+          </tr>
+                  </tbody>
+      </table>
+          </div>
+    <div class="as-card__foot"><p class="as-f__hint" style="margin:0">لا يُحذف نوع مرتبط بأدوار أو مستخدمين.</p></div>
+  </section>
+    <form class="as-card" method="POST" action="#" novalidate>
+            <header class="as-card__head"><div><h3>إضافة نوع موظف</h3></div></header>
+    <div class="as-card__body">
+      <div class="as-fgrid">
+        <div class="as-f as-f--full">
+          <label class="as-f__label" for="et-slug">الكود <span class="as-req" aria-hidden="true">*</span></label>
+          <input class="as-input" id="et-slug" name="slug" dir="ltr" placeholder="sales" maxlength="100" value=""  required>
+          <p class="as-f__hint">حروف إنجليزية وأرقام و - أو _ فقط.</p>
+                  </div>
+        <div class="as-f">
+          <label class="as-f__label" for="et-ar">الاسم بالعربية <span class="as-req" aria-hidden="true">*</span></label>
+          <input class="as-input" id="et-ar" name="name_ar" maxlength="150" required value="">
+                  </div>
+        <div class="as-f">
+          <label class="as-f__label" for="et-en">الاسم بالإنجليزية</label>
+          <input class="as-input" id="et-en" name="name_en" dir="ltr" maxlength="150" value="">
+                  </div>
+        <div class="as-f">
+          <label class="as-f__label" for="et-sort">الترتيب</label>
+          <input class="as-input" id="et-sort" name="sort" type="number" min="0" dir="ltr" value="0">
+                  </div>
+        <label class="as-switch as-f--full">
+          <span class="as-switch__txt"><strong>نشط</strong><span>المتوقف لا يظهر عند اختيار نوع المستخدم.</span></span>
+          <input type="checkbox" role="switch" name="is_active" value="1" checked>
+        </label>
+      </div>
+    </div>
+    <div class="as-card__foot as-rask__acts">
+      <button type="submit" class="as-btn as-btn--primary"><i class="fa-solid fa-check"></i>حفظ</button>
+          </div>
+  </form>
+  </div>
+<!-- scripts -->
+<script src="../assets/admin/custom/asuss-team.js"></script>
