@@ -2177,7 +2177,7 @@ a.as-kpi:hover { border-color: var(--as-border); box-shadow: var(--as-shadow-sm)
 .as-fbsend__foot { justify-content: space-between; align-items: center; }
 .as-fbsend__aside { display: grid; gap: 16px; }
 .as-fbtargets { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
-@media (max-width: 760px) { .as-fbtargets { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px) { .as-fbtargets { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .as-fbtarget { position: relative; cursor: pointer; }
 .as-fbtarget input { position: absolute; opacity: 0; pointer-events: none; }
 .as-fbtarget > span { display: grid; justify-items: center; gap: 3px; padding: 12px 8px; text-align: center; border: 1px solid var(--as-line); border-radius: 10px; background: var(--as-surface); transition: border-color .15s, background .15s; }
@@ -2251,3 +2251,11 @@ a.as-kpi:hover { border-color: var(--as-border); box-shadow: var(--as-shadow-sm)
 #tr-contracts > .as-fsec__body { min-width: 0; grid-template-columns: minmax(0, 1fr); }
 .as-trfiles td.as-trfile { max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .as-trsel .as-table th, .as-trsel .as-table td { padding-inline: 10px; }
+
+/* ===== UPD-1248: قائمة «⋮» داخل جدول بتمرير تُنقل وهي مفتوحة لآخر الصفحة (asuss-ui.js يضع مكانها) ===== */
+.as-dd__menu.is-float { position: fixed; inset: auto; z-index: 75; display: block; }
+/* بطاقة التبديل السفلية فوق شريط الحفظ الثابت، فلا تغطي «حفظ» */
+body:has(.as-formbar) .as-dswitch:not(.as-dswitch--pos-top-left):not(.as-dswitch--pos-top-right) { bottom: calc(var(--asd-gap, 20px) + 64px); }
+@media (max-width: 767px) {
+    body:has(.as-formbar) .as-dswitch:not(.as-dswitch--pos-top-left):not(.as-dswitch--pos-top-right) { bottom: calc(var(--asd-gap, 20px) + 112px); }
+}
