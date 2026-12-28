@@ -190,6 +190,33 @@
       "sample_rows": false,
       "redesign": true
     },
+    "site-content": {
+      "href": "screens/site-content.html",
+      "route": "/admin/{sliders,partners,services,about-us,statistics,blogs,seo-pages,questions}",
+      "title": "محتوى الموقع — القوائم ذات النافذة (المثال: الإحصاءات)",
+      "view": "resources/views/admin/ingaz/{dir}/index.v2.blade.php → v2/site-content/index.blade.php + App\\Support\\V2\\SiteContent + asuss-site-content.js",
+      "group": "الإدارة",
+      "sample_rows": false,
+      "redesign": true
+    },
+    "offer-form": {
+      "href": "screens/offer-form.html",
+      "route": "/admin/offers/create",
+      "title": "العروض — إضافة / تعديل (والقائمة offers/index.v2)",
+      "view": "resources/views/admin/ingaz/offers/{index,form}.v2.blade.php",
+      "group": "الإدارة",
+      "sample_rows": false,
+      "redesign": true
+    },
+    "page-form": {
+      "href": "screens/page-form.html",
+      "route": "/admin/pages/{id}/edit",
+      "title": "صفحات التطبيق — تعديل (والقائمة pages/index.v2)",
+      "view": "resources/views/admin/ingaz/pages/{index,form}.v2.blade.php",
+      "group": "الإدارة",
+      "sample_rows": false,
+      "redesign": true
+    },
     "settings-legacy": {
       "route": "/admin/settings",
       "title": "إعدادات الموقع والمحتوى (التصميم القديم)",
@@ -315,12 +342,12 @@
       "redesign": true
     },
     "cv-reasons": {
-      "href": "screens/records.html#reasons",
-      "route": "/admin/records#reasons",
-      "title": "أسباب الإلغاء والإيقاف",
-      "view": "records/index.blade.php + JSON: Admin\\Records\\ReasonsController@index (جديد)",
+      "href": "screens/cancel-reasons.html",
+      "route": "/dashboard/v2/cancel-reasons",
+      "title": "أسباب الإلغاء",
+      "view": "v2/site-content/index.blade.php (asKey cancel-reasons) + v2\\CancelReasonsController + App\\Support\\CancelReasons",
       "group": "CVHub — السير والمكاتب",
-      "sample_rows": true,
+      "sample_rows": false,
       "redesign": true
     },
     "cv-integration": {

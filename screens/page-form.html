@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تعديل الصفحة | أسس الإنجاز للاستقدام</title>
+<link rel="icon" href="../assets/admin/assets/img/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../assets/admin/custom/kit-overrides.css">
+<link rel="stylesheet" href="../assets/admin/custom/quick-search.css">
+</head>
+<body class="as-app">
+<a class="as-sr" href="#as-content">تخطَّ إلى المحتوى</a>
+<div class="as-layout">
+
+<aside class="as-sidebar" aria-label="القائمة الرئيسية">
+  <div class="as-rail">
+    <a class="as-rail__logo" href="dashboard.html" aria-label="أسس الإنجاز — لوحة المعلومات"><img src="../assets/web/assets/images/logo-mark-white.svg" alt=""></a>
+    <ul class="as-rail__list">
+<li><button class="as-rail__btn" type="button" data-dept="home" aria-pressed="false" title="الرئيسية"><i class="fa-solid fa-house" aria-hidden="true"></i><span>الرئيسية</span><span class="as-rail__dot as-num">2</span></button></li>
+<li><button class="as-rail__btn" type="button" data-dept="rec" aria-pressed="false" title="الاستقدام"><i class="fa-solid fa-file-signature" aria-hidden="true"></i><span>الاستقدام</span><span class="as-rail__dot as-num">13</span></button></li>
+<li><button class="as-rail__btn" type="button" data-dept="rent" aria-pressed="false" title="التأجير"><i class="fa-solid fa-handshake" aria-hidden="true"></i><span>التأجير</span><span class="as-rail__dot as-num">29</span></button></li>
+<li><button class="as-rail__btn" type="button" data-dept="ops" aria-pressed="false" title="التشغيل"><i class="fa-solid fa-truck-fast" aria-hidden="true"></i><span>التشغيل</span></button></li>
+<li><button class="as-rail__btn" type="button" data-dept="care" aria-pressed="false" title="العملاء"><i class="fa-solid fa-headset" aria-hidden="true"></i><span>العملاء</span><span class="as-rail__dot as-num">5</span></button></li>
+<li><button class="as-rail__btn" type="button" data-dept="fin" aria-pressed="false" title="المالية"><i class="fa-solid fa-wallet" aria-hidden="true"></i><span>المالية</span><span class="as-rail__dot as-num">9</span></button></li>
+<li><button class="as-rail__btn is-active" type="button" data-dept="admin" aria-pressed="true" title="الإدارة"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span>الإدارة</span><span class="as-rail__dot as-num">31</span></button></li>
+    </ul>
+    <div class="as-rail__foot">
+      <button class="as-rail__btn as-rail__toggle" type="button" data-as-toggle-panel aria-label="إخفاء أو إظهار القائمة" title="إخفاء أو إظهار القائمة"><i class="fa-solid fa-table-columns" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div class="as-panel">
+    <div class="as-panel__head">
+      <p class="as-panel__title">الإدارة</p>
+      <button class="as-iconbtn as-sidebar__close" type="button" data-as-close-nav aria-label="إغلاق القائمة"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="as-sidebar__search">
+      <label class="as-flt">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <span class="as-sr">فلترة القائمة</span>
+        <input id="as-nav-search" type="search" placeholder="فلترة القائمة" autocomplete="off">
+        <button class="as-flt__x" type="button" data-as-nav-clear aria-label="مسح"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      </label>
+      <p class="as-panel__meta" aria-live="polite"></p>
+    </div>
+    <nav class="as-nav" data-current="admin">
+<section class="as-pane" data-dept="home" hidden aria-label="الرئيسية">
+<p class="as-pane__title"><i class="fa-solid fa-house" aria-hidden="true"></i><span>الرئيسية</span></p>
+<div class="as-nav__group">
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="dashboard.html"><span class="as-nav__text">لوحة المعلومات</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="reports.html"><span class="as-nav__text">التقارير</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#tasks"><span class="as-nav__text">المهام</span><span class="as-nav__count as-num">6</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#circulars"><span class="as-nav__text">التعاميم</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#my-circulars"><span class="as-nav__text">تعاميمي</span><span class="as-nav__count as-nav__count--alert as-num">2</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="circular-terms.html"><span class="as-nav__text">تصنيفات التعاميم</span></a></li>
+</ul></div>
+<div class="as-nav__group">
+<p class="as-nav__label">اختصارات</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="recruitment-contract-create.html"><span class="as-nav__text">عقد استقدام جديد</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="client-create.html"><span class="as-nav__text">عميل جديد</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="maid-create.html"><span class="as-nav__text">سيرة ذاتية جديدة</span></a></li>
+</ul></div>
+</section>
+<section class="as-pane" data-dept="rec" hidden aria-label="الاستقدام">
+<p class="as-pane__title"><i class="fa-solid fa-file-signature" aria-hidden="true"></i><span>الاستقدام</span></p>
+<div class="as-nav__group">
+<p class="as-nav__label">العملاء والطلبات</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#clients"><span class="as-nav__text">العملاء</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#supervision/pending"><span class="as-nav__text">طلبات الإشراف</span><span class="as-nav__count as-nav__count--alert as-num">3</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#orders"><span class="as-nav__text">الطلبات</span><span class="as-nav__count as-num">12</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#orders/refund"><span class="as-nav__text">طلبات الاسترجاع</span></a></li>
+</ul></div>
+<div class="as-nav__group">
+<p class="as-nav__label">العقود حسب المرحلة</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#recruitment"><span class="as-nav__text">العقود النشطة</span><span class="as-nav__count as-num">42</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#recruitment/all"><span class="as-nav__text">جميع العقود</span><span class="as-nav__count as-num">231</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#recruitment/approval"><span class="as-nav__text">بانتظار الاعتماد</span><span class="as-nav__count as-nav__count--alert as-num">4</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#recruitment/linkwait"><span class="as-nav__text">بانتظار ربط مساند</span><span class="as-nav__count as-num">8</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#recruitment/nomaid"><span class="as-nav__text">بانتظار اختيار العاملة</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#recruitment/msaned"><span class="as-nav__text">مساند</span><span class="as-nav__count as-num">9</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#recruitment/tafwed"><span class="as-nav__text">التفويض</span><span class="as-nav__count as-num">7</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#recruitment/taffez"><span class="as-nav__text">التفييز</span><span class="as-nav__count as-num">5</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#recruitment/tazker"><span class="as-nav__text">التذكرة</span><span class="as-nav__count as-num">4</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#recruitment/arrival"><span class="as-nav__text">الوصول</span><span class="as-nav__count as-num">3</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">إعادة جدولة الرحلات</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#recruitment/warranty"><span class="as-nav__text">تحت الضمان</span><span class="as-nav__count as-num">89</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">بلاغات الهروب</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#recruitment/backcancel"><span class="as-nav__text">المرتجعة والملغية</span><span class="as-nav__count as-num">17</span></a></li>
+</ul></div>
+<div class="as-nav__group">
+<p class="as-nav__label">السير الذاتية</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#maids"><span class="as-nav__text">جميع السير</span><span class="as-nav__count as-num">820</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="maid-create.html"><span class="as-nav__text">إضافة سيرة</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#maids/reserved"><span class="as-nav__text">المحجوزة</span><span class="as-nav__count as-num">23</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#maids/backout"><span class="as-nav__text">باك اوت</span><span class="as-nav__count as-num">24</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#reservations"><span class="as-nav__text">الحجوزات</span><span class="as-nav__count as-num">23</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#send-sessions"><span class="as-nav__text">جلسات الإرسال</span><span class="as-nav__count as-num">6</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#unlink-requests/pending"><span class="as-nav__text">طلبات فك الربط</span><span class="as-nav__count as-nav__count--alert as-num">4</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#cancellations"><span class="as-nav__text">الإلغاءات والإيقافات</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#downloads"><span class="as-nav__text">التنزيلات</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">المعينات</span></a></li>
+</ul></div>
+<div class="as-nav__group">
+<p class="as-nav__label">المكاتب الخارجية</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#agencies"><span class="as-nav__text">المكاتب الخارجية</span><span class="as-nav__count as-num">42</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="agency-create.html"><span class="as-nav__text">مكتب خارجي جديد</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#agencies/pricing"><span class="as-nav__text">يحتاج تسعير</span><span class="as-nav__count as-nav__count--alert as-num">2</span></a></li>
+</ul></div>
+</section>
+<section class="as-pane" data-dept="rent" hidden aria-label="التأجير">
+<p class="as-pane__title"><i class="fa-solid fa-handshake" aria-hidden="true"></i><span>التأجير</span></p>
+<div class="as-nav__group">
+<p class="as-nav__label">عقود التأجير</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#rent"><span class="as-nav__text">جميع عقود التأجير</span><span class="as-nav__count as-num">22</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#rent/frozen"><span class="as-nav__text">العقود المجمدة</span><span class="as-nav__count as-num">2</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#rent/awaiting_payment"><span class="as-nav__text">تمديد بانتظار السداد</span><span class="as-nav__count as-nav__count--alert as-num">3</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">طلبات الإيجار</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">سير الإيجار</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">رواتب العاملات</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">موارد بشرية التأجير</span></a></li>
+</ul></div>
+<div class="as-nav__group">
+<p class="as-nav__label">نقل الكفالة</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">طلبات النقل</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">فترة التجربة</span><span class="as-nav__count as-num">5</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">تم النقل</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">الطلبات المجمدة</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">عقود الإجراءات</span></a></li>
+</ul></div>
+<div class="as-nav__group">
+<p class="as-nav__label">التأجير بالساعة</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">لوحة الطلبات</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#visits"><span class="as-nav__text">الزيارات</span><span class="as-nav__count as-nav__count--alert as-num">26</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="hourly-schedule.html"><span class="as-nav__text">جدول الموظفين</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">التجديدات</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">بلاغات تعذر التنفيذ</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">الفرق والخدمات</span></a></li>
+</ul></div>
+</section>
+<section class="as-pane" data-dept="ops" hidden aria-label="التشغيل">
+<p class="as-pane__title"><i class="fa-solid fa-truck-fast" aria-hidden="true"></i><span>التشغيل</span></p>
+<div class="as-nav__group">
+<p class="as-nav__label">الإيواء</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#shelter/in"><span class="as-nav__text">داخل الإيواء</span><span class="as-nav__count as-num">14</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#shelter/out"><span class="as-nav__text">غادرت الإيواء</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#shelter/deport"><span class="as-nav__text">مرحلة الترحيل</span><span class="as-nav__count as-num">3</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">أرشيف الإيواء</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">مقرات الإيواء</span></a></li>
+</ul></div>
+<div class="as-nav__group">
+<p class="as-nav__label">اللوجستيك والسفر</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">لوحة اللوجستيك</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">طلبات الرحلات</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">مسودة الحجوزات</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">حجوزات الطيران</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">اعتماد التذاكر</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">توصيل العاملات</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">الخدمات الطبية</span></a></li>
+</ul></div>
+<div class="as-nav__group">
+<p class="as-nav__label">النقل الداخلي</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">طلبات النقل الداخلي</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">سائقو النقل الداخلي</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">تسعير النقل</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">النقل الخاص بالشركة</span></a></li>
+</ul></div>
+<div class="as-nav__group">
+<p class="as-nav__label">سجلات</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">تأشيرات الشركة</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">الأرشيف الإلكتروني</span></a></li>
+</ul></div>
+</section>
+<section class="as-pane" data-dept="care" hidden aria-label="العملاء">
+<p class="as-pane__title"><i class="fa-solid fa-headset" aria-hidden="true"></i><span>العملاء</span></p>
+<div class="as-nav__group">
+<p class="as-nav__label">خدمة ما بعد البيع</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#complaints"><span class="as-nav__text">الشكاوى</span><span class="as-nav__count as-nav__count--alert as-num">5</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">شكاوى الخارجية</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">تحويلات العملاء</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">طلبات إرجاع العقود</span></a></li>
+</ul></div>
+<div class="as-nav__group">
+<p class="as-nav__label">التواصل</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">التقييمات</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">سجل الرسائل</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">تواصل معنا</span></a></li>
+</ul></div>
+</section>
+<section class="as-pane" data-dept="fin" hidden aria-label="المالية">
+<p class="as-pane__title"><i class="fa-solid fa-wallet" aria-hidden="true"></i><span>المالية</span></p>
+<div class="as-nav__group">
+<p class="as-nav__label">التعميدات</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#claims"><span class="as-nav__text">كل التعميدات</span><span class="as-nav__count as-num">60</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#claims/pending"><span class="as-nav__text">بانتظار الاعتماد</span><span class="as-nav__count as-nav__count--alert as-num">9</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#claims/gov"><span class="as-nav__text">الرسوم الحكومية</span></a></li>
+</ul></div>
+<div class="as-nav__group">
+<p class="as-nav__label">الحسابات</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">مالية العقود</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">مالية التأجير</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">مالية النقل</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">مالية الخارجية</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">مالية النقل الداخلي</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">مالية الترحيل</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">حوالات مساند</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">بوابات الدفع</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">العهد والأصول</span></a></li>
+</ul></div>
+<div class="as-nav__group">
+<p class="as-nav__label">الفيز</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">سجل المصروفات</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">مطابقة الفيز</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">إدارة الفيز</span></a></li>
+</ul></div>
+</section>
+<section class="as-pane" data-dept="admin" aria-label="الإدارة">
+<p class="as-pane__title"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span>الإدارة</span></p>
+<div class="as-nav__group">
+<p class="as-nav__label">فريق العمل</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#employees"><span class="as-nav__text">الموظفون</span><span class="as-nav__count as-num">39</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#users"><span class="as-nav__text">المستخدمون</span><span class="as-nav__count as-num">24</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="roles.html"><span class="as-nav__text">الأدوار والصلاحيات</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">سجل النشاط</span></a></li>
+</ul></div>
+<div class="as-nav__group">
+<p class="as-nav__label">الإعدادات</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="settings-site.html"><span class="as-nav__text">إعدادات النظام</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link is-active" href="site-content.html" aria-current="page"><span class="as-nav__text">محتوى الموقع</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="#"><span class="as-nav__text">الترجمة والنصوص</span></a></li>
+</ul></div>
+<div class="as-nav__group">
+<p class="as-nav__label">البيانات الأساسية</p>
+<ul>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#lookups"><span class="as-nav__text">القوائم المرجعية</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="cv-template.html"><span class="as-nav__text">قالب السيرة الذاتية</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="cancel-reasons.html"><span class="as-nav__text">أسباب الإلغاء</span></a></li>
+<li class="as-nav__item"><a class="as-nav__link" href="records.html#integration"><span class="as-nav__text">سجل الربط</span><span class="as-nav__count as-nav__count--alert as-num">31</span></a></li>
+</ul></div>
+</section>
+      <div class="as-nav__empty"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><b></b><p>جرّب كلمة أخرى، مثل «رحلات» أو «طيران».</p><button class="as-lnk" type="button" data-as-nav-to-records><span></span><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button></div>
+    </nav>
+    <div class="as-panel__hint"><span><kbd>Enter</kbd>يفتح الأول</span><span><kbd>Esc</kbd>يمسح</span></div>
+    <div class="as-me as-dd">
+      <span class="as-avatar">م</span>
+      <div class="as-me__who"><b>مشرف</b><small>مدير النظام</small></div>
+      <button class="as-iconbtn" type="button" data-as-dd aria-expanded="false" aria-haspopup="true" aria-label="حسابي"><i class="fa-solid fa-ellipsis"></i></button>
+      <div class="as-dd__menu">
+        <a href="#" data-route="/admin/profile"><i class="fa-regular fa-user"></i>ملفي الشخصي</a>
+        <a href="settings.html"><i class="fa-solid fa-gear"></i>الإعدادات</a>
+        <a href="#" data-route="/"><i class="fa-solid fa-globe"></i>موقع الشركة</a>
+        <a href="#" data-route="/lang/en"><i class="fa-solid fa-language"></i>English</a>
+        <div class="as-dd__sep"></div>
+        <a href="login.html"><i class="fa-solid fa-arrow-right-from-bracket fa-flip-horizontal"></i>تسجيل الخروج</a>
+      </div>
+    </div>
+  </div>
+</aside>
+<div class="as-overlay" aria-hidden="true"></div>
+
+<div class="as-main">
+  <header class="as-topbar">
+    <button class="as-iconbtn as-topbar__menu" type="button" data-as-open-nav aria-label="فتح القائمة"><i class="fa-solid fa-bars"></i></button>
+    <div class="as-topbar__title">
+      <ol class="as-crumbs"><li>الإدارة</li><li>صفحات التطبيق</li><li>تعديل الصفحة</li></ol>
+      <h1>تعديل الصفحة</h1>
+    </div>
+    <div class="as-topbar__search">
+      <div class="ck-qs" data-ck-quick-search data-pages-url="kit:pages" data-records-url="kit:records" data-sidebar="#kit-qs-pages" data-version="kit" data-scope="kit" data-locale="ar" data-min-chars="2"
+           data-i18n="{&quot;pages&quot;: &quot;الصفحات والوظائف&quot;, &quot;recent&quot;: &quot;آخر ما فتحته&quot;, &quot;searching&quot;: &quot;جارٍ البحث في البيانات...&quot;, &quot;no_results&quot;: &quot;لا توجد نتائج مطابقة&quot;, &quot;min_chars&quot;: &quot;اكتب حرفين على الأقل للبحث في البيانات&quot;, &quot;error&quot;: &quot;تعذّر البحث في البيانات، حاول مرة أخرى&quot;, &quot;hint_navigate&quot;: &quot;للتنقل&quot;, &quot;hint_open&quot;: &quot;للفتح&quot;, &quot;hint_new_tab&quot;: &quot;في تبويب جديد&quot;, &quot;hint_close&quot;: &quot;للإغلاق&quot;}">
+        <div class="ck-qs-box">
+          <i class="fa fa-search ck-qs-search-icon" aria-hidden="true"></i>
+          <input type="search" class="ck-qs-input" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ck-qs-panel" aria-label="بحث سريع"
+                 placeholder="ابحث عن صفحة، عميل، عقد، رقم جواز..." autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" maxlength="100">
+          <span class="ck-qs-spinner" hidden aria-hidden="true"></span>
+          <kbd class="ck-qs-kbd" aria-hidden="true">Ctrl K</kbd>
+          <button type="button" class="ck-qs-close" data-ck-qs-close aria-label="إغلاق"><i class="fa fa-times" aria-hidden="true"></i></button>
+        </div>
+        <div class="ck-qs-panel" id="ck-qs-panel" role="listbox" hidden></div>
+      </div>
+    </div>
+    <div class="as-topbar__actions">
+      <div class="as-dd">
+        <button class="as-btn as-btn--secondary as-topbar__new" type="button" data-as-dd aria-expanded="false" aria-haspopup="true" aria-label="إضافة جديد"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>جديد</span></button>
+        <div class="as-dd__menu">
+          <p class="as-dd__head">إضافة جديد</p>
+          <a href="recruitment-contract-create.html"><i class="fa-solid fa-file-signature"></i>عقد استقدام</a>
+          <a href="#" data-route="/admin/RentContract/create"><i class="fa-solid fa-handshake"></i>عقد تأجير</a>
+          <a href="#" data-route="/admin/orders/create"><i class="fa-solid fa-inbox"></i>طلب</a>
+          <a href="client-create.html"><i class="fa-solid fa-user-plus"></i>عميل</a>
+          <a href="maid-create.html"><i class="fa-solid fa-id-card"></i>سيرة ذاتية</a>
+          <div class="as-dd__sep"></div>
+          <a href="#" data-route="/admin/complaints/create"><i class="fa-solid fa-triangle-exclamation"></i>شكوى</a>
+          <a href="#" data-route="/admin/tasks/create"><i class="fa-solid fa-list-check"></i>مهمة</a>
+        </div>
+      </div>
+      <span class="as-topbar__sep" aria-hidden="true"></span>
+      <a class="as-iconbtn as-topbar__tasks" href="records.html#tasks" aria-label="مهامي، 6 مفتوحة" title="مهامي"><i class="fa-solid fa-list-check" aria-hidden="true"></i><span class="as-iconbtn__n as-iconbtn__n--calm as-num">6</span></a>
+      <div class="as-dd">
+        <button class="as-iconbtn" type="button" data-as-dd aria-expanded="false" aria-haspopup="true" aria-label="الإشعارات، 3 جديدة" title="الإشعارات"><i class="fa-regular fa-bell" aria-hidden="true"></i><span class="as-iconbtn__n as-num">3</span></button>
+        <div class="as-dd__menu as-notes">
+          <p class="as-dd__head">الإشعارات<a class="as-lnk" href="#" data-route="/admin/messages">عرض الكل</a></p>
+          <a href="records.html#recruitment/approval"><i class="fa-solid fa-file-signature" aria-hidden="true"></i><span class="as-note">4 عقود بانتظار اعتمادك<small>منذ 10 دقائق</small></span></a>
+          <a href="records.html#unlink-requests/pending"><i class="fa-solid fa-link-slash" aria-hidden="true"></i><span class="as-note">4 طلبات فك ربط من المكاتب الخارجية<small>منذ ساعة</small></span></a>
+          <a href="records.html#complaints/pending"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span class="as-note">شكوى جديدة على عقد #241<small>منذ ساعتين</small></span></a>
+        </div>
+      </div>
+      <a class="as-iconbtn as-topbar__lang" href="#" data-route="/lang/en" hreflang="en" lang="en" title="English" aria-label="Switch to English">EN</a>
+      <button class="as-iconbtn as-topbar__full" type="button" data-as-fullscreen aria-pressed="false" aria-label="ملء الشاشة" title="ملء الشاشة"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>
+      <div class="as-dd as-topbar__me">
+        <button type="button" data-as-dd aria-expanded="false" aria-haspopup="true" aria-label="حسابي" title="مشرف"><span class="as-avatar">م</span></button>
+        <div class="as-dd__menu">
+        <a href="#" data-route="/admin/profile"><i class="fa-regular fa-user"></i>ملفي الشخصي</a>
+        <a href="settings.html"><i class="fa-solid fa-gear"></i>الإعدادات</a>
+        <a href="#" data-route="/"><i class="fa-solid fa-globe"></i>موقع الشركة</a>
+        <a href="#" data-route="/lang/en"><i class="fa-solid fa-language"></i>English</a>
+        <div class="as-dd__sep"></div>
+        <a href="login.html"><i class="fa-solid fa-arrow-right-from-bracket fa-flip-horizontal"></i>تسجيل الخروج</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="as-content" id="as-content">
+<!-- تعديل صفحة تطبيق (pages.edit). في أسس المحتوى بمحرر TinyMCE المحلي بنفس إعداد القديم؛ هنا مربع نص. -->
+<div class="as-pagehead">
+  <div>
+    <a class="as-back" href="#"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>صفحات التطبيق</a>
+    <h2>الشروط والأحكام</h2>
+    <p>المحتوى يظهر في التطبيق والموقع كما يُكتب هنا.</p>
+  </div>
+</div>
+<form class="as-form" data-as-form data-team-native data-saved="جارٍ الحفظ…" method="post" action="#" novalidate>
+     <input type="hidden" name="_method" value="PUT">   <div class="as-form__main">
+    <section class="as-fsec" id="sec-page" aria-labelledby="sec-page-t">
+      <header class="as-fsec__head"><span class="as-fsec__n">1</span><div><h3 id="sec-page-t">الصفحة</h3><p>المعرّف يطلب به التطبيق الصفحة، فلا يتغير بعد الإنشاء.</p></div></header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid">
+          <div class="as-f as-f--full">
+            <label class="as-f__label" for="slug">المعرّف (slug) </label>
+                          <input class="as-input" id="slug" dir="ltr" value="terms" disabled>
+                        <p class="as-f__hint">حروف إنجليزية صغيرة وأرقام وشرطة فقط.</p>          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="title_ar">العنوان <span class="as-f__lang">(العربية)</span> <span class="as-req" aria-hidden="true">*</span></label>
+            <input class="as-input" id="title_ar" name="title_ar" value="الشروط والأحكام" required >
+                      </div>
+          <div class="as-f">
+            <label class="as-f__label" for="title_en">العنوان <span class="as-f__lang">(الإنجليزية)</span></label>
+            <input class="as-input" id="title_en" name="title_en" dir="ltr" value="Terms &amp; Conditions">
+          </div>
+          <div class="as-f as-f--full">
+            <input type="hidden" name="is_published" value="0">
+            <label class="as-switch"><span class="as-switch__txt"><strong>منشورة في التطبيق</strong><span>عند الإيقاف يعرض التطبيق نسخته المضمّنة.</span></span><input type="checkbox" role="switch" name="is_published" value="1" checked></label>
+          </div>
+        </div>
+      </div>
+    </section>
+        <section class="as-fsec" id="sec-ar" aria-labelledby="sec-ar-t">
+      <header class="as-fsec__head"><span class="as-fsec__n">2</span><div><h3 id="sec-ar-t">المحتوى بالعربية</h3><p>مطلوب.</p></div></header>
+      <div class="as-fsec__body">
+        <label class="as-sr" for="content_ar">المحتوى بالعربية</label>
+        <textarea class="as-textarea as-pageed" id="content_ar" name="content_ar" rows="25" data-page-editor data-dir="rtl"  required >&lt;h1&gt;الشروط والأحكام&lt;/h1&gt;
+&lt;p&gt;&lt;strong&gt;آخر تحديث:&lt;/strong&gt; {{updated_at}}&lt;/p&gt;
+&lt;p&gt;تقدم {{company_name}} خدمات التأجير بالساعة (زيارات التنظيف) وخدمات المساعدة المنزلية طويلة الأمد (الإقامة / التأجير الشهري). ويمكن تقديم طلبات الخدمتين عبر موقع الشركة الإلكتروني {{website}} وتطبيق {{app_name}}.&lt;/p&gt;
+&lt;hr&gt;
+&lt;h1&gt;الجزء الأول: الشروط والأحكام (خدمة الساعة)&lt;/h1&gt;
+&lt;h2&gt;أولًا: التعريف بالخدمة وأهلية الاستخدام&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li value=&quot;1&quot;&gt;توفر خدمة التنظيف بالساعة للعملاء خدمات تنظيف بالساعة، ويقوم العميل بتحديد تفاصيل الطلب وإنشاء الحجز.
+&lt;/li&gt;
+&lt;li value=&quot;2&quot;&gt;لا يجوز للزوار والعملاء القُصَّر (دون سن 18 عامًا) التسجيل كمستخدمين للموقع أو التطبيق أو إجراء أي معاملات عليهما أو استخدامهما.
+&lt;/li&gt;&lt;/ol&gt;
+&lt;h2&gt;ثانيًا: سريان الاتفاقية والأحكام المالية&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li value=&quot;3&quot;&gt;يلتزم الطرفان ببنود وشروط هذه الاتفاقية وملحقاتها، واتفقا على أنها تنطبق على جميع العمالة المقدمة خدماتها من قبل الطرف الأول ({{company_name}}) للعمل لدى الطرف الثاني (العميل). وتعتبر الاتفاقية وملحقاتها صحيحة ونافذة بمجرد توقيع الطرف الثاني عليها ووجود ختم الشركة بالنسبة للنسخ الورقية، وتعتبر النسخ الإلكترونية صحيحة ونافذة بمجرد موافقة الطرف الثاني عليها إلكترونيًا ووجود ختم إلكتروني للطرف الأول.
+&lt;/li&gt;
+&lt;li value=&quot;4&quot;&gt;يجب على الطرف الثاني سداد القيمة الإجمالية للاتفاقية مقدمًا.
+&lt;/li&gt;
+&lt;li value=&quot;5&quot;&gt;يتحمل الطرف الثاني أي رسوم حكومية تتم زيادتها أو فرضها على الطرف الأول بعد توقيع هذه الاتفاقية، ويبدأ سريانها من تاريخ فرضها على الطرف الأول، مع ضرورة إبلاغ الطرف الثاني وإشعاره بذلك عند حصوله.
+&lt;/li&gt;
+&lt;li value=&quot;6&quot;&gt;يلتزم الطرف الأول، في حال تخفيض أو إلغاء أي رسوم حكومية سبق فرضها عليه، بالتوقف عن تحصيلها من الطرف الثاني اعتبارًا من تاريخ تنفيذ تخفيضها أو إلغائها.
+&lt;/li&gt;
+&lt;li value=&quot;7&quot;&gt;يتعهد الطرف الثاني بدفع ضريبة القيمة المضافة المقررة من هيئة الزكاة والضريبة والجمارك وقت إبرام الاتفاقية، وتضاف إلى المستحقات المترتبة عليه بموجب الفواتير.
+&lt;/li&gt;&lt;/ol&gt;
+&lt;h2&gt;ثالثًا: التزامات الطرف الأول&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li value=&quot;8&quot;&gt;يلتزم الطرف الأول بتوفير العمالة حسب الشروط المتفق عليها بين الطرفين، وإنهاء كافة الإجراءات النظامية المتعلقة بهم.
+&lt;/li&gt;
+&lt;li value=&quot;9&quot;&gt;يلتزم الطرف الأول بإطلاع العمالة على واجباتهم تجاه الطرف الثاني، وإفهامهم بضرورة التقيد بالأنظمة والتعليمات الصادرة، وألا يقوموا بأي فعل يسيء إلى سمعة الطرف الثاني.
+&lt;/li&gt;
+&lt;li value=&quot;10&quot;&gt;يتعهد الطرف الأول بالمحافظة على خصوصية وسرية المستندات والمعلومات المقدمة من الطرف الثاني، وألا تُستخدم إلا لتقديمها إلى الجهات المختصة عند طلبها.
+&lt;/li&gt;&lt;/ol&gt;
+&lt;h2&gt;رابعًا: نطاق الخدمة ومهام العمالة&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li value=&quot;11&quot;&gt;تقتصر مهام العمل المنوطة بعمالة الطرف الأول في منزل الطرف الثاني على (النظافة والغسيل والمسح والترتيب فقط).
+&lt;/li&gt;
+&lt;li value=&quot;12&quot;&gt;علم الطرف الثاني بأن عمالة الطرف الأول غير ملزمين، وليس من ضمن مهامهم: رعاية الأطفال، أو القيام بأعمال الطبخ، أو غسيل فناء المنزل (الحوش)، أو حمل الأشياء الثقيلة، أو تسلق الأماكن العالية للتنظيف.
+&lt;/li&gt;&lt;/ol&gt;
+&lt;h2&gt;خامسًا: مواعيد الزيارات وشروط تنفيذها&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li value=&quot;13&quot;&gt;علم الطرف الثاني بأن مواعيد إيصال العمالة إليه على مدار أيام السنة تكون على فترتين:
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;الفترة الصباحية:&lt;/strong&gt; الوصول خلال ساعتين ما بين الساعة 8:00 صباحًا و10:00 صباحًا.
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;الفترة المسائية:&lt;/strong&gt; الوصول خلال ساعتين ما بين الساعة 4:00 مساءً و6:00 مساءً.
+&lt;/li&gt;&lt;/ul&gt;
+&lt;p&gt;ويُستثنى من ذلك شهر رمضان المبارك، حيث تكون الفترتان:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;الفترة الصباحية:&lt;/strong&gt; الوصول ما بين الساعة 11:00 صباحًا و1:00 ظهرًا.
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;الفترة المسائية:&lt;/strong&gt; الوصول ما بين الساعة 8:00 مساءً و10:00 مساءً.
+&lt;/li&gt;&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li value=&quot;14&quot;&gt;فهم الطرف الثاني بأن وقت الزيارة يبدأ من وقت وصول العمالة إلى منزله، ولا يُشترط أن يكون الوقت موحدًا لجميع الزيارات، فقد يختلف من زيارة لأخرى وفقًا للمتفق عليه بين الطرفين.
+&lt;/li&gt;
+&lt;li value=&quot;15&quot;&gt;فهم الطرف الثاني بأن مدة انتظار العمالة عند منزله للبدء في تنفيذ الخدمة هي خمس (5) دقائق فقط، وفي حال عدم تجاوبه عند الاتصال به على رقم هاتفه المسجل في الاتفاقية، تُعد الزيارة نافذة ولن يُعوَّض عنها.
+&lt;/li&gt;
+&lt;li value=&quot;16&quot;&gt;يُشترط عند وصول العمالة وأثناء تقديم الخدمة وجود سيدة بالمنزل (الأم، أو الزوجة، أو الأخت، أو البنت الراشدة)، وفي حال عدم وجود أيٍّ منهن فلن تُسلَّم العمالة للطرف الثاني، وتُعد الزيارة نافذة في حقه ولن يُعوَّض عنها بزيارة أخرى.
+&lt;/li&gt;
+&lt;li value=&quot;17&quot;&gt;فهم الطرف الثاني بأنه، وفقًا لسياسة الشركة، إذا اختلف موقعه الفعلي عن الموقع المسجل في التطبيق تُعد الزيارة نافذة ولا يحق له المطالبة بالتعويض.
+&lt;/li&gt;
+&lt;li value=&quot;18&quot;&gt;للطرف الثاني تغيير موقع المنزل أو الحي أو المدينة الوارد في الاتفاقية حسب الإمكانيات والجداول المتاحة لدى الطرف الأول، ولا يُعد تغيير الموقع ملزمًا للطرف الأول، وإنما يكون حسب الإمكانية المتوفرة لديه.
+&lt;/li&gt;
+&lt;li value=&quot;19&quot;&gt;في حال عدم مقدرة الطرف الأول على تقديم الخدمة لأي سبب كان، يُحدَّد موعد زيارة بديلة حسب الإمكانيات المتاحة لديه.
+&lt;/li&gt;&lt;/ol&gt;
+&lt;h2&gt;سادسًا: التأجيل وتثبيت العاملة وعروض الخصم&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li value=&quot;20&quot;&gt;في حال رغب الطرف الثاني في تأجيل زيارة العمالة، فيجب استيفاء الشروط التالية، وإلا عُدَّت الزيارة نافذة في حقه ولن تُسترد ولن يُعوَّض عنها:
+&lt;ul&gt;
+&lt;li&gt;أ. موافقة الطرف الأول على التأجيل، بتواصل الطرف الثاني معه قبل (24) ساعة من موعد الزيارة المحدد.
+&lt;/li&gt;
+&lt;li&gt;ب. توفر زيارة متاحة في الموعد الجديد المطلوب.
+&lt;/li&gt;
+&lt;li&gt;ج. أن يكون عدد مرات التأجيل وفق الباقة المستخدمة: مرة واحدة لباقة 4 زيارات، ومرتان لباقة 8 زيارات، وثلاث مرات لباقة 12 زيارة فأكثر.
+&lt;/li&gt;&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li value=&quot;21&quot;&gt;يمكن للطرف الثاني طلب تثبيت عاملة سبق أن أدت الخدمة لديه، بشرط توفرها في وقت الزيارة المحدد، وإن لم تتوفر فلا يحق له رفض استقبال عاملة أخرى، وإن رفض تُعد الزيارة نافذة في حقه ولن يُعوَّض عنها.
+&lt;/li&gt;
+&lt;li value=&quot;22&quot;&gt;علم الطرف الثاني بأنه في حال استفادته من أحد عروض الخصم المقدمة من الطرف الأول، تكون قيمة الزيارات غير مستردة، ويكون جدول الزيارات ثابتًا وغير قابل للتغيير.
+&lt;/li&gt;&lt;/ol&gt;
+&lt;h2&gt;سابعًا: التزامات الطرف الثاني تجاه العمالة&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li value=&quot;23&quot;&gt;يجب على الطرف الثاني معاملة العمالة معاملة إنسانية قائمة على الرأفة والرحمة، والامتناع عن أي قول أو فعل يمس كرامتهم أو ديانتهم، أو التعرض لحاجياتهم الخاصة، ومنها على سبيل المثال لا الحصر (الجوال، الحقائب).
+&lt;/li&gt;
+&lt;li value=&quot;24&quot;&gt;لا يجوز للطرف الثاني إساءة معاملة العمالة، وسيؤدي أي عنف جسدي أو لفظي أو تحرش إلى الإنهاء الفوري للعقد وإبلاغ الجهات المختصة، وفي هذه الحالة يحضر الطرف الأول إلى العنوان لاستلام العمالة.
+&lt;/li&gt;
+&lt;li value=&quot;25&quot;&gt;يكون الطرف الثاني مسؤولًا مسؤولية كاملة عن العمالة طوال مدة بقائهم لديه، وعن سلامتهم وعدم تعرضهم للمخاطر أو الإساءة أو الاعتداء.
+&lt;/li&gt;
+&lt;li value=&quot;26&quot;&gt;يتحمل الطرف الثاني المسؤولية الكاملة إذا ألزم العمالة، هو أو أحد أفراد عائلته، بتنفيذ أمر أو فعل مُجرَّم، أو بعمل ينطوي على مخاطر عالية، أو وجههم لاستخدام معدات أو آليات أو سيارات غير مصرح لهم باستخدامها، وترتب على ذلك مخالفات أو غرامات أو إصابات أو مسؤولية على العمالة، ويتحمل تبعات ذلك أيًّا كانت.
+&lt;/li&gt;
+&lt;li value=&quot;27&quot;&gt;لا يحق للطرف الثاني تشغيل العمالة لدى الغير، ويتحمل عند الإخلال بهذا الشرط ما يترتب عليه من التزامات لصالح الطرف الأول، ويكون مسؤولًا عن أي عقوبات أو التزامات تصدر من الجهات المختصة في هذا الشأن.
+&lt;/li&gt;
+&lt;li value=&quot;28&quot;&gt;يلتزم الطرف الثاني بعدم تقديم أي هدايا عينية أو مادية للعاملة لأي سبب كان.
+&lt;/li&gt;
+&lt;li value=&quot;29&quot;&gt;في حال رغب الطرف الثاني في تفويض شخص آخر لاستلام العمالة وتسليمها، يلزمه إصدار وكالة شرعية له تنص على أحقية الوكيل في توقيع الاتفاقية نيابة عنه.
+&lt;/li&gt;
+&lt;li value=&quot;30&quot;&gt;يجب على الطرف الثاني إبلاغ الطرف الأول فورًا عند تغيير عنوانه أو مكان إقامته أو أي من أرقام الاتصال المسجلة في هذه الاتفاقية.
+&lt;/li&gt;
+&lt;li value=&quot;31&quot;&gt;الطرف الثاني مسؤول عن الحفاظ على سرية حسابه على الموقع والتطبيق.
+&lt;/li&gt;&lt;/ol&gt;
+&lt;h2&gt;ثامنًا: المسؤولية عن المخالفات والممتلكات&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li value=&quot;32&quot;&gt;لا يتحمل الطرف الأول ولا يُسأل عن أي مخالفات أو جرائم ترتكبها العمالة ويترتب عليها عقوبة أو تعويض، وتقع المسؤولية الجنائية على العمالة مباشرة، ويحق للطرف الثاني عند ثبوت المخالفة أو الجريمة التقدم إلى الجهات المختصة وطلب المقاضاة.
+&lt;/li&gt;
+&lt;li value=&quot;33&quot;&gt;يظل الطرف الثاني مسؤولًا عما تحت يده من مقتنيات أيًّا كانت، ومن منقولاته الثمينة كالأموال والمجوهرات ونحوها مما هو عرضة للضياع أو السرقة أو التلف أو الفقد، ويُقر بعدم تحمل الطرف الأول أي مسؤولية عن ذلك، وله التقدم إلى الجهات المختصة عند ثبوت تعدي العمالة على أيٍّ مما ذُكر.
+&lt;/li&gt;
+&lt;li value=&quot;34&quot;&gt;علم الطرفان بأن للعمالة، عند ثبوت وقوع أي اعتداء عليها من الطرف الثاني، المطالبة بحقها أمام الجهات المختصة.
+&lt;/li&gt;&lt;/ol&gt;
+&lt;h2&gt;تاسعًا: الإلغاء والاسترداد وإنهاء الاتفاقية&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li value=&quot;35&quot;&gt;&lt;strong&gt;الإلغاء قبل بدء الخدمة:&lt;/strong&gt; إذا رغب الطرف الثاني في إلغاء الاتفاقية قبل بدء تقديم الخدمة، فيجب:
+&lt;ul&gt;
+&lt;li&gt;أ. التواصل مع الطرف الأول وتقديم طلب الإلغاء قبل 24 ساعة من موعد الزيارة.
+&lt;/li&gt;
+&lt;li&gt;ب. دفع رسوم إلغاء بنسبة (1%) من إجمالي قيمة الاتفاقية، ويلتزم الطرف الأول بإعادة ما دفعه الطرف الثاني بعد خصم هذه الرسوم.
+&lt;/li&gt;&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li value=&quot;36&quot;&gt;&lt;strong&gt;الإلغاء بعد بدء الخدمة:&lt;/strong&gt; إذا رغب الطرف الثاني في إلغاء الاتفاقية بعد بدء تقديم الخدمة، فيجب:
+&lt;ul&gt;
+&lt;li&gt;أ. التواصل مع الطرف الأول وتقديم طلب الإلغاء قبل 24 ساعة من موعد الزيارة المجدولة.
+&lt;/li&gt;
+&lt;li&gt;ب. دفع رسوم إلغاء قدرها (250) ريالًا سعوديًا.
+&lt;/li&gt;
+&lt;li&gt;ج. احتساب قيمة الزيارات التي قُدمت له، ويلتزم الطرف الأول بإعادة المتبقي مما دفعه الطرف الثاني بعد خصم ما سبق.
+&lt;/li&gt;&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li value=&quot;37&quot;&gt;في حال عدم التزام الطرف الثاني بما ورد في هذه الاتفاقية، يحق للطرف الأول إيقاف تقديم الخدمة وسحب العمالة، مع احتفاظه بحق مطالبة الطرف الثاني بجميع النفقات والتكاليف الناتجة عن ذلك، ولا يحق للطرف الثاني المطالبة بأي استرداد.
+&lt;/li&gt;
+&lt;li value=&quot;38&quot;&gt;اتفق الطرفان على أن هذه الاتفاقية تُلغى تلقائيًا، ويتحمل الطرف الثاني الالتزامات المالية وغيرها الناشئة عنها حتى تسليم العمالة إلى الطرف الأول، في حال ارتكابه أيًّا من المخالفات التالية:
+&lt;ul&gt;
+&lt;li&gt;أ. اعتداؤه، أو اعتداء أحد أفراد عائلته أو من هم تحت ولايته، على العمالة بأي شكل، مع احتفاظ العمالة بحقها القانوني في المطالبة أمام الجهات المختصة.
+&lt;/li&gt;
+&lt;li&gt;ب. تشغيل العمالة لصالح الغير.
+&lt;/li&gt;
+&lt;li&gt;ج. تكليف العمالة بأعمال خارج ما هو مذكور في البند (11) من هذه الاتفاقية.
+&lt;/li&gt;
+&lt;li&gt;د. منع العمالة من استخدام هواتفهم خارج ساعات العمل.
+&lt;/li&gt;
+&lt;li&gt;هـ. ثبوت أن الخدمة المنزلية المقدمة هي لعائلات أخرى بأي طريقة.
+&lt;/li&gt;
+&lt;li&gt;و. ثبوت إساءة معاملة العمالة، سواء بالتحرش أو الاعتداء الجسدي أو الجنسي.
+&lt;/li&gt;&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li value=&quot;39&quot;&gt;تُسترد المبالغ المستحقة إلى وسيلة الدفع الأصلية، وتتم معالجتها خلال مدة من 10 إلى 45 يومًا حسب البنك المُصدِر للبطاقة.
+&lt;/li&gt;&lt;/ol&gt;
+&lt;h2&gt;عاشرًا: سياسة التوصيل والنقل&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li value=&quot;40&quot;&gt;تتولى {{company_name}} توصيل مقدمي الخدمة إلى العنوان الذي يحدده العميل، واستلامهم منه مرة أخرى عند انتهاء الخدمة، وتُطبق على وضوح العنوان والموقع الأحكام الواردة في البنود (15) و(17) و(18) أعلاه.
+&lt;/li&gt;
+&lt;li value=&quot;41&quot;&gt;رسوم النقل مشمولة في قيمة الخدمة.
+&lt;/li&gt;&lt;/ol&gt;
+&lt;h2&gt;حادي عشر: الدفع وتأكيده&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li value=&quot;42&quot;&gt;يختار الطرف الثاني تفاصيل الحجز عبر الموقع الإلكتروني أو التطبيق، وبعد إدخال العنوان ورقم الهاتف ينتقل إلى شاشة الدفع، حيث يظهر المبلغ النهائي المستحق بشكل مستمر، وبمجرد إدخال بيانات البطاقة تتم عملية الدفع، ويتلقى الطرف الثاني إشعارًا بتأكيد الطلب والدفع.
+&lt;/li&gt;
+&lt;li value=&quot;43&quot;&gt;نقبل المدفوعات الإلكترونية عبر بطاقات فيزا وماستركارد (ائتمان/خصم)، وبطاقات مدى، وApple Pay. وتُعرض الأسعار وتُحصَّل بالريال السعودي، وتخضع تحويلات العملات للمؤسسات المالية المعنية.
+&lt;/li&gt;
+&lt;li value=&quot;44&quot;&gt;قد تؤدي المعاملات المتعددة إلى ظهور عدة قيود في كشف الحساب الشهري لحامل البطاقة.
+&lt;/li&gt;
+&lt;li value=&quot;45&quot;&gt;يجب على حامل البطاقة الاحتفاظ بنسخة من سجلات المعاملات وسياسات التاجر وقواعده.
+&lt;/li&gt;&lt;/ol&gt;
+&lt;h2&gt;ثاني عشر: أحكام ختامية&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li value=&quot;46&quot;&gt;لن يتعامل الموقع الإلكتروني {{website}} والتطبيق مع أي من الدول الخاضعة لعقوبات مكتب مراقبة الأصول الأجنبية (OFAC)، ولن يقدما لها أي خدمات أو منتجات.
+&lt;/li&gt;
+&lt;li value=&quot;47&quot;&gt;قد تُعدَّل سياسات الموقع والتطبيق وشروطهما وأحكامهما أو تُحدَّث من وقت لآخر تلبيةً للمتطلبات والمعايير، لذا يُنصح العملاء بمراجعة هذه الأقسام بانتظام، وتسري التعديلات من تاريخ نشرها.
+&lt;/li&gt;
+&lt;li value=&quot;48&quot;&gt;في حال نشوء أي نزاع بين الطرفين بشأن تنفيذ هذه الاتفاقية، تتم تسويته وديًا، فإن تعذر ذلك يكون الاختصاص للمحكمة المختصة بمدينة {{jurisdiction_city}}، وفقًا لأنظمة المملكة العربية السعودية، وهي بلد إقامة الشركة والنظام الواجب التطبيق.
+&lt;/li&gt;&lt;/ol&gt;
+&lt;hr&gt;
+&lt;h1&gt;الجزء الثاني: الشروط والأحكام (خدمة الإقامة / التأجير الشهري)&lt;/h1&gt;
+&lt;p&gt;تقدم خدمة المساعدة المنزلية طويلة الأمد (الإقامة) للعملاء مساعدة منزلية مع إقامة، ويقوم العميل بتحديد تفاصيل الحجز وتقديم الطلب.&lt;/p&gt;
+&lt;h2&gt;التعريفات&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li value=&quot;1&quot;&gt;&lt;strong&gt;العامل:&lt;/strong&gt; كل عامل أو عاملة يختارها العميل لأي مهنة منزلية أو ما في حكمها، من أي جنسية، ويقيم لدى العميل كما هو موضح في ملحق جدول الخدمة، ويؤدي الخدمة المنزلية مباشرة للعميل أو لأي فرد من أفراد أسرته تحت إشرافهم وتوجيههم.
+&lt;/li&gt;
+&lt;li value=&quot;2&quot;&gt;&lt;strong&gt;الملحق (1) جدول الخدمة:&lt;/strong&gt; يحتوي على بيانات العمالة وقيمة الخدمة ومدتها والفترة المتوقعة لتسليم العامل للعميل.
+&lt;/li&gt;
+&lt;li value=&quot;3&quot;&gt;&lt;strong&gt;الملحق (2) جدول الاستحقاقات:&lt;/strong&gt; يحتوي على مواعيد استحقاق دفعات الخدمة لمقدم الخدمة وقيمتها.
+&lt;/li&gt;
+&lt;li value=&quot;4&quot;&gt;&lt;strong&gt;الملحق (3):&lt;/strong&gt; خطاب تسليم العامل للعميل.
+&lt;/li&gt;
+&lt;li value=&quot;5&quot;&gt;&lt;strong&gt;الدفعة المقدمة:&lt;/strong&gt; جزء من قيمة العقد يُدفع عند توقيعه، وتُحسب قيمته بناءً على مدة الخدمة والباقة التي يختارها العميل، على أن يسدد العميل باقي قيمة العقد على دفعات شهرية.
+&lt;/li&gt;
+&lt;li value=&quot;6&quot;&gt;&lt;strong&gt;الخدمة/الخدمات:&lt;/strong&gt; تقديم خدمات العمالة المنزلية داخل المملكة العربية السعودية من قبل مقدم الخدمة للعميل.
+&lt;/li&gt;&lt;/ol&gt;
+&lt;h2&gt;البند الأول: التمهيد&lt;/h2&gt;
+&lt;p&gt;تُعد البيانات الشخصية والتعريفات أعلاه جزءًا لا يتجزأ من هذا العقد وتُفسَّر معه.&lt;/p&gt;
+&lt;p&gt;وحيث إن مقدم الخدمة مرخص له من الجهات المختصة بالعمل في مجال تقديم خدمات العمالة المنزلية داخل المملكة العربية السعودية، ولديه الخبرات والإمكانيات اللازمة لذلك، وفق الأنظمة واللوائح والتعليمات المعمول بها في المملكة وبما لا يتعارض مع أحكام الشريعة الإسلامية، ولحاجة العميل إلى خدمات عمالة منزلية للعمل لديه وتحت مسؤوليته وإشرافه وإدارته؛&lt;/p&gt;
+&lt;p&gt;فقد اتفق الطرفان، وهما بكامل أهليتهما المعتبرة شرعًا ونظامًا، على ما يلي:&lt;/p&gt;
+&lt;h2&gt;البند الثاني: موضوع العقد&lt;/h2&gt;
+&lt;p&gt;اتفق الطرفان على أن يوفر مقدم الخدمة العدد المتفق عليه من العمالة المنزلية، الموضحة بياناتهم في الملحق (1)، للعمل لدى العميل.&lt;/p&gt;
+&lt;h2&gt;البند الثالث: مدة العقد وآلية تجديده&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li value=&quot;1&quot;&gt;تُحدَّد مدة هذا العقد وفقًا لمدة الخدمة الواردة في الملحق (1)، ويبدأ احتسابها من تاريخ استلام العميل للعامل خلال فترة التسليم المتوقعة في جدول الخدمة. وفي حال تأخر العميل عن الاستلام خلال هذه الفترة، أو رغب في تمديد بقاء العامل لدى مقدم الخدمة لأي سبب، تُعد الخدمة نافذة في مواجهته، ويلتزم بدفع مبلغ الخدمة الشهري، إضافة إلى غرامة تأخير قدرها (100) ريال سعودي عن كل يوم يقضيه العامل في سكن مقدم الخدمة.
+&lt;/li&gt;
+&lt;li value=&quot;2&quot;&gt;يجوز للعميل تجديد العقد لمدة مماثلة أو لمدد أخرى بعد موافقة مقدم الخدمة، على أن يُخطره برغبته في التجديد قبل انتهاء العقد بسبعة (7) أيام على الأقل، علمًا بأن بنود العقد المجدد قد تختلف عن بنود هذا العقد.
+&lt;/li&gt;
+&lt;li value=&quot;3&quot;&gt;في حال عدم إخطار العميل مقدم الخدمة بالتجديد، تُطبق أحكام الفقرة (5) من البند السادس.
+&lt;/li&gt;&lt;/ol&gt;
+&lt;h2&gt;البند الرابع: قيمة العقد&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li value=&quot;1&quot;&gt;تشمل قيمة الخدمة الواردة في الملحق (1) ما يلي، علمًا بأن الأسعار الواردة في جدول الخدمة لا تشمل ضريبة القيمة المضافة (15%):
+&lt;ul&gt;
+&lt;li&gt;رواتب العمالة.
+&lt;/li&gt;
+&lt;li&gt;تكاليف الاستقدام، ورسوم التأشيرة، والكشف الطبي، ورسوم إصدار الإقامة وتجديدها، ورسوم التأمينات الاجتماعية، والتأمين الطبي، ومكافأة نهاية الخدمة، وغيرها (&quot;الرسوم الإدارية&quot;).
+&lt;/li&gt;&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li value=&quot;2&quot;&gt;يلتزم العميل بسداد الدفعة المقدمة المحددة في الملحق (1) عند توقيع العقد.
+&lt;/li&gt;
+&lt;li value=&quot;3&quot;&gt;يلتزم مقدم الخدمة، في حال تخفيض أو إلغاء أي رسوم حكومية سبق فرضها عليه، بالتوقف عن تحصيلها من العميل اعتبارًا من تاريخ تنفيذ التخفيض أو الإلغاء. ويتحمل العميل أي زيادة في الرسوم الحكومية أو أي رسوم جديدة تُفرض بعد توقيع هذا العقد، ويبدأ سريانها من تاريخ فرضها على مقدم الخدمة، مع إبلاغ العميل أو إشعاره بأي زيادة مالية في العقد.
+&lt;/li&gt;&lt;/ol&gt;
+&lt;h2&gt;البند الخامس: التزامات مقدم الخدمة&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li value=&quot;1&quot;&gt;يلتزم مقدم الخدمة بإنهاء جميع الإجراءات النظامية والقانونية للعامل وفقًا للأنظمة المعمول بها في المملكة، وسداد جميع نفقات ورسوم الجهات الحكومية اللازمة، كرسوم الاستقدام والإقامة ورخصة العمل وتجديدها، والتأمينات الاجتماعية، والتأمين الطبي، وشريحة الاتصال للعامل، ورخص القيادة للسائقين، إلا في حالات القوة القاهرة أو الظروف الخارجة عن إرادته.
+&lt;/li&gt;
+&lt;li value=&quot;2&quot;&gt;يلتزم مقدم الخدمة بسداد أجور العامل في مواعيد استحقاقها وفقًا لعقد عمله، مباشرةً عبر تحويل بنكي إلى حساب العامل المعتمد لديه. وتُصرف رواتب العامل ومستحقاته من مقدم الخدمة فقط، ولا يُعتد بأي ادعاء من العميل بشأن صرف مبالغ للعامل كسُلف أو رواتب أو غيرها، ولا يتحمل مقدم الخدمة أي مسؤولية عن أي مستحقات مالية أو عينية للعميل لدى العامل.
+&lt;/li&gt;
+&lt;li value=&quot;3&quot;&gt;يلتزم مقدم الخدمة بعدم نقل العامل أو إنهاء خدماته طوال مدة التعاقد إلا لسبب مشروع.
+&lt;/li&gt;&lt;/ol&gt;
+&lt;h2&gt;البند السادس: التزامات العميل تجاه مقدم الخدمة&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li value=&quot;1&quot;&gt;سداد مستحقات مقدم الخدمة في المواعيد المحددة في جدول الاستحقاقات بالملحق (2)، عبر إحدى قنوات الدفع المعتمدة لدى مقدم الخدمة (إيصال، نقاط البيع، تحويل بنكي إلى الحساب المذكور في صدر هذا العقد)، علمًا بأن الأسعار الواردة في جدول السداد تشمل ضريبة القيمة المضافة (15%).
+&lt;/li&gt;
+&lt;li value=&quot;2&quot;&gt;في حال تأخر العميل عن السداد مدة (5) أيام من تاريخ الاستحقاق، يجوز لمقدم الخدمة سحب العامل وفسخ العقد دون أي مطالبة أو اعتراض من العميل.
+&lt;/li&gt;
+&lt;li value=&quot;3&quot;&gt;لا يحق للعميل خصم أي مبالغ من قيمة العقد المستحقة لمقدم الخدمة لأي سبب كان.
+&lt;/li&gt;
+&lt;li value=&quot;4&quot;&gt;يقر العميل بصحة جميع المستندات والمعلومات التي قدمها لمقدم الخدمة، ويوافق على سحب العمالة وفسخ العقد فورًا إذا ثبت خلاف ذلك.
+&lt;/li&gt;
+&lt;li value=&quot;5&quot;&gt;يلتزم العميل بإعادة العامل فور انتهاء مدة العقد إلى مكان الاستلام الذي يحدده مقدم الخدمة، وفي حال عدم التزامه يدفع التكلفة اليومية للخدمة عن أيام التأخير، إضافة إلى غرامة تأخير قدرها (100) ريال عن كل يوم تصدر بها فاتورة للعميل. وإذا تجاوز التأخير (10) أيام من تاريخ انتهاء العقد، تُرفع بياناته إلى الجهات المختصة، ولا يحق له طلب التجديد، ولا يُقبل منه أي مبرر.
+&lt;/li&gt;
+&lt;li value=&quot;6&quot;&gt;تزويد مقدم الخدمة بالعنوان الوطني المعتمد وقت التعاقد، وإخطاره فورًا بأي عنوان جديد عند الانتقال إليه.
+&lt;/li&gt;
+&lt;li value=&quot;7&quot;&gt;الحضور عند الحاجة إلى مقر مقدم الخدمة لاستلام بطاقة الإقامة المجددة وبطاقة التأمين الطبي المجددة وبطاقة الصراف الآلي الخاصة بالعامل، وفي حال عدم الالتزام يتحمل العميل أي تكاليف علاجية أو مخالفات إدارية أو نظامية تترتب على ذلك.
+&lt;/li&gt;
+&lt;li value=&quot;8&quot;&gt;تحمل جميع تكاليف نقل العامل وتسليمه واستبداله -متى كان السبب راجعًا إلى العميل- إذا كان مكان إقامة العميل خارج مقر استلام العامل.
+&lt;/li&gt;
+&lt;li value=&quot;9&quot;&gt;تسليم العمالة عند إرجاعها لأي سبب (استبدال، انتهاء العقد، وغير ذلك) في نفس مكان الاستلام المحدد في الملحق (3).
+&lt;/li&gt;
+&lt;li value=&quot;10&quot;&gt;إخطار مقدم الخدمة رسميًا خلال (24) ساعة في حال إصابة العامل أو عجزه أو وفاته، وفي حال عدم الإخطار أو تأخره عن هذه المدة، يلتزم العميل بسداد كافة التكاليف والمصروفات والمستحقات المترتبة على ذلك، ويكون مسؤولًا تجاه العامل أو ورثته أو الجهات الحكومية ذات العلاقة.
+&lt;/li&gt;&lt;/ol&gt;
+&lt;h2&gt;البند السابع: التزامات العميل تجاه العامل&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li value=&quot;1&quot;&gt;إحضار العامل أو السماح له بالحضور إلى مقر مقدم الخدمة أو التواصل معه متى رغب العامل في ذلك، وإحضاره خلال مدة العقد لأي ظرف طارئ عند طلب مقدم الخدمة خلال مدة أقصاها ثلاثة (3) أيام من تاريخ الطلب. وفي حال عدم استجابة العميل عبر جميع وسائل التواصل، يحق لمقدم الخدمة اتخاذ الإجراءات الرسمية وإبلاغ الجهات المختصة، مع احتفاظه بحق فسخ العقد، ويتحمل العميل كافة التكاليف المترتبة على ذلك.
+&lt;/li&gt;
+&lt;li value=&quot;2&quot;&gt;معاملة العامل، هو وأفراد أسرته، بالاحترام اللائق وفقًا لأحكام الشريعة الإسلامية والأنظمة المعمول بها في المملكة، والامتناع عن أي قول أو فعل يمس كرامته أو ديانته. وإذا قدم العامل شكوى تتضمن مخالفة هذه الفقرة، يحق لمقدم الخدمة سحب العامل وفسخ العقد وخصم 25% من قيمة المدة المتبقية من العقد، واللجوء إلى الجهات المختصة لمحاسبة العميل.
+&lt;/li&gt;
+&lt;li value=&quot;3&quot;&gt;عند حاجة العامل إلى الرعاية الطبية، توفير وسيلة نقل له إلى أقرب مركز طبي معتمد ضمن شبكة شركة التأمين المعتمدة لدى مقدم الخدمة، أو علاجه على حساب العميل دون تحميل مقدم الخدمة أي تكلفة. كما يلتزم بإبلاغ مقدم الخدمة فورًا عند وقوع إصابة عمل، وإلا تحمل التعويضات اللازمة للعامل وفقًا للنظام.
+&lt;/li&gt;
+&lt;li value=&quot;4&quot;&gt;تمكين العامل من حقه في إجازة مرضية مدفوعة الأجر بموجب تقرير طبي وفقًا للأنظمة واللوائح. ولا يحق للعميل إنهاء العقد أو فسخه بسبب مرض العامل قبل استنفاد مدد الإجازات المقررة نظامًا للعمالة المنزلية، ويتحمل تبعة ذلك ومسؤوليته دون أدنى مسؤولية على مقدم الخدمة.
+&lt;/li&gt;
+&lt;li value=&quot;5&quot;&gt;عدم احتجاز وثائق العامل ومستنداته، وتحمل جميع التكاليف والغرامات المفروضة على مقدم الخدمة أو العامل أو كليهما جراء ذلك، وتحمل قيمة ما أتلفه أو احتجزه من أمتعة وممتلكات ومستندات، أو سداد مبلغ (1000) ريال سعودي، أيهما أعلى. ولا يجوز له منع العامل من التواصل مع مقدم الخدمة أو العكس، أو سحب وسائل التواصل منه.
+&lt;/li&gt;
+&lt;li value=&quot;6&quot;&gt;توفير بيئة عمل مناسبة تتوفر فيها عوامل السلامة والأمان، وعدم تكليف العامل بعمل خطر يهدد صحته أو سلامته الجسدية أو يمس كرامته الإنسانية.
+&lt;/li&gt;
+&lt;li value=&quot;7&quot;&gt;عدم تشغيل العامل تشغيلًا فعليًا أكثر من (9) ساعات متواصلة في اليوم، مع منحه فترات راحة متقطعة ولأداء الصلوات خلال ساعات العمل، ومنحه يوم إجازة أسبوعيًا لا تُوكَل إليه فيه أي مهام.
+&lt;/li&gt;
+&lt;li value=&quot;8&quot;&gt;عدم تشغيل العامل في أعمال لا تتعلق بمهنته المحددة في هذا العقد أو تخالف طبيعة عمله كعامل منزلي، وعدم تشغيله لدى الغير أو إعادة تقديم خدماته للغير. ويحق لمقدم الخدمة عند ثبوت خلاف ذلك فسخ العقد وسحب العمالة، مع حقه في خصم 25% من قيمة المدة المتبقية من العقد، واللجوء إلى الجهات المختصة، والرجوع على العميل بكافة الغرامات والعقوبات والتكاليف المترتبة.
+&lt;/li&gt;
+&lt;li value=&quot;9&quot;&gt;توفير سكن مناسب ومكيف للعامل طوال مدة العقد يكفل حقوقه الإنسانية وخصوصيته، إضافة إلى الطعام المناسب.
+&lt;/li&gt;
+&lt;li value=&quot;10&quot;&gt;توفير أدوات النظافة الشخصية للعاملة إذا كانت مهنتها عاملة منزلية.
+&lt;/li&gt;
+&lt;li value=&quot;11&quot;&gt;تمكين العامل من الوصول إلى أقرب فرع بنك أو صراف آلي -أو توصيله إليه- لاستلام راتبه الشهري، ومساعدته في تحويل أي مبالغ لذويه.
+&lt;/li&gt;
+&lt;li value=&quot;12&quot;&gt;إذا كانت مهنة العامل سائقًا، يلتزم العميل بتفويضه بقيادة المركبة، وأن تكون المركبات باسم العميل ومؤمنًا عليها تأمينًا شاملًا، وإن لم يكن التأمين شاملًا يتحمل العميل كافة التكاليف والأضرار المترتبة على السائق أو على جميع الأطراف المتضررة. ولا يتحمل مقدم الخدمة أي مسؤولية عن المخالفات المرورية التي يرتكبها السائق.
+&lt;/li&gt;
+&lt;li value=&quot;13&quot;&gt;عدم أخذ توقيع العامل على أي أوراق مالية أو مستندات، ويتحمل العميل كافة الأضرار والخسائر الناتجة عن ذلك.
+&lt;/li&gt;
+&lt;li value=&quot;14&quot;&gt;تحمل كافة الغرامات والمخالفات الناتجة عن أي تجاوزات تلحق الضرر بالعامل، أو عن توجيه العميل أو أحد أفراد عائلته للعامل بالقيام بأعمال غير نظامية، أو إهماله، أو توجيهه لاستخدام معدات أو آليات أو سيارات غير مصرح له باستخدامها، مما يترتب عليه مخالفات أو غرامات أو إصابات للعامل أو للغير.
+&lt;/li&gt;&lt;/ol&gt;
+&lt;h2&gt;البند الثامن: سياسة استبدال العمالة&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li value=&quot;1&quot;&gt;يلتزم مقدم الخدمة بتوفير عامل بديل دون تحميل العميل أي رسوم جديدة في الحالات التالية حصرًا:
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;تغيب العامل عن العمل:&lt;/strong&gt; ويوقف مقدم الخدمة احتساب قيمة الخدمة من تاريخ بلاغ العميل، بشرط:
+&lt;ul&gt;
+&lt;li&gt;إبلاغ مقدم الخدمة بحالة التغيب خلال (24) ساعة.
+&lt;/li&gt;
+&lt;li&gt;إحضار بلاغ رسمي من مركز الشرطة وتسليمه لأقرب فرع لمقدم الخدمة خلال مدة لا تتجاوز (48) ساعة من وقت التغيب.
+&lt;/li&gt;
+&lt;li&gt;في حال ثبوت عدم صحة بلاغ التغيب، يعوض العميل مقدم الخدمة بمبلغ (50) ريالًا عن كل يوم من تاريخ البلاغ حتى ثبوت عدم صحته، إضافة إلى سداد قيمة الخدمة اليومية عن تلك المدة بأثر رجعي، وأي غرامات أو تبعات نظامية تُفرض على مقدم الخدمة نتيجة البلاغ. ويحق لمقدم الخدمة في هذه الحالة فسخ العقد دون توفير عامل بديل، مع إعادة قيمة الخدمة اليومية المدفوعة عن المدة المتبقية من العقد.
+&lt;/li&gt;&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;رفض العامل العمل لسبب لا يعود إلى العميل بأي شكل.
+&lt;/li&gt;
+&lt;li&gt;إصابة العامل بمرض عضال يمنعه من أداء عمله.
+&lt;/li&gt;
+&lt;li&gt;عدم إجادة العامل للمهنة، بشرط أن يُبدي العميل ذلك خلال (48) ساعة من استلامه.
+&lt;/li&gt;
+&lt;li&gt;وفاة العامل وفاة طبيعية.
+&lt;/li&gt;
+&lt;li&gt;إذا كانت العاملة حاملًا قبل تسليمها للعميل.
+&lt;/li&gt;
+&lt;li&gt;استحقاق العامل لإجازته، أو عدم رغبته في تجديد عقد عمله مع مقدم الخدمة.
+&lt;/li&gt;&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li value=&quot;2&quot;&gt;عند حدوث أي من الحالات السابقة، يلتزم مقدم الخدمة بتوفير عامل بديل خلال (30) يومًا من تاريخ الموافقة على الاستبدال. وفي حال عدم توفر بديل من الجنسية المطلوبة لأسباب خارجة عن إرادته، يحق للعميل الاختيار بين:
+&lt;ul&gt;
+&lt;li&gt;استبدال الجنسية مع دفع أي فروقات مالية لمقدم الخدمة.
+&lt;/li&gt;
+&lt;li&gt;إنهاء العقد دون أي خصومات على المبالغ المدفوعة، مع خصم قيمة الأيام التي عمل فيها العامل لديه فقط قبل وقوع الحالة.
+&lt;/li&gt;&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li value=&quot;3&quot;&gt;فيما عدا الحالات الواردة في الفقرة (1) من هذا البند، يجوز للعميل -بعد موافقة مقدم الخدمة- طلب عامل بديل دون رسوم في المرة الأولى، وبرسوم استبدال قدرها (50) ريالًا للمرة الثانية وما يليها، تُدفع عند طلب الاستبدال.
+&lt;/li&gt;&lt;/ol&gt;
+&lt;h2&gt;البند التاسع: انتهاء العقد أو فسخه أو إلغاؤه&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li value=&quot;1&quot;&gt;تُعد الخدمة نافذة في مواجهة العميل اعتبارًا من تاريخ استلام العامل خلال فترة التسليم المتوقعة في الملحق (1)، ويجوز للعميل إلغاء العقد قبل تاريخ الاستلام -ما لم يكن الاستلام فوريًا- واسترداد المبالغ المدفوعة بعد خصم رسوم إلغاء بنسبة (1%) من إجمالي مبلغ الخدمة.
+&lt;/li&gt;
+&lt;li value=&quot;2&quot;&gt;في حال إخلال مقدم الخدمة بتوفير العامل خلال فترة التسليم المتوقعة في الملحق (1)، يحق للعميل فسخ العقد واسترداد كامل المبالغ المدفوعة دون خصم أي رسوم.
+&lt;/li&gt;
+&lt;li value=&quot;3&quot;&gt;في حال إنهاء العميل للعقد قبل انتهاء مدته، يحق لمقدم الخدمة خصم 25% من قيمة الخدمة اليومية عن الفترة المتبقية من العقد.
+&lt;/li&gt;
+&lt;li value=&quot;4&quot;&gt;يحق لمقدم الخدمة فسخ العقد فورًا وسحب العامل، مع خصم نسبة 2.5% من قيمة العقد، في حال وقوع إخلال جوهري من العميل بأي من بنود العقد أو ملاحقه، أو ثبوت أي شكل من أشكال الإساءة أو الإيذاء أو الاعتداء على العامل، أو أي مخالفة لأنظمة المملكة العربية السعودية.
+&lt;/li&gt;
+&lt;li value=&quot;5&quot;&gt;يحق لمقدم الخدمة إلغاء العقد أو أي من ملاحقه كليًا أو جزئيًا دون إبداء أسباب، بإخطار العميل كتابيًا قبل ثلاثين (30) يومًا من تاريخ الإنهاء.
+&lt;/li&gt;&lt;/ol&gt;
+&lt;h2&gt;البند العاشر: أحكام عامة&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li value=&quot;1&quot;&gt;في حال فقدان ممتلكات العميل أو سرقتها أو إتلافها من قبل العامل، يُتعامل مع ذلك وفقًا للإجراءات النظامية والجنائية في المملكة العربية السعودية، مع إخلاء مسؤولية مقدم الخدمة.
+&lt;/li&gt;
+&lt;li value=&quot;2&quot;&gt;يخضع العامل لتعليمات العميل، وعليه الحفاظ على أسرار عمله وأسرار أسرته، وللعميل حق توجيهه حسب مقتضيات العمل ووفقًا للأنظمة السارية.
+&lt;/li&gt;
+&lt;li value=&quot;3&quot;&gt;إذا اعتُبر أي بند من بنود هذا العقد باطلًا أو غير صالح أو غير قابل للتنفيذ بموجب الأنظمة السارية في المملكة، فلا يؤثر ذلك على صحة وإلزامية بقية أحكام العقد وملاحقه.
+&lt;/li&gt;&lt;/ol&gt;
+&lt;h2&gt;البند الحادي عشر: القوة القاهرة&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li value=&quot;1&quot;&gt;لا يُعد أيٌّ من الطرفين مقصرًا أو مخالفًا لبنود هذا العقد إذا كان التأخير أو الإخفاق في تنفيذ التزاماته ناتجًا عن ظرف طارئ أو قوة قاهرة تجعل الوفاء بالالتزامات مستحيلًا أو مرهقًا، كالتدخلات أو التوجيهات أو القيود الحكومية، والحروب، والاضطرابات المدنية، والإضرابات، والحصار، والتمرد والشغب، والكوارث الطبيعية، والأوبئة، والأعمال الإرهابية، وغيرها من حالات الطوارئ.
+&lt;/li&gt;
+&lt;li value=&quot;2&quot;&gt;على الطرف المتضرر إبلاغ الطرف الآخر فور تعرضه للظرف، وتقديم ما يثبته، مع توضيح مدته المحتملة ومدى تأثيره على تنفيذ العقد، والقيام بكل ما يلزم لمواجهته وتقليل أضراره.
+&lt;/li&gt;
+&lt;li value=&quot;3&quot;&gt;يحق للطرف المتضرر إنهاء العقد بإخطار كتابي مدته (60) يومًا من تاريخ إصداره، ولا يترتب على الإنهاء بموجب هذا البند أي حق في التعويض لأي من الطرفين، سوى ما هو مستحق لهما قبل تاريخ الإنهاء.
+&lt;/li&gt;&lt;/ol&gt;
+&lt;h2&gt;البند الثاني عشر: تسوية النزاعات&lt;/h2&gt;
+&lt;p&gt;تتم تسوية أي خلاف ينشأ بين الطرفين وديًا خلال (10) أيام من تاريخ تقديم الشكوى عبر أي من قنوات التواصل لدى مقدم الخدمة، وفقًا لأنظمة وتعليمات وزارة الموارد البشرية والتنمية الاجتماعية، فإن تعذرت التسوية يحق للطرفين اللجوء إلى المحاكم المختصة بمدينة {{jurisdiction_city}}.&lt;/p&gt;
+&lt;h2&gt;البند الثالث عشر: الإخطارات والإشعارات&lt;/h2&gt;
+&lt;p&gt;تتم الإخطارات والإشعارات بين الطرفين كتابةً عبر البريد المسجل أو البريد الممتاز أو البريد الإلكتروني، وتُوجَّه إلى العنوان الموضح لكل طرف في صدر هذا العقد. ويلتزم كل طرف بإشعار الآخر كتابيًا عند تغيير عنوانه، وإلا اعتُبر العنوان المدوَّن في العقد هو المعتمد نظامًا دون غيره.&lt;/p&gt;
+&lt;h2&gt;البند الرابع عشر: نسخ العقد&lt;/h2&gt;
+&lt;p&gt;يُعتمد العقد إلكترونيًا من الطرفين بالنسبة للطلبات المنشأة عبر الإنترنت. وعند استلام العمالة من الفرع، يُحرَّر العقد من نسختين يوقع عليهما الطرفان ويستلم كل منهما نسخة. وتُقدَّم الخدمات وفقًا لشروط هذا العقد وأحكامه، ويقر الطرفان بأنهما اطلعا على العقد وجميع شروطه وأحكامه ووقعا عليه طواعية.&lt;/p&gt;
+&lt;hr&gt;
+&lt;h1&gt;اتصل بنا&lt;/h1&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;الشركة:&lt;/strong&gt; {{company_name}}
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;البريد الإلكتروني:&lt;/strong&gt; {{email}}
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;الهاتف:&lt;/strong&gt; {{phone}}
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;العنوان:&lt;/strong&gt; {{address}}
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;الموقع الإلكتروني:&lt;/strong&gt; {{website}}
+&lt;/li&gt;&lt;/ul&gt;
+</textarea>
+              </div>
+    </section>
+        <section class="as-fsec" id="sec-en" aria-labelledby="sec-en-t">
+      <header class="as-fsec__head"><span class="as-fsec__n">3</span><div><h3 id="sec-en-t">المحتوى بالإنجليزية</h3><p>اختياري، وعند غيابه تُعرض العربية.</p></div></header>
+      <div class="as-fsec__body">
+        <label class="as-sr" for="content_en">المحتوى بالإنجليزية</label>
+        <textarea class="as-textarea as-pageed" id="content_en" name="content_en" rows="25" data-page-editor data-dir="ltr" ></textarea>
+              </div>
+    </section>
+      </div>
+  <aside class="as-form__aside">
+    <div class="as-card as-help">
+      <strong>المتغيرات</strong>
+      <span dir="ltr" class="as-num" style="display:block;line-height:1.9">{{phone}} {{email}} {{address}} {{company_name}} {{company_name_en}} {{app_name}} {{website}} {{jurisdiction_city}} {{updated_at}}</span>
+      تُستبدل تلقائيًا من إعدادات الموقع عند عرض الصفحة.
+    </div>
+    <div class="as-card as-help">
+      <strong>ترقيم البنود</strong>
+      البنود المرقمة عبر عدة أقسام تحفظ رقمها بخاصية <code dir="ltr">&lt;li value="13"&gt;</code>؛ عدّلها من زر «الشيفرة المصدرية» في المحرر.
+    </div>
+  </aside>
+  <div class="as-formbar">
+    <span class="as-formbar__state" data-form-state aria-live="polite"></span>
+    <div class="as-formbar__acts">
+      <a class="as-btn as-btn--ghost" href="#">رجوع</a>
+      <button class="as-btn as-btn--primary" type="submit"><i class="fa-solid fa-check"></i>حفظ</button>
+    </div>
+  </div>
+</form>
+  </main>
+</div>
+</div>
+<script src="../assets/admin/custom/asuss-ui.js"></script>
+<script src="../kit/quick-search-mock.js"></script>
+<script src="../assets/admin/custom/quick-search.js"></script>
+<script src="../assets/admin/custom/asuss-forms.js"></script>
+<script src="../kit/kit.js"></script>
+</body>
+</html>

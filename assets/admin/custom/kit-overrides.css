@@ -2094,3 +2094,23 @@ a.as-kpi:hover { border-color: var(--as-border); box-shadow: var(--as-shadow-sm)
 .as-cvhubacts { display: inline-flex; flex-wrap: nowrap; gap: 6px; justify-content: flex-end; white-space: nowrap; }
 .as-rtable td.as-cvhubtxt { white-space: normal; min-width: 180px; max-width: 300px; }
 @media (max-width: 720px) { .as-cvtoggles { grid-template-columns: 1fr; } }
+
+/* محتوى الموقع (UPD-1249): صورة السطر، نموذج جانبي أعرض، شبكة الأيقونات */
+.as-scrow { display: flex; align-items: center; gap: 12px; min-width: 220px; }
+.as-scrow__img { width: 64px; height: 44px; object-fit: cover; border-radius: var(--as-radius); border: 1px solid var(--as-line); background: var(--as-page); flex: none; }
+.as-scrow__icon { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: var(--as-radius); background: var(--as-page); border: 1px solid var(--as-line); color: var(--as-brand); font-size: 18px; flex: none; }
+.as-drawer__panel.as-scform { width: min(680px, 100vw); }
+.as-scform .as-drawer__body { overflow-y: auto; }
+.as-scform .as-drawer__foot { display: flex; gap: 8px; }
+.as-f__lang { color: var(--as-muted); font-weight: 400; }
+.as-icongrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 6px; max-height: 220px; overflow-y: auto; padding: 8px; border: 1px solid var(--as-line); border-radius: var(--as-radius-lg); background: var(--as-page); }
+.as-icongrid__opt { display: grid; place-items: center; height: 40px; border-radius: var(--as-radius); background: var(--as-surface); border: 1px solid transparent; cursor: pointer; color: var(--as-ink); }
+.as-icongrid__opt input { position: absolute; opacity: 0; pointer-events: none; }
+.as-icongrid__opt:hover { border-color: var(--as-line); }
+.as-icongrid__opt:has(input:checked) { background: var(--as-brand); color: #fff; }
+.as-icongrid__opt:has(input:focus-visible) { outline: 2px solid var(--as-brand); outline-offset: 2px; }
+.as-input.as-colorin { width: 96px; padding: 4px; cursor: pointer; }
+.as-pageed { min-height: 420px; }
+.as-scrow .as-two { white-space: normal; max-width: 380px; }
+.as-scrow .as-two__sub { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.as-rtable .as-scrow .as-two__main, .as-rtable .as-scrow .as-two__sub { white-space: normal; overflow-wrap: anywhere; }

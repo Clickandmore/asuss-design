@@ -1,0 +1,342 @@
+<!-- محتوى الموقع (أسس): صفحة واحدة لكل قوائم النافذة (الشرائح، الشركاء، الخدمات، من نحن، الإحصاءات، المدونة، صفحات محركات البحث، الأسئلة الشائعة).
+     المثال هنا «الإحصاءات»؛ «تعديل» يفتح النموذج الجانبي، والحقول تُبنى لكل قائمة من App\Support\V2\SiteContent. -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/v4-shims.min.css">
+<div class="as-rec">
+  <div class="as-pagehead as-rec__head">
+    <div>
+      <h2>الإحصاءات</h2>
+      <p>العدادات التي تظهر في الموقع.</p>
+    </div>
+    <div class="as-pagehead__actions">
+              <button class="as-btn as-btn--primary" type="button" data-sc-new><i class="fa-solid fa-plus"></i>إضافة إحصائية</button>
+          </div>
+  </div>
+  <section class="as-card as-rec__card">
+    <form class="as-rec__bar" method="GET" action="#">
+      <label class="as-search as-rec__search">
+        <span class="as-sr">بحث</span>
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input type="search" name="q" value="" placeholder="بحث بالعنوان" autocomplete="off">
+      </label>
+      <div class="as-rec__filters">
+        <span class="as-rec__count"><span class="as-num">3</span> من <span class="as-num">3</span></span>
+              </div>
+    </form>
+    <div class="as-rec__scroll">
+            <table class="as-table as-rtable">
+        <thead>
+          <tr>
+            <th>إحصائية</th>
+            <th>التفاصيل</th>
+                        <th>آخر تعديل</th>
+            <th class="as-rtable__act"><span class="as-sr">العمليات</span></th>          </tr>
+        </thead>
+        <tbody>
+                    <tr>
+            <td>
+              <div class="as-scrow">
+                                  <span class="as-scrow__icon" aria-hidden="true"><i class="fa fa-users"></i></span>
+                                                  <div class="as-two"><span class="as-two__main">عميل راضي عن الخدمة</span><span class="as-two__sub"><bdi>Satisfy</bdi></span></div>
+              </div>
+            </td>
+            <td class="as-cvhubtxt"><span>9,373</span></td>
+                        <td><span class="as-num">2025-01-12</span></td>
+                        <td class="as-rtable__act">
+              <div class="as-cvhubacts">
+                <button class="as-btn as-btn--secondary as-btn--sm" type="button" data-sc-edit="#" data-values='{"image":"fa fa-users","title:ar":"عميل راضي عن الخدمة","title:en":"Satisfy","counter_num":"9373","counter_unit":""}' data-title="عميل راضي عن الخدمة"><i class="fa-solid fa-pen"></i>تعديل</button>                <button class="as-iconbtn as-iconbtn--sm" type="button" data-sc-delete="#" data-title="عميل راضي عن الخدمة" aria-label="حذف عميل راضي عن الخدمة" title="حذف"><i class="fa-regular fa-trash-can"></i></button>              </div>
+            </td>
+                      </tr>
+                    <tr>
+            <td>
+              <div class="as-scrow">
+                                  <span class="as-scrow__icon" aria-hidden="true"><i class="fa fa-check"></i></span>
+                                                  <div class="as-two"><span class="as-two__main">عقود تمت بنجاح</span><span class="as-two__sub"><bdi>Contracts</bdi></span></div>
+              </div>
+            </td>
+            <td class="as-cvhubtxt"><span>9,467</span></td>
+                        <td><span class="as-num">2025-01-12</span></td>
+                        <td class="as-rtable__act">
+              <div class="as-cvhubacts">
+                <button class="as-btn as-btn--secondary as-btn--sm" type="button" data-sc-edit="#" data-values='{"image":"fa fa-check","title:ar":"عقود تمت بنجاح","title:en":"Contracts","counter_num":"9467","counter_unit":""}' data-title="عقود تمت بنجاح"><i class="fa-solid fa-pen"></i>تعديل</button>                <button class="as-iconbtn as-iconbtn--sm" type="button" data-sc-delete="#" data-title="عقود تمت بنجاح" aria-label="حذف عقود تمت بنجاح" title="حذف"><i class="fa-regular fa-trash-can"></i></button>              </div>
+            </td>
+                      </tr>
+                    <tr>
+            <td>
+              <div class="as-scrow">
+                                  <span class="as-scrow__icon" aria-hidden="true"><i class="fa fa-hourglass"></i></span>
+                                                  <div class="as-two"><span class="as-two__main">طلبات الاستقدام</span><span class="as-two__sub"><bdi>Recruitment Orders</bdi></span></div>
+              </div>
+            </td>
+            <td class="as-cvhubtxt"><span>9,875</span></td>
+                        <td><span class="as-num">2025-01-12</span></td>
+                        <td class="as-rtable__act">
+              <div class="as-cvhubacts">
+                <button class="as-btn as-btn--secondary as-btn--sm" type="button" data-sc-edit="#" data-values='{"image":"fa fa-hourglass","title:ar":"طلبات الاستقدام","title:en":"Recruitment Orders","counter_num":"9875","counter_unit":""}' data-title="طلبات الاستقدام"><i class="fa-solid fa-pen"></i>تعديل</button>                <button class="as-iconbtn as-iconbtn--sm" type="button" data-sc-delete="#" data-title="طلبات الاستقدام" aria-label="حذف طلبات الاستقدام" title="حذف"><i class="fa-regular fa-trash-can"></i></button>              </div>
+            </td>
+                      </tr>
+                  </tbody>
+      </table>
+          </div>
+    <div class="as-rec__foot">
+  <span>عرض <span class="as-num">1–3</span> من <span class="as-num">3</span></span>
+  </div>
+  </section>
+</div>
+<div class="as-drawer" data-sc-drawer hidden>
+  <div class="as-drawer__veil" data-sc-close aria-hidden="true"></div>
+  <aside class="as-drawer__panel as-scform" role="dialog" aria-modal="true" aria-labelledby="sc-title">
+    <header class="as-drawer__head">
+      <span class="as-drawer__pos" data-sc-eyebrow></span>
+      <button type="button" class="as-iconbtn" data-sc-close aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button>
+    </header>
+    <div class="as-drawer__title"><h3 id="sc-title" data-sc-title></h3></div>
+    <form class="as-drawer__body" data-sc-form action="#" method="post" enctype="multipart/form-data" novalidate
+          data-new="إضافة إحصائية" data-edit="تعديل إحصائية" data-store="#">
+            <input type="hidden" name="_method" value="PUT" disabled data-sc-method>
+      <p class="as-dnote as-dnote--danger" data-sc-error hidden style="margin:0 0 12px"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> <span></span></p>
+      <div class="as-fgrid">
+                                <div class="as-f as-f--full" data-sc-field="image">
+            <span class="as-f__label">الأيقونة <span class="as-req" aria-hidden="true">*</span></span>
+            <div class="as-icongrid" role="radiogroup" aria-label="الأيقونة">
+                              <label class="as-icongrid__opt" title="fa fa-adjust"><input type="radio" name="image" value="fa fa-adjust"><i class="fa fa-adjust" aria-hidden="true"></i><span class="as-sr">fa fa-adjust</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-anchor"><input type="radio" name="image" value="fa fa-anchor"><i class="fa fa-anchor" aria-hidden="true"></i><span class="as-sr">fa fa-anchor</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-archive"><input type="radio" name="image" value="fa fa-archive"><i class="fa fa-archive" aria-hidden="true"></i><span class="as-sr">fa fa-archive</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-arrows"><input type="radio" name="image" value="fa fa-arrows"><i class="fa fa-arrows" aria-hidden="true"></i><span class="as-sr">fa fa-arrows</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-arrows-h"><input type="radio" name="image" value="fa fa-arrows-h"><i class="fa fa-arrows-h" aria-hidden="true"></i><span class="as-sr">fa fa-arrows-h</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-arrows-v"><input type="radio" name="image" value="fa fa-arrows-v"><i class="fa fa-arrows-v" aria-hidden="true"></i><span class="as-sr">fa fa-arrows-v</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-asterisk"><input type="radio" name="image" value="fa fa-asterisk"><i class="fa fa-asterisk" aria-hidden="true"></i><span class="as-sr">fa fa-asterisk</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-automobile"><input type="radio" name="image" value="fa fa-automobile"><i class="fa fa-automobile" aria-hidden="true"></i><span class="as-sr">fa fa-automobile</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-ban"><input type="radio" name="image" value="fa fa-ban"><i class="fa fa-ban" aria-hidden="true"></i><span class="as-sr">fa fa-ban</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-bank"><input type="radio" name="image" value="fa fa-bank"><i class="fa fa-bank" aria-hidden="true"></i><span class="as-sr">fa fa-bank</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-battery-empty"><input type="radio" name="image" value="fa fa-battery-empty"><i class="fa fa-battery-empty" aria-hidden="true"></i><span class="as-sr">fa fa-battery-empty</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-battery-full"><input type="radio" name="image" value="fa fa-battery-full"><i class="fa fa-battery-full" aria-hidden="true"></i><span class="as-sr">fa fa-battery-full</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-beer"><input type="radio" name="image" value="fa fa-beer"><i class="fa fa-beer" aria-hidden="true"></i><span class="as-sr">fa fa-beer</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-bell"><input type="radio" name="image" value="fa fa-bell"><i class="fa fa-bell" aria-hidden="true"></i><span class="as-sr">fa fa-bell</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-bicycle"><input type="radio" name="image" value="fa fa-bicycle"><i class="fa fa-bicycle" aria-hidden="true"></i><span class="as-sr">fa fa-bicycle</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-binoculars"><input type="radio" name="image" value="fa fa-binoculars"><i class="fa fa-binoculars" aria-hidden="true"></i><span class="as-sr">fa fa-binoculars</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-birthday-cake"><input type="radio" name="image" value="fa fa-birthday-cake"><i class="fa fa-birthday-cake" aria-hidden="true"></i><span class="as-sr">fa fa-birthday-cake</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-bolt"><input type="radio" name="image" value="fa fa-bolt"><i class="fa fa-bolt" aria-hidden="true"></i><span class="as-sr">fa fa-bolt</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-book"><input type="radio" name="image" value="fa fa-book"><i class="fa fa-book" aria-hidden="true"></i><span class="as-sr">fa fa-book</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-bookmark"><input type="radio" name="image" value="fa fa-bookmark"><i class="fa fa-bookmark" aria-hidden="true"></i><span class="as-sr">fa fa-bookmark</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-briefcase"><input type="radio" name="image" value="fa fa-briefcase"><i class="fa fa-briefcase" aria-hidden="true"></i><span class="as-sr">fa fa-briefcase</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-bug"><input type="radio" name="image" value="fa fa-bug"><i class="fa fa-bug" aria-hidden="true"></i><span class="as-sr">fa fa-bug</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-building"><input type="radio" name="image" value="fa fa-building"><i class="fa fa-building" aria-hidden="true"></i><span class="as-sr">fa fa-building</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-bullhorn"><input type="radio" name="image" value="fa fa-bullhorn"><i class="fa fa-bullhorn" aria-hidden="true"></i><span class="as-sr">fa fa-bullhorn</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-bus"><input type="radio" name="image" value="fa fa-bus"><i class="fa fa-bus" aria-hidden="true"></i><span class="as-sr">fa fa-bus</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-calculator"><input type="radio" name="image" value="fa fa-calculator"><i class="fa fa-calculator" aria-hidden="true"></i><span class="as-sr">fa fa-calculator</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-calendar"><input type="radio" name="image" value="fa fa-calendar"><i class="fa fa-calendar" aria-hidden="true"></i><span class="as-sr">fa fa-calendar</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-camera"><input type="radio" name="image" value="fa fa-camera"><i class="fa fa-camera" aria-hidden="true"></i><span class="as-sr">fa fa-camera</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-car"><input type="radio" name="image" value="fa fa-car"><i class="fa fa-car" aria-hidden="true"></i><span class="as-sr">fa fa-car</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-cart-arrow-down"><input type="radio" name="image" value="fa fa-cart-arrow-down"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i><span class="as-sr">fa fa-cart-arrow-down</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-cc-mastercard"><input type="radio" name="image" value="fa fa-cc-mastercard"><i class="fa fa-cc-mastercard" aria-hidden="true"></i><span class="as-sr">fa fa-cc-mastercard</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-cc-visa"><input type="radio" name="image" value="fa fa-cc-visa"><i class="fa fa-cc-visa" aria-hidden="true"></i><span class="as-sr">fa fa-cc-visa</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-certificate"><input type="radio" name="image" value="fa fa-certificate"><i class="fa fa-certificate" aria-hidden="true"></i><span class="as-sr">fa fa-certificate</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-check"><input type="radio" name="image" value="fa fa-check"><i class="fa fa-check" aria-hidden="true"></i><span class="as-sr">fa fa-check</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-child"><input type="radio" name="image" value="fa fa-child"><i class="fa fa-child" aria-hidden="true"></i><span class="as-sr">fa fa-child</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-circle"><input type="radio" name="image" value="fa fa-circle"><i class="fa fa-circle" aria-hidden="true"></i><span class="as-sr">fa fa-circle</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-close"><input type="radio" name="image" value="fa fa-close"><i class="fa fa-close" aria-hidden="true"></i><span class="as-sr">fa fa-close</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-cloud"><input type="radio" name="image" value="fa fa-cloud"><i class="fa fa-cloud" aria-hidden="true"></i><span class="as-sr">fa fa-cloud</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-code"><input type="radio" name="image" value="fa fa-code"><i class="fa fa-code" aria-hidden="true"></i><span class="as-sr">fa fa-code</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-coffee"><input type="radio" name="image" value="fa fa-coffee"><i class="fa fa-coffee" aria-hidden="true"></i><span class="as-sr">fa fa-coffee</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-cog"><input type="radio" name="image" value="fa fa-cog"><i class="fa fa-cog" aria-hidden="true"></i><span class="as-sr">fa fa-cog</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-comment"><input type="radio" name="image" value="fa fa-comment"><i class="fa fa-comment" aria-hidden="true"></i><span class="as-sr">fa fa-comment</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-compass"><input type="radio" name="image" value="fa fa-compass"><i class="fa fa-compass" aria-hidden="true"></i><span class="as-sr">fa fa-compass</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-copy"><input type="radio" name="image" value="fa fa-copy"><i class="fa fa-copy" aria-hidden="true"></i><span class="as-sr">fa fa-copy</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-credit-card"><input type="radio" name="image" value="fa fa-credit-card"><i class="fa fa-credit-card" aria-hidden="true"></i><span class="as-sr">fa fa-credit-card</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-crop"><input type="radio" name="image" value="fa fa-crop"><i class="fa fa-crop" aria-hidden="true"></i><span class="as-sr">fa fa-crop</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-crosshairs"><input type="radio" name="image" value="fa fa-crosshairs"><i class="fa fa-crosshairs" aria-hidden="true"></i><span class="as-sr">fa fa-crosshairs</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-cutlery"><input type="radio" name="image" value="fa fa-cutlery"><i class="fa fa-cutlery" aria-hidden="true"></i><span class="as-sr">fa fa-cutlery</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-desktop"><input type="radio" name="image" value="fa fa-desktop"><i class="fa fa-desktop" aria-hidden="true"></i><span class="as-sr">fa fa-desktop</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-database"><input type="radio" name="image" value="fa fa-database"><i class="fa fa-database" aria-hidden="true"></i><span class="as-sr">fa fa-database</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-dollar"><input type="radio" name="image" value="fa fa-dollar"><i class="fa fa-dollar" aria-hidden="true"></i><span class="as-sr">fa fa-dollar</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-download"><input type="radio" name="image" value="fa fa-download"><i class="fa fa-download" aria-hidden="true"></i><span class="as-sr">fa fa-download</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-edit"><input type="radio" name="image" value="fa fa-edit"><i class="fa fa-edit" aria-hidden="true"></i><span class="as-sr">fa fa-edit</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-eject"><input type="radio" name="image" value="fa fa-eject"><i class="fa fa-eject" aria-hidden="true"></i><span class="as-sr">fa fa-eject</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-envelope"><input type="radio" name="image" value="fa fa-envelope"><i class="fa fa-envelope" aria-hidden="true"></i><span class="as-sr">fa fa-envelope</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-exclamation-triangle"><input type="radio" name="image" value="fa fa-exclamation-triangle"><i class="fa fa-exclamation-triangle" aria-hidden="true"></i><span class="as-sr">fa fa-exclamation-triangle</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-expand"><input type="radio" name="image" value="fa fa-expand"><i class="fa fa-expand" aria-hidden="true"></i><span class="as-sr">fa fa-expand</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-eye"><input type="radio" name="image" value="fa fa-eye"><i class="fa fa-eye" aria-hidden="true"></i><span class="as-sr">fa fa-eye</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-facebook"><input type="radio" name="image" value="fa fa-facebook"><i class="fa fa-facebook" aria-hidden="true"></i><span class="as-sr">fa fa-facebook</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-fast-forward"><input type="radio" name="image" value="fa fa-fast-forward"><i class="fa fa-fast-forward" aria-hidden="true"></i><span class="as-sr">fa fa-fast-forward</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-female"><input type="radio" name="image" value="fa fa-female"><i class="fa fa-female" aria-hidden="true"></i><span class="as-sr">fa fa-female</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-fighter-jet"><input type="radio" name="image" value="fa fa-fighter-jet"><i class="fa fa-fighter-jet" aria-hidden="true"></i><span class="as-sr">fa fa-fighter-jet</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-file"><input type="radio" name="image" value="fa fa-file"><i class="fa fa-file" aria-hidden="true"></i><span class="as-sr">fa fa-file</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-film"><input type="radio" name="image" value="fa fa-film"><i class="fa fa-film" aria-hidden="true"></i><span class="as-sr">fa fa-film</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-filter"><input type="radio" name="image" value="fa fa-filter"><i class="fa fa-filter" aria-hidden="true"></i><span class="as-sr">fa fa-filter</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-fire"><input type="radio" name="image" value="fa fa-fire"><i class="fa fa-fire" aria-hidden="true"></i><span class="as-sr">fa fa-fire</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-flag"><input type="radio" name="image" value="fa fa-flag"><i class="fa fa-flag" aria-hidden="true"></i><span class="as-sr">fa fa-flag</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-flask"><input type="radio" name="image" value="fa fa-flask"><i class="fa fa-flask" aria-hidden="true"></i><span class="as-sr">fa fa-flask</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-floppy-o"><input type="radio" name="image" value="fa fa-floppy-o"><i class="fa fa-floppy-o" aria-hidden="true"></i><span class="as-sr">fa fa-floppy-o</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-folder"><input type="radio" name="image" value="fa fa-folder"><i class="fa fa-folder" aria-hidden="true"></i><span class="as-sr">fa fa-folder</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-forward"><input type="radio" name="image" value="fa fa-forward"><i class="fa fa-forward" aria-hidden="true"></i><span class="as-sr">fa fa-forward</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-frown-o"><input type="radio" name="image" value="fa fa-frown-o"><i class="fa fa-frown-o" aria-hidden="true"></i><span class="as-sr">fa fa-frown-o</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-gamepad"><input type="radio" name="image" value="fa fa-gamepad"><i class="fa fa-gamepad" aria-hidden="true"></i><span class="as-sr">fa fa-gamepad</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-gavel"><input type="radio" name="image" value="fa fa-gavel"><i class="fa fa-gavel" aria-hidden="true"></i><span class="as-sr">fa fa-gavel</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-gift"><input type="radio" name="image" value="fa fa-gift"><i class="fa fa-gift" aria-hidden="true"></i><span class="as-sr">fa fa-gift</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-glass"><input type="radio" name="image" value="fa fa-glass"><i class="fa fa-glass" aria-hidden="true"></i><span class="as-sr">fa fa-glass</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-globe"><input type="radio" name="image" value="fa fa-globe"><i class="fa fa-globe" aria-hidden="true"></i><span class="as-sr">fa fa-globe</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-graduation-cap"><input type="radio" name="image" value="fa fa-graduation-cap"><i class="fa fa-graduation-cap" aria-hidden="true"></i><span class="as-sr">fa fa-graduation-cap</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-group"><input type="radio" name="image" value="fa fa-group"><i class="fa fa-group" aria-hidden="true"></i><span class="as-sr">fa fa-group</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-handshake-o"><input type="radio" name="image" value="fa fa-handshake-o"><i class="fa fa-handshake-o" aria-hidden="true"></i><span class="as-sr">fa fa-handshake-o</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-hdd-o"><input type="radio" name="image" value="fa fa-hdd-o"><i class="fa fa-hdd-o" aria-hidden="true"></i><span class="as-sr">fa fa-hdd-o</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-headphones"><input type="radio" name="image" value="fa fa-headphones"><i class="fa fa-headphones" aria-hidden="true"></i><span class="as-sr">fa fa-headphones</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-heart"><input type="radio" name="image" value="fa fa-heart"><i class="fa fa-heart" aria-hidden="true"></i><span class="as-sr">fa fa-heart</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-home"><input type="radio" name="image" value="fa fa-home"><i class="fa fa-home" aria-hidden="true"></i><span class="as-sr">fa fa-home</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-hourglass"><input type="radio" name="image" value="fa fa-hourglass"><i class="fa fa-hourglass" aria-hidden="true"></i><span class="as-sr">fa fa-hourglass</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-id-badge"><input type="radio" name="image" value="fa fa-id-badge"><i class="fa fa-id-badge" aria-hidden="true"></i><span class="as-sr">fa fa-id-badge</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-inbox"><input type="radio" name="image" value="fa fa-inbox"><i class="fa fa-inbox" aria-hidden="true"></i><span class="as-sr">fa fa-inbox</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-info"><input type="radio" name="image" value="fa fa-info"><i class="fa fa-info" aria-hidden="true"></i><span class="as-sr">fa fa-info</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-key"><input type="radio" name="image" value="fa fa-key"><i class="fa fa-key" aria-hidden="true"></i><span class="as-sr">fa fa-key</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-language"><input type="radio" name="image" value="fa fa-language"><i class="fa fa-language" aria-hidden="true"></i><span class="as-sr">fa fa-language</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-laptop"><input type="radio" name="image" value="fa fa-laptop"><i class="fa fa-laptop" aria-hidden="true"></i><span class="as-sr">fa fa-laptop</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-leaf"><input type="radio" name="image" value="fa fa-leaf"><i class="fa fa-leaf" aria-hidden="true"></i><span class="as-sr">fa fa-leaf</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-lightbulb-o"><input type="radio" name="image" value="fa fa-lightbulb-o"><i class="fa fa-lightbulb-o" aria-hidden="true"></i><span class="as-sr">fa fa-lightbulb-o</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-line-chart"><input type="radio" name="image" value="fa fa-line-chart"><i class="fa fa-line-chart" aria-hidden="true"></i><span class="as-sr">fa fa-line-chart</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-location-arrow"><input type="radio" name="image" value="fa fa-location-arrow"><i class="fa fa-location-arrow" aria-hidden="true"></i><span class="as-sr">fa fa-location-arrow</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-lock"><input type="radio" name="image" value="fa fa-lock"><i class="fa fa-lock" aria-hidden="true"></i><span class="as-sr">fa fa-lock</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-magic"><input type="radio" name="image" value="fa fa-magic"><i class="fa fa-magic" aria-hidden="true"></i><span class="as-sr">fa fa-magic</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-magnet"><input type="radio" name="image" value="fa fa-magnet"><i class="fa fa-magnet" aria-hidden="true"></i><span class="as-sr">fa fa-magnet</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-map"><input type="radio" name="image" value="fa fa-map"><i class="fa fa-map" aria-hidden="true"></i><span class="as-sr">fa fa-map</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-map-marker"><input type="radio" name="image" value="fa fa-map-marker"><i class="fa fa-map-marker" aria-hidden="true"></i><span class="as-sr">fa fa-map-marker</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-medkit"><input type="radio" name="image" value="fa fa-medkit"><i class="fa fa-medkit" aria-hidden="true"></i><span class="as-sr">fa fa-medkit</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-microphone"><input type="radio" name="image" value="fa fa-microphone"><i class="fa fa-microphone" aria-hidden="true"></i><span class="as-sr">fa fa-microphone</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-microphone-slash"><input type="radio" name="image" value="fa fa-microphone-slash"><i class="fa fa-microphone-slash" aria-hidden="true"></i><span class="as-sr">fa fa-microphone-slash</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-minus"><input type="radio" name="image" value="fa fa-minus"><i class="fa fa-minus" aria-hidden="true"></i><span class="as-sr">fa fa-minus</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-mobile"><input type="radio" name="image" value="fa fa-mobile"><i class="fa fa-mobile" aria-hidden="true"></i><span class="as-sr">fa fa-mobile</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-money"><input type="radio" name="image" value="fa fa-money"><i class="fa fa-money" aria-hidden="true"></i><span class="as-sr">fa fa-money</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-moon-o"><input type="radio" name="image" value="fa fa-moon-o"><i class="fa fa-moon-o" aria-hidden="true"></i><span class="as-sr">fa fa-moon-o</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-motorcycle"><input type="radio" name="image" value="fa fa-motorcycle"><i class="fa fa-motorcycle" aria-hidden="true"></i><span class="as-sr">fa fa-motorcycle</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-music"><input type="radio" name="image" value="fa fa-music"><i class="fa fa-music" aria-hidden="true"></i><span class="as-sr">fa fa-music</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-newspaper-o"><input type="radio" name="image" value="fa fa-newspaper-o"><i class="fa fa-newspaper-o" aria-hidden="true"></i><span class="as-sr">fa fa-newspaper-o</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-paint-brush"><input type="radio" name="image" value="fa fa-paint-brush"><i class="fa fa-paint-brush" aria-hidden="true"></i><span class="as-sr">fa fa-paint-brush</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-paper-plane"><input type="radio" name="image" value="fa fa-paper-plane"><i class="fa fa-paper-plane" aria-hidden="true"></i><span class="as-sr">fa fa-paper-plane</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-paw"><input type="radio" name="image" value="fa fa-paw"><i class="fa fa-paw" aria-hidden="true"></i><span class="as-sr">fa fa-paw</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-pencil"><input type="radio" name="image" value="fa fa-pencil"><i class="fa fa-pencil" aria-hidden="true"></i><span class="as-sr">fa fa-pencil</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-percent"><input type="radio" name="image" value="fa fa-percent"><i class="fa fa-percent" aria-hidden="true"></i><span class="as-sr">fa fa-percent</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-phone"><input type="radio" name="image" value="fa fa-phone"><i class="fa fa-phone" aria-hidden="true"></i><span class="as-sr">fa fa-phone</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-pie-chart"><input type="radio" name="image" value="fa fa-pie-chart"><i class="fa fa-pie-chart" aria-hidden="true"></i><span class="as-sr">fa fa-pie-chart</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-plane"><input type="radio" name="image" value="fa fa-plane"><i class="fa fa-plane" aria-hidden="true"></i><span class="as-sr">fa fa-plane</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-plug"><input type="radio" name="image" value="fa fa-plug"><i class="fa fa-plug" aria-hidden="true"></i><span class="as-sr">fa fa-plug</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-plus"><input type="radio" name="image" value="fa fa-plus"><i class="fa fa-plus" aria-hidden="true"></i><span class="as-sr">fa fa-plus</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-podcast"><input type="radio" name="image" value="fa fa-podcast"><i class="fa fa-podcast" aria-hidden="true"></i><span class="as-sr">fa fa-podcast</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-power-off"><input type="radio" name="image" value="fa fa-power-off"><i class="fa fa-power-off" aria-hidden="true"></i><span class="as-sr">fa fa-power-off</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-print"><input type="radio" name="image" value="fa fa-print"><i class="fa fa-print" aria-hidden="true"></i><span class="as-sr">fa fa-print</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-qrcode"><input type="radio" name="image" value="fa fa-qrcode"><i class="fa fa-qrcode" aria-hidden="true"></i><span class="as-sr">fa fa-qrcode</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-question-circle"><input type="radio" name="image" value="fa fa-question-circle"><i class="fa fa-question-circle" aria-hidden="true"></i><span class="as-sr">fa fa-question-circle</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-quote-left"><input type="radio" name="image" value="fa fa-quote-left"><i class="fa fa-quote-left" aria-hidden="true"></i><span class="as-sr">fa fa-quote-left</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-random"><input type="radio" name="image" value="fa fa-random"><i class="fa fa-random" aria-hidden="true"></i><span class="as-sr">fa fa-random</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-recycle"><input type="radio" name="image" value="fa fa-recycle"><i class="fa fa-recycle" aria-hidden="true"></i><span class="as-sr">fa fa-recycle</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-refresh"><input type="radio" name="image" value="fa fa-refresh"><i class="fa fa-refresh" aria-hidden="true"></i><span class="as-sr">fa fa-refresh</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-reply"><input type="radio" name="image" value="fa fa-reply"><i class="fa fa-reply" aria-hidden="true"></i><span class="as-sr">fa fa-reply</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-road"><input type="radio" name="image" value="fa fa-road"><i class="fa fa-road" aria-hidden="true"></i><span class="as-sr">fa fa-road</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-rocket"><input type="radio" name="image" value="fa fa-rocket"><i class="fa fa-rocket" aria-hidden="true"></i><span class="as-sr">fa fa-rocket</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-search"><input type="radio" name="image" value="fa fa-search"><i class="fa fa-search" aria-hidden="true"></i><span class="as-sr">fa fa-search</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-send"><input type="radio" name="image" value="fa fa-send"><i class="fa fa-send" aria-hidden="true"></i><span class="as-sr">fa fa-send</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-server"><input type="radio" name="image" value="fa fa-server"><i class="fa fa-server" aria-hidden="true"></i><span class="as-sr">fa fa-server</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-share"><input type="radio" name="image" value="fa fa-share"><i class="fa fa-share" aria-hidden="true"></i><span class="as-sr">fa fa-share</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-shopping-bag"><input type="radio" name="image" value="fa fa-shopping-bag"><i class="fa fa-shopping-bag" aria-hidden="true"></i><span class="as-sr">fa fa-shopping-bag</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-shopping-cart"><input type="radio" name="image" value="fa fa-shopping-cart"><i class="fa fa-shopping-cart" aria-hidden="true"></i><span class="as-sr">fa fa-shopping-cart</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-shower"><input type="radio" name="image" value="fa fa-shower"><i class="fa fa-shower" aria-hidden="true"></i><span class="as-sr">fa fa-shower</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-signal"><input type="radio" name="image" value="fa fa-signal"><i class="fa fa-signal" aria-hidden="true"></i><span class="as-sr">fa fa-signal</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-sitemap"><input type="radio" name="image" value="fa fa-sitemap"><i class="fa fa-sitemap" aria-hidden="true"></i><span class="as-sr">fa fa-sitemap</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-sliders"><input type="radio" name="image" value="fa fa-sliders"><i class="fa fa-sliders" aria-hidden="true"></i><span class="as-sr">fa fa-sliders</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-smile-o"><input type="radio" name="image" value="fa fa-smile-o"><i class="fa fa-smile-o" aria-hidden="true"></i><span class="as-sr">fa fa-smile-o</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-sort"><input type="radio" name="image" value="fa fa-sort"><i class="fa fa-sort" aria-hidden="true"></i><span class="as-sr">fa fa-sort</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-sort-alpha-asc"><input type="radio" name="image" value="fa fa-sort-alpha-asc"><i class="fa fa-sort-alpha-asc" aria-hidden="true"></i><span class="as-sr">fa fa-sort-alpha-asc</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-sort-alpha-desc"><input type="radio" name="image" value="fa fa-sort-alpha-desc"><i class="fa fa-sort-alpha-desc" aria-hidden="true"></i><span class="as-sr">fa fa-sort-alpha-desc</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-sort-amount-asc"><input type="radio" name="image" value="fa fa-sort-amount-asc"><i class="fa fa-sort-amount-asc" aria-hidden="true"></i><span class="as-sr">fa fa-sort-amount-asc</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-sort-amount-desc"><input type="radio" name="image" value="fa fa-sort-amount-desc"><i class="fa fa-sort-amount-desc" aria-hidden="true"></i><span class="as-sr">fa fa-sort-amount-desc</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-sort-asc"><input type="radio" name="image" value="fa fa-sort-asc"><i class="fa fa-sort-asc" aria-hidden="true"></i><span class="as-sr">fa fa-sort-asc</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-sort-desc"><input type="radio" name="image" value="fa fa-sort-desc"><i class="fa fa-sort-desc" aria-hidden="true"></i><span class="as-sr">fa fa-sort-desc</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-sort-down"><input type="radio" name="image" value="fa fa-sort-down"><i class="fa fa-sort-down" aria-hidden="true"></i><span class="as-sr">fa fa-sort-down</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-sort-numeric-asc"><input type="radio" name="image" value="fa fa-sort-numeric-asc"><i class="fa fa-sort-numeric-asc" aria-hidden="true"></i><span class="as-sr">fa fa-sort-numeric-asc</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-sort-numeric-desc"><input type="radio" name="image" value="fa fa-sort-numeric-desc"><i class="fa fa-sort-numeric-desc" aria-hidden="true"></i><span class="as-sr">fa fa-sort-numeric-desc</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-sort-up"><input type="radio" name="image" value="fa fa-sort-up"><i class="fa fa-sort-up" aria-hidden="true"></i><span class="as-sr">fa fa-sort-up</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-space-shuttle"><input type="radio" name="image" value="fa fa-space-shuttle"><i class="fa fa-space-shuttle" aria-hidden="true"></i><span class="as-sr">fa fa-space-shuttle</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-spinner"><input type="radio" name="image" value="fa fa-spinner"><i class="fa fa-spinner" aria-hidden="true"></i><span class="as-sr">fa fa-spinner</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-spoon"><input type="radio" name="image" value="fa fa-spoon"><i class="fa fa-spoon" aria-hidden="true"></i><span class="as-sr">fa fa-spoon</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-square"><input type="radio" name="image" value="fa fa-square"><i class="fa fa-square" aria-hidden="true"></i><span class="as-sr">fa fa-square</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-square-o"><input type="radio" name="image" value="fa fa-square-o"><i class="fa fa-square-o" aria-hidden="true"></i><span class="as-sr">fa fa-square-o</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-star"><input type="radio" name="image" value="fa fa-star"><i class="fa fa-star" aria-hidden="true"></i><span class="as-sr">fa fa-star</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-star-half"><input type="radio" name="image" value="fa fa-star-half"><i class="fa fa-star-half" aria-hidden="true"></i><span class="as-sr">fa fa-star-half</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-star-half-empty"><input type="radio" name="image" value="fa fa-star-half-empty"><i class="fa fa-star-half-empty" aria-hidden="true"></i><span class="as-sr">fa fa-star-half-empty</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-star-half-full"><input type="radio" name="image" value="fa fa-star-half-full"><i class="fa fa-star-half-full" aria-hidden="true"></i><span class="as-sr">fa fa-star-half-full</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-star-half-o"><input type="radio" name="image" value="fa fa-star-half-o"><i class="fa fa-star-half-o" aria-hidden="true"></i><span class="as-sr">fa fa-star-half-o</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-star-o"><input type="radio" name="image" value="fa fa-star-o"><i class="fa fa-star-o" aria-hidden="true"></i><span class="as-sr">fa fa-star-o</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-suitcase"><input type="radio" name="image" value="fa fa-suitcase"><i class="fa fa-suitcase" aria-hidden="true"></i><span class="as-sr">fa fa-suitcase</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-sun-o"><input type="radio" name="image" value="fa fa-sun-o"><i class="fa fa-sun-o" aria-hidden="true"></i><span class="as-sr">fa fa-sun-o</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-support"><input type="radio" name="image" value="fa fa-support"><i class="fa fa-support" aria-hidden="true"></i><span class="as-sr">fa fa-support</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-tablet"><input type="radio" name="image" value="fa fa-tablet"><i class="fa fa-tablet" aria-hidden="true"></i><span class="as-sr">fa fa-tablet</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-tachometer"><input type="radio" name="image" value="fa fa-tachometer"><i class="fa fa-tachometer" aria-hidden="true"></i><span class="as-sr">fa fa-tachometer</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-tag"><input type="radio" name="image" value="fa fa-tag"><i class="fa fa-tag" aria-hidden="true"></i><span class="as-sr">fa fa-tag</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-tags"><input type="radio" name="image" value="fa fa-tags"><i class="fa fa-tags" aria-hidden="true"></i><span class="as-sr">fa fa-tags</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-tasks"><input type="radio" name="image" value="fa fa-tasks"><i class="fa fa-tasks" aria-hidden="true"></i><span class="as-sr">fa fa-tasks</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-taxi"><input type="radio" name="image" value="fa fa-taxi"><i class="fa fa-taxi" aria-hidden="true"></i><span class="as-sr">fa fa-taxi</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-terminal"><input type="radio" name="image" value="fa fa-terminal"><i class="fa fa-terminal" aria-hidden="true"></i><span class="as-sr">fa fa-terminal</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-thumb-tack"><input type="radio" name="image" value="fa fa-thumb-tack"><i class="fa fa-thumb-tack" aria-hidden="true"></i><span class="as-sr">fa fa-thumb-tack</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-thumbs-down"><input type="radio" name="image" value="fa fa-thumbs-down"><i class="fa fa-thumbs-down" aria-hidden="true"></i><span class="as-sr">fa fa-thumbs-down</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-thumbs-o-down"><input type="radio" name="image" value="fa fa-thumbs-o-down"><i class="fa fa-thumbs-o-down" aria-hidden="true"></i><span class="as-sr">fa fa-thumbs-o-down</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-thumbs-o-up"><input type="radio" name="image" value="fa fa-thumbs-o-up"><i class="fa fa-thumbs-o-up" aria-hidden="true"></i><span class="as-sr">fa fa-thumbs-o-up</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-thumbs-up"><input type="radio" name="image" value="fa fa-thumbs-up"><i class="fa fa-thumbs-up" aria-hidden="true"></i><span class="as-sr">fa fa-thumbs-up</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-ticket"><input type="radio" name="image" value="fa fa-ticket"><i class="fa fa-ticket" aria-hidden="true"></i><span class="as-sr">fa fa-ticket</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-times"><input type="radio" name="image" value="fa fa-times"><i class="fa fa-times" aria-hidden="true"></i><span class="as-sr">fa fa-times</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-times-circle"><input type="radio" name="image" value="fa fa-times-circle"><i class="fa fa-times-circle" aria-hidden="true"></i><span class="as-sr">fa fa-times-circle</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-times-circle-o"><input type="radio" name="image" value="fa fa-times-circle-o"><i class="fa fa-times-circle-o" aria-hidden="true"></i><span class="as-sr">fa fa-times-circle-o</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-tint"><input type="radio" name="image" value="fa fa-tint"><i class="fa fa-tint" aria-hidden="true"></i><span class="as-sr">fa fa-tint</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-toggle-down"><input type="radio" name="image" value="fa fa-toggle-down"><i class="fa fa-toggle-down" aria-hidden="true"></i><span class="as-sr">fa fa-toggle-down</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-toggle-left"><input type="radio" name="image" value="fa fa-toggle-left"><i class="fa fa-toggle-left" aria-hidden="true"></i><span class="as-sr">fa fa-toggle-left</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-toggle-right"><input type="radio" name="image" value="fa fa-toggle-right"><i class="fa fa-toggle-right" aria-hidden="true"></i><span class="as-sr">fa fa-toggle-right</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-toggle-up"><input type="radio" name="image" value="fa fa-toggle-up"><i class="fa fa-toggle-up" aria-hidden="true"></i><span class="as-sr">fa fa-toggle-up</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-trash-o"><input type="radio" name="image" value="fa fa-trash-o"><i class="fa fa-trash-o" aria-hidden="true"></i><span class="as-sr">fa fa-trash-o</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-tree"><input type="radio" name="image" value="fa fa-tree"><i class="fa fa-tree" aria-hidden="true"></i><span class="as-sr">fa fa-tree</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-trophy"><input type="radio" name="image" value="fa fa-trophy"><i class="fa fa-trophy" aria-hidden="true"></i><span class="as-sr">fa fa-trophy</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-truck"><input type="radio" name="image" value="fa fa-truck"><i class="fa fa-truck" aria-hidden="true"></i><span class="as-sr">fa fa-truck</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-umbrella"><input type="radio" name="image" value="fa fa-umbrella"><i class="fa fa-umbrella" aria-hidden="true"></i><span class="as-sr">fa fa-umbrella</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-university"><input type="radio" name="image" value="fa fa-university"><i class="fa fa-university" aria-hidden="true"></i><span class="as-sr">fa fa-university</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-unlock"><input type="radio" name="image" value="fa fa-unlock"><i class="fa fa-unlock" aria-hidden="true"></i><span class="as-sr">fa fa-unlock</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-unlock-alt"><input type="radio" name="image" value="fa fa-unlock-alt"><i class="fa fa-unlock-alt" aria-hidden="true"></i><span class="as-sr">fa fa-unlock-alt</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-unsorted"><input type="radio" name="image" value="fa fa-unsorted"><i class="fa fa-unsorted" aria-hidden="true"></i><span class="as-sr">fa fa-unsorted</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-upload"><input type="radio" name="image" value="fa fa-upload"><i class="fa fa-upload" aria-hidden="true"></i><span class="as-sr">fa fa-upload</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-user"><input type="radio" name="image" value="fa fa-user"><i class="fa fa-user" aria-hidden="true"></i><span class="as-sr">fa fa-user</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-users"><input type="radio" name="image" value="fa fa-users"><i class="fa fa-users" aria-hidden="true"></i><span class="as-sr">fa fa-users</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-video-camera"><input type="radio" name="image" value="fa fa-video-camera"><i class="fa fa-video-camera" aria-hidden="true"></i><span class="as-sr">fa fa-video-camera</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-volume-down"><input type="radio" name="image" value="fa fa-volume-down"><i class="fa fa-volume-down" aria-hidden="true"></i><span class="as-sr">fa fa-volume-down</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-volume-off"><input type="radio" name="image" value="fa fa-volume-off"><i class="fa fa-volume-off" aria-hidden="true"></i><span class="as-sr">fa fa-volume-off</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-volume-up"><input type="radio" name="image" value="fa fa-volume-up"><i class="fa fa-volume-up" aria-hidden="true"></i><span class="as-sr">fa fa-volume-up</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-warning"><input type="radio" name="image" value="fa fa-warning"><i class="fa fa-warning" aria-hidden="true"></i><span class="as-sr">fa fa-warning</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-wheelchair"><input type="radio" name="image" value="fa fa-wheelchair"><i class="fa fa-wheelchair" aria-hidden="true"></i><span class="as-sr">fa fa-wheelchair</span></label>
+                              <label class="as-icongrid__opt" title="fa fa-wrench"><input type="radio" name="image" value="fa fa-wrench"><i class="fa fa-wrench" aria-hidden="true"></i><span class="as-sr">fa fa-wrench</span></label>
+                          </div>
+            <p class="as-f__err" data-sc-err="image" hidden></p>
+          </div>
+                                                                <div class="as-f" data-sc-field="title:ar">
+              <label class="as-f__label" for="sc-title-ar">العنوان <span class="as-f__lang">(العربية)</span> <span class="as-req" aria-hidden="true">*</span></label>
+                              <input class="as-input" id="sc-title-ar" name="title:ar" type="text"   dir="rtl"   required>
+                            <p class="as-f__err" data-sc-err="title:ar" hidden></p>
+            </div>
+                                  <div class="as-f" data-sc-field="title:en">
+              <label class="as-f__label" for="sc-title-en">العنوان <span class="as-f__lang">(الإنجليزية)</span> <span class="as-req" aria-hidden="true">*</span></label>
+                              <input class="as-input" id="sc-title-en" name="title:en" type="text"   dir="ltr"   required>
+                            <p class="as-f__err" data-sc-err="title:en" hidden></p>
+            </div>
+                                                                          <div class="as-f" data-sc-field="counter_num">
+              <label class="as-f__label" for="sc-counter_num">الرقم <span class="as-req" aria-hidden="true">*</span></label>
+                              <input class="as-input" id="sc-counter_num" name="counter_num" type="number"  min="1" inputmode="numeric" dir="ltr"    required>
+                            <p class="as-f__err" data-sc-err="counter_num" hidden></p>
+            </div>
+                                                                          <div class="as-f" data-sc-field="counter_unit">
+              <label class="as-f__label" for="sc-counter_unit">الوحدة </label>
+                              <input class="as-input" id="sc-counter_unit" name="counter_unit" type="text"    >
+                            <p class="as-f__err" data-sc-err="counter_unit" hidden></p>
+            </div>
+                              </div>
+    </form>
+    <footer class="as-drawer__foot">
+      <button class="as-btn as-btn--primary" type="button" data-sc-save><i class="fa-solid fa-check"></i>حفظ</button>
+      <button class="as-btn as-btn--ghost" type="button" data-sc-close>إلغاء</button>
+    </footer>
+  </aside>
+</div>
+<!-- scripts -->
+<script>window.asSiteContent = { csrf: "", confirmDelete: "حذف «:title»؟", failed: "تعذّر الحفظ. راجع الحقول المظللة.", deleteFailed: "تعذّر الحذف." };</script>
+<script src="../assets/admin/custom/asuss-site-content.js"></script>

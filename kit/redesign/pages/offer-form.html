@@ -1,0 +1,162 @@
+<!-- إضافة / تعديل عرض (offers.create / edit): نفس حقول أسس وأسمائها، إرسال عادي. -->
+<div class="as-pagehead">
+  <div>
+    <a class="as-back" href="#"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>العروض</a>
+    <h2>إضافة عرض</h2>
+    <p>يظهر العرض في الموقع والتطبيق خلال مدة سريانه ما دام نشطًا.</p>
+  </div>
+</div>
+<form class="as-form" data-as-form data-team-native data-saved="جارٍ الحفظ…" method="post" enctype="multipart/form-data" action="#" novalidate>
+      <input type="hidden" name="currency" value="SAR">
+  <div class="as-form__main">
+    <section class="as-fsec" id="sec-text" aria-labelledby="sec-text-t">
+      <header class="as-fsec__head"><span class="as-fsec__n">1</span><div><h3 id="sec-text-t">نص العرض</h3><p>العربية مطلوبة، والإنجليزية تظهر لمن يتصفح بها.</p></div></header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid">
+                                    <div class="as-f">
+                <label class="as-f__label" for="title_ar">العنوان <span class="as-f__lang">(العربية)</span> <span class="as-req" aria-hidden="true">*</span></label>
+                <input class="as-input" id="title_ar" name="title[ar]" value="" maxlength="255" dir="rtl" required >
+                              </div>
+                          <div class="as-f">
+                <label class="as-f__label" for="title_en">العنوان <span class="as-f__lang">(الإنجليزية)</span> <span class="as-req" aria-hidden="true">*</span></label>
+                <input class="as-input" id="title_en" name="title[en]" value="" maxlength="255" dir="ltr" required >
+                              </div>
+                                                <div class="as-f">
+                <label class="as-f__label" for="badge_ar">الشارة <span class="as-f__lang">(العربية)</span></label>
+                <input class="as-input" id="badge_ar" name="badge[ar]" value="" maxlength="20" dir="rtl"  >
+                              </div>
+                          <div class="as-f">
+                <label class="as-f__label" for="badge_en">الشارة <span class="as-f__lang">(الإنجليزية)</span></label>
+                <input class="as-input" id="badge_en" name="badge[en]" value="" maxlength="20" dir="ltr"  >
+                              </div>
+                                                <div class="as-f">
+                <label class="as-f__label" for="cta_text_ar">نص الزر <span class="as-f__lang">(العربية)</span></label>
+                <input class="as-input" id="cta_text_ar" name="cta_text[ar]" value="" maxlength="100" dir="rtl"  >
+                              </div>
+                          <div class="as-f">
+                <label class="as-f__label" for="cta_text_en">نص الزر <span class="as-f__lang">(الإنجليزية)</span></label>
+                <input class="as-input" id="cta_text_en" name="cta_text[en]" value="" maxlength="100" dir="ltr"  >
+                              </div>
+                                                          <div class="as-f">
+                <label class="as-f__label" for="description_ar">الوصف <span class="as-f__lang">(العربية)</span></label>
+                <textarea class="as-textarea" id="description_ar" name="description[ar]" rows="4" dir="rtl"></textarea>
+                              </div>
+                          <div class="as-f">
+                <label class="as-f__label" for="description_en">الوصف <span class="as-f__lang">(الإنجليزية)</span></label>
+                <textarea class="as-textarea" id="description_en" name="description[en]" rows="4" dir="ltr"></textarea>
+                              </div>
+                                                <div class="as-f">
+                <label class="as-f__label" for="terms_ar">الشروط والأحكام <span class="as-f__lang">(العربية)</span></label>
+                <textarea class="as-textarea" id="terms_ar" name="terms[ar]" rows="4" dir="rtl"></textarea>
+                <p class="as-f__hint">شرط في كل سطر.</p>              </div>
+                          <div class="as-f">
+                <label class="as-f__label" for="terms_en">الشروط والأحكام <span class="as-f__lang">(الإنجليزية)</span></label>
+                <textarea class="as-textarea" id="terms_en" name="terms[en]" rows="4" dir="ltr"></textarea>
+                <p class="as-f__hint">شرط في كل سطر.</p>              </div>
+                              </div>
+      </div>
+    </section>
+    <section class="as-fsec" id="sec-img" aria-labelledby="sec-img-t">
+      <header class="as-fsec__head"><span class="as-fsec__n">2</span><div><h3 id="sec-img-t">الصورة</h3><p>JPG أو PNG أو WebP، حتى 500 KB، ويوصى بـ 1200×600.</p></div></header>
+      <div class="as-fsec__body">
+        <div class="as-setimg">
+                    <input class="as-input" type="file" id="image" name="image" accept="image/jpeg,image/png,image/webp" >
+        </div>
+                      </div>
+    </section>
+    <section class="as-fsec" id="sec-price" aria-labelledby="sec-price-t">
+      <header class="as-fsec__head"><span class="as-fsec__n">3</span><div><h3 id="sec-price-t">السعر والخصم</h3><p>اختياري. السعر بالريال السعودي.</p></div></header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid">
+          <div class="as-f">
+            <label class="as-f__label" for="discount_type">نوع الخصم</label>
+            <span class="as-fsel"><select class="as-select" id="discount_type" name="discount_type"><option value="" >بدون</option><option value="percentage" >نسبة مئوية</option><option value="fixed" >مبلغ ثابت</option></select></span>
+          </div>
+                      <div class="as-f">
+              <label class="as-f__label" for="discount_value">قيمة الخصم</label>
+              <input class="as-input" id="discount_value" name="discount_value" type="number" min="0" step="0.01" dir="ltr" value="" >
+                          </div>
+                      <div class="as-f">
+              <label class="as-f__label" for="price_before">السعر قبل الخصم</label>
+              <input class="as-input" id="price_before" name="price_before" type="number" min="0" step="0.01" dir="ltr" value="" >
+                          </div>
+                      <div class="as-f">
+              <label class="as-f__label" for="price_after">السعر بعد الخصم</label>
+              <input class="as-input" id="price_after" name="price_after" type="number" min="0" step="0.01" dir="ltr" value="" >
+                          </div>
+                  </div>
+      </div>
+    </section>
+    <section class="as-fsec" id="sec-action" aria-labelledby="sec-action-t">
+      <header class="as-fsec__head"><span class="as-fsec__n">4</span><div><h3 id="sec-action-t">عند الضغط على العرض</h3><p>ما يحدث لما يضغط العميل على زر العرض.</p></div></header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid">
+          <div class="as-f">
+            <label class="as-f__label" for="action_type">نوع الإجراء <span class="as-req" aria-hidden="true">*</span></label>
+            <span class="as-fsel"><select class="as-select" name="action_type" id="action_type" data-offer-action><option value="none" selected>التفاصيل</option><option value="explore" >استعراض السير</option><option value="nationality" >جنسية</option><option value="job" >مهنة</option><option value="whatsapp" >واتساب</option><option value="phone" >اتصال</option><option value="url" >رابط خارجي</option><option value="special_request" >طلب خدمة مخصصة</option></select></span>
+          </div>
+                      <div class="as-f" data-offer-value="nationality">
+              <label class="as-f__label" for="action_nationality">الجنسية <span class="as-req" aria-hidden="true">*</span></label>
+              <span class="as-fsel"><select class="as-select" id="action_nationality" name="action_value" disabled><option value="">اختر</option><option value="2" >الفلبين (#2)</option><option value="3" >كينيا (#3)</option><option value="4" >اوغندة (#4)</option><option value="5" >بنجلاديش (#5)</option><option value="6" >إثيوبيا (#6)</option><option value="7" >سري لنكا (#7)</option><option value="8" >بورندي (#8)</option><option value="9" >تايلند (#9)</option><option value="10" >باكستان (#10)</option><option value="11" >الهند (#11)</option><option value="12" > (#12)</option><option value="13" > (#13)</option><option value="14" > (#14)</option><option value="15" > (#15)</option><option value="16" > (#16)</option><option value="17" > (#17)</option><option value="18" > (#18)</option><option value="19" > (#19)</option><option value="20" > (#20)</option><option value="21" > (#21)</option><option value="23" > (#23)</option><option value="24" > (#24)</option></select></span>
+            </div>
+                      <div class="as-f" data-offer-value="job">
+              <label class="as-f__label" for="action_job">المهنة <span class="as-req" aria-hidden="true">*</span></label>
+              <span class="as-fsel"><select class="as-select" id="action_job" name="action_value" disabled><option value="">اختر</option><option value="21" >عامله منزلية (#21)</option><option value="22" >سائق خاص (#22)</option><option value="26" >مربية اطفال (#26)</option></select></span>
+            </div>
+                    <div class="as-f" data-offer-value="url">
+            <label class="as-f__label" for="action_url">الرابط الكامل <span class="as-req" aria-hidden="true">*</span></label>
+            <input class="as-input" id="action_url" type="url" name="action_value" dir="ltr" placeholder="https://" value="" disabled>
+          </div>
+                  </div>
+      </div>
+    </section>
+    <section class="as-fsec" id="sec-show" aria-labelledby="sec-show-t">
+      <header class="as-fsec__head"><span class="as-fsec__n">5</span><div><h3 id="sec-show-t">السريان والظهور</h3><p>التوقيت بتوقيت <bdi>Asia/Riyadh</bdi>.</p></div></header>
+      <div class="as-fsec__body">
+        <div class="as-fgrid">
+                      <div class="as-f">
+              <label class="as-f__label" for="starts_at">بداية السريان</label>
+              <input class="as-input" type="datetime-local" id="starts_at" name="starts_at" dir="ltr" value="" >
+                          </div>
+                      <div class="as-f">
+              <label class="as-f__label" for="ends_at">نهاية السريان</label>
+              <input class="as-input" type="datetime-local" id="ends_at" name="ends_at" dir="ltr" value="" >
+                          </div>
+                    <div class="as-f">
+            <label class="as-f__label" for="sort_order">الترتيب <span class="as-req" aria-hidden="true">*</span></label>
+            <input class="as-input" id="sort_order" name="sort_order" type="number" min="0" step="1" dir="ltr" value="0" required >
+            <p class="as-f__hint">الأصغر يظهر أولًا.</p>          </div>
+          <div class="as-f">
+            <label class="as-f__label" for="color">لون العرض <span class="as-req" aria-hidden="true">*</span></label>
+            <input class="as-input as-colorin" id="color" name="color" type="color" value="#193559" list="brand-colors" required>
+            <datalist id="brand-colors"><option value="#193559"><option value="#1F67A6"><option value="#17A589"><option value="#F2811D"><option value="#7E57C2"></datalist>
+                      </div>
+                      <div class="as-f">
+              <input type="hidden" name="is_active" value="0">
+              <label class="as-switch"><span class="as-switch__txt"><strong>نشط</strong><span>ألغِ التفعيل لإيقاف العرض.</span></span><input type="checkbox" role="switch" name="is_active" value="1" checked></label>
+            </div>
+                      <div class="as-f">
+              <input type="hidden" name="is_featured" value="0">
+              <label class="as-switch"><span class="as-switch__txt"><strong>عرض مميز</strong><span>يظهر بشارة مميزة وفي مقدمة العروض.</span></span><input type="checkbox" role="switch" name="is_featured" value="1" ></label>
+            </div>
+                  </div>
+      </div>
+    </section>
+  </div>
+  <aside class="as-form__aside">
+    <nav class="as-card as-formnav" data-form-nav aria-label="أقسام النموذج">
+      <div class="as-formnav__state"><span>اكتمال البيانات المطلوبة</span><span class="as-num" data-form-pct>0%</span></div>
+      <div class="as-formnav__bar"><div class="as-pbar as-pbar--success"><span class="as-pbar__track"><span style="width:0"></span></span></div></div>
+      <ol></ol>
+    </nav>
+  </aside>
+  <div class="as-formbar">
+    <span class="as-formbar__state" data-form-state aria-live="polite"></span>
+    <div class="as-formbar__acts">
+      <a class="as-btn as-btn--ghost" href="#">إلغاء</a>
+      <button class="as-btn as-btn--primary" type="submit"><i class="fa-solid fa-check"></i>حفظ العرض</button>
+    </div>
+  </div>
+</form>
+<!-- scripts -->
+<script src="../assets/admin/custom/asuss-forms.js"></script>
