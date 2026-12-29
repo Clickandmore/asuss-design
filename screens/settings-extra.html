@@ -369,13 +369,19 @@
     <section class="as-fsec" id="sec-gen" aria-labelledby="sec-gen-t">
       <header class="as-fsec__head">
         <span class="as-fsec__n">1</span>
-        <div><h3 id="sec-gen-t">الضمان</h3><p>مدة الضمان الافتراضية للعقود الجديدة.</p></div>
+        <div><h3 id="sec-gen-t">الضمان والطلبات</h3><p>مدة الضمان الافتراضية للعقود الجديدة، ومدة صلاحية طلب العميل.</p></div>
       </header>
       <div class="as-fsec__body">
         <div class="as-fgrid">
           <div class="as-f">
             <label class="as-f__label" for="x-war">مدة الضمان <span class="as-req" aria-hidden="true">*</span></label>
             <div class="as-ig"><input class="as-input" id="x-war" name="warrenty_period" type="number" min="0" dir="ltr" inputmode="numeric" value="90" required><span class="as-ig__add">يومًا</span></div>
+          </div>
+          <!-- asuss: order_expiration_hours (نفس مفتاح القديم). الشاشة القديمة تعرضه ولا تحفظه؛ الجديد يحفظه عبر v2.settings.extra.store -->
+          <div class="as-f">
+            <label class="as-f__label" for="x-ordh">مدة صلاحية الطلب (بالساعات) <span class="as-req" aria-hidden="true">*</span></label>
+            <div class="as-ig"><input class="as-input" id="x-ordh" name="order_expiration_hours" type="number" min="1" max="720" dir="ltr" inputmode="numeric" value="24" required><span class="as-ig__add">ساعة</span></div>
+            <p class="as-f__hint">الحد الأدنى: 1 ساعة، الحد الأقصى: 720 ساعة (30 يوم)</p>
           </div>
         </div>
       </div>

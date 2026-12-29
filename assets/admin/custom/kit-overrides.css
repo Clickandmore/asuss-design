@@ -2259,3 +2259,27 @@ body:has(.as-formbar) .as-dswitch:not(.as-dswitch--pos-top-left):not(.as-dswitch
 @media (max-width: 767px) {
     body:has(.as-formbar) .as-dswitch:not(.as-dswitch--pos-top-left):not(.as-dswitch--pos-top-right) { bottom: calc(var(--asd-gap, 20px) + 112px); }
 }
+
+/* ===== UPD-1249 (ملاحظات الاختبار) ===== */
+/* شعار أسفل الموقع أبيض عادةً: معاينته على خلفية داكنة */
+.as-setimg__cur--dark { color: #cbd5e1; background: #1f2937; border-color: #1f2937; }
+/* المسار العلوي: اسم الصفحة (آخر عنصر) لا يُقص، وما قبله يتقلص أولاً، وخانة البحث تضيق قبل أن تغطيه */
+.as-topbar__title { flex: 1 1 auto; min-width: 0; overflow: hidden; }
+.as-crumbs { min-width: 0; overflow: hidden; }
+.as-crumbs li { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.as-crumbs li:last-child { flex: none; }
+.as-topbar__search { flex: 0 1 360px; min-width: 180px; }
+@media (max-width: 1199px) { .as-topbar__search { flex-basis: 260px; } }
+@media (max-width: 1023px) { .as-topbar__search { flex: 1 1 auto; min-width: 0; } }
+/* «سجل الربط»: المشكلة والمطلوب يلتفان داخل العمود بدل أن يدفعا الجدول للتمرير الأفقي */
+.as-rtable .as-wait--wrap { white-space: normal; align-items: flex-start; min-width: 160px; max-width: 260px; }
+.as-rtable .as-wait--wrap > i { margin-top: 3px; }
+.as-rtable .as-inttodo { display: block; white-space: normal; min-width: 180px; max-width: 280px; }
+/* «حالة الظهور» زر يغيّرها (الأسئلة الشائعة) */
+.as-sctoggle { gap: 6px; border: 0; cursor: pointer; font: inherit; font-size: 12.5px; }
+.as-sctoggle i { font-size: 10px; opacity: .7; }
+.as-sctoggle:hover { filter: brightness(.96); }
+.as-sctoggle:disabled { cursor: progress; opacity: .6; }
+/* TinyMCE المحلي: نفس ما يخفيه التصميم القديم (شريط ترخيص النطاق الإنجليزي وشريط الحالة) */
+.tox-notification, .tox .tox-statusbar { display: none !important; }
+.as-scform .tox-tinymce { border-color: var(--as-line); border-radius: var(--as-radius); }
