@@ -445,6 +445,12 @@ a.as-kpi:hover { border-color: var(--as-border); box-shadow: var(--as-shadow-car
     opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
 }
 .as-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+.as-session {
+    position: fixed; top: 16px; left: 50%; z-index: 1000; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 16px; background: var(--as-surface);
+    border: 1px solid var(--as-danger); border-radius: var(--as-radius-lg); box-shadow: var(--as-shadow-card);
+}
+.as-session p { margin: 0; font-size: 15px; }
 
 /* ================= reports ================= */
 .as-reportbar { padding: 12px 16px; }
@@ -2118,7 +2124,10 @@ a.as-kpi:hover { border-color: var(--as-border); box-shadow: var(--as-shadow-sm)
 /* UPD-1318: رأس قسم فيه مفتاح (خدمات التطبيق)، وسطر النوع المفتوح للتعديل (أنواع الموظفين) */
 .as-svchead > div { flex: 1; min-width: 0; }
 .as-switch.as-switch--inline { flex: none; align-items: center; padding: 6px 12px; background: transparent; }
-.as-table tr.is-current > td { background: var(--as-page); box-shadow: inset 3px 0 0 var(--as-brand); }
+.as-table tr.is-current > td { background: var(--as-page); }
+/* one mark at the start of the row (RTL: the right edge of the first cell), not one per column — UPD-1318 */
+.as-table tr.is-current > td:first-child { box-shadow: inset -3px 0 0 var(--as-brand); }
+[dir="ltr"] .as-table tr.is-current > td:first-child { box-shadow: inset 3px 0 0 var(--as-brand); }
 .as-setfoot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .as-setfoot form, .as-cir-acts form { margin: 0; }
 .as-subhead { margin: 24px 0 10px; font-size: 15px; font-weight: 600; color: var(--as-ink); }
@@ -2283,3 +2292,10 @@ body:has(.as-formbar) .as-dswitch:not(.as-dswitch--pos-top-left):not(.as-dswitch
 /* TinyMCE المحلي: نفس ما يخفيه التصميم القديم (شريط ترخيص النطاق الإنجليزي وشريط الحالة) */
 .tox-notification, .tox .tox-statusbar { display: none !important; }
 .as-scform .tox-tinymce { border-color: var(--as-line); border-radius: var(--as-radius); }
+
+/* UPD-1318 — اختيار العاملة: الاسم الطويل والجواز والأزرار تبقى داخل البطاقة، ونموذج التأكيد لا يختفي تحت الشريط العلوي */
+.as-smaids > .as-smaid { min-width: 0; }
+.as-smaid header > .as-two { min-width: 0; }
+.as-smaid .as-two__main, .as-smaid .as-dl dd { overflow-wrap: anywhere; }
+.as-smaid footer .as-btn { max-width: 100%; white-space: normal; }
+.as-rask { scroll-margin-top: calc(var(--as-topbar-h) + 16px); }
