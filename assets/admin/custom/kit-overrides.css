@@ -61,10 +61,10 @@ body.as-app {
     -webkit-font-smoothing: antialiased;
 }
 .as-app *, .as-app *::before, .as-app *::after { box-sizing: border-box; }
-.as-app a { color: var(--as-brand); text-decoration: none; }
-.as-app a:hover { color: var(--as-brand-hover); }
+.as-app:where(:not(.as-app--legacy)) a { color: var(--as-brand); text-decoration: none; }
+.as-app:where(:not(.as-app--legacy)) a:hover { color: var(--as-brand-hover); }
 .as-app :focus-visible { outline: 2px solid var(--as-brand); outline-offset: 2px; border-radius: var(--as-radius-sm); }
-.as-app h1, .as-app h2, .as-app h3 { color: var(--as-ink); margin: 0; line-height: 1.3; }
+.as-app:where(:not(.as-app--legacy)) h1, .as-app:where(:not(.as-app--legacy)) h2, .as-app:where(:not(.as-app--legacy)) h3 { color: var(--as-ink); margin: 0; line-height: 1.3; }
 .as-num { direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
 .as-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -1301,7 +1301,7 @@ a.as-kpi:hover { border-color: var(--as-border); box-shadow: var(--as-shadow-car
    these rules come last so they win over the earlier ones.
    ===================================================================== */
 body.as-app { font-size: 15px; font-weight: 500; line-height: 1.55; background: var(--as-surface); }
-.as-app h1, .as-app h2, .as-app h3, .as-app h4 { font-weight: 700; }
+.as-app:where(:not(.as-app--legacy)) h1, .as-app:where(:not(.as-app--legacy)) h2, .as-app:where(:not(.as-app--legacy)) h3, .as-app:where(:not(.as-app--legacy)) h4 { font-weight: 700; }
 .as-app :focus-visible { outline-color: var(--as-blue); }
 .as-app mark { background: #fdeec2; color: var(--as-ink); border-radius: 3px; font-weight: 700; padding: 0; }
 .as-app kbd {
